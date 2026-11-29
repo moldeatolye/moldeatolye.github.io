@@ -741,36 +741,34 @@
   <div id="toastContainer" class="fixed bottom-4 right-4 z-50 pointer-events-none"></div>
 
   <script>
-    // Yetkili Giriş Bilgileri & Oturum Anahtarı
     const ADMIN_AUTH_USER = 'uğur tunç';
     const ADMIN_AUTH_PASS = 'uurtunc3711';
-    const ADMIN_SESSION_KEY = 'molde_atolye_admin_auth_v1';
-
+    const ADMIN_SESSION_KEY = 'molde_atolye_admin_session_v1';
     let isAdminAuthenticated = false;
 
-    // Fiziksel Katalog Sırasına Göre Ürün Tanımları (img/ klasöründeki özel fotoğrafları öncelikli yükler)
+    // Fiziksel Katalog Sırasına Göre Ürün Tanımları (img/ klasöründeki .jpeg fotoğrafları öncelikli yükler)
     const SINGLE_ITEMS = [
-      { key: 'takilik', label: 'Takılık', img: 'img/takilik.jpg', fallback: 'https://placehold.co/400x300/EBF8FE/6B4226?text=1.+Tak%C4%B1l%C4%B1k' },
-      { key: 'sandik', label: 'Sandık', img: 'img/sandik.jpg', fallback: 'https://placehold.co/400x300/EBF8FE/6B4226?text=2.+Sand%C4%B1k' },
-      { key: 'bal_kabagi', label: 'Bal Kabağı', img: 'img/bal_kabagi.jpg', fallback: 'https://placehold.co/400x300/EBF8FE/6B4226?text=3.+Bal+Kaba%C4%9F%C4%B1' },
-      { key: 'vos_vos', label: 'Vos Vos', img: 'img/vos_vos.jpg', fallback: 'https://placehold.co/400x300/EBF8FE/6B4226?text=4.+Vos+Vos' },
-      { key: 'kalemlik', label: 'Kalemlik', img: 'img/kalemlik.jpg', fallback: 'https://placehold.co/400x300/EBF8FE/6B4226?text=5.+Kalemlik' },
-      { key: 'kaplumbaga', label: 'Kaplumbağa', img: 'img/kaplumbaga.jpg', fallback: 'https://placehold.co/400x300/EBF8FE/6B4226?text=6.+Kaplumba%C4%9Fa' },
-      { key: 'atlikarinca', label: 'Atlıkarınca', img: 'img/atlikarinca.jpg', fallback: 'https://placehold.co/400x300/EBF8FE/6B4226?text=7.+Atl%C4%B1kar%C4%B1nca' },
-      { key: 'mantar_ev', label: 'Mantar Ev', img: 'img/mantar_ev.jpg', fallback: 'https://placehold.co/400x300/EBF8FE/6B4226?text=8.+Mantar+Ev' },
-      { key: 'hayalet', label: 'Hayalet', img: 'img/hayalet.jpg', fallback: 'https://placehold.co/400x300/EBF8FE/6B4226?text=9.+Hayalet' },
-      { key: 'kopek', label: 'Köpek', img: 'img/kopek.jpg', fallback: 'https://placehold.co/400x300/EBF8FE/6B4226?text=10.+K%C3%B6pek' },
-      { key: 'astronot', label: 'Astronot', img: 'img/astronot.jpg', fallback: 'https://placehold.co/400x300/EBF8FE/6B4226?text=11.+Astronot' },
-      { key: 'kedi', label: 'Kedi', img: 'img/kedi.jpg', fallback: 'https://placehold.co/400x300/EBF8FE/6B4226?text=12.+Kedi' }
+      { key: 'takilik', label: 'Takılık', img: 'img/takilik.jpeg', fallback: 'https://placehold.co/400x300/EBF8FE/6B4226?text=1.+Tak%C4%B1l%C4%B1k' },
+      { key: 'sandik', label: 'Sandık', img: 'img/sandik.jpeg', fallback: 'https://placehold.co/400x300/EBF8FE/6B4226?text=2.+Sand%C4%B1k' },
+      { key: 'bal_kabagi', label: 'Bal Kabağı', img: 'img/bal_kabagi.jpeg', fallback: 'https://placehold.co/400x300/EBF8FE/6B4226?text=3.+Bal+Kaba%C4%9F%C4%B1' },
+      { key: 'vos_vos', label: 'Vos Vos', img: 'img/vos_vos.jpeg', fallback: 'https://placehold.co/400x300/EBF8FE/6B4226?text=4.+Vos+Vos' },
+      { key: 'kalemlik', label: 'Kalemlik', img: 'img/kalemlik.jpeg', fallback: 'https://placehold.co/400x300/EBF8FE/6B4226?text=5.+Kalemlik' },
+      { key: 'kaplumbaga', label: 'Kaplumbağa', img: 'img/kaplumbaga.jpeg', fallback: 'https://placehold.co/400x300/EBF8FE/6B4226?text=6.+Kaplumba%C4%9Fa' },
+      { key: 'atlikarinca', label: 'Atlıkarınca', img: 'img/atlikarinca.jpeg', fallback: 'https://placehold.co/400x300/EBF8FE/6B4226?text=7.+Atl%C4%B1kar%C4%B1nca' },
+      { key: 'mantar_ev', label: 'Mantar Ev', img: 'img/mantar_ev.jpeg', fallback: 'https://placehold.co/400x300/EBF8FE/6B4226?text=8.+Mantar+Ev' },
+      { key: 'hayalet', label: 'Hayalet', img: 'img/hayalet.jpeg', fallback: 'https://placehold.co/400x300/EBF8FE/6B4226?text=9.+Hayalet' },
+      { key: 'kopek', label: 'Köpek', img: 'img/kopek.jpeg', fallback: 'https://placehold.co/400x300/EBF8FE/6B4226?text=10.+K%C3%B6pek' },
+      { key: 'astronot', label: 'Astronot', img: 'img/astronot.jpeg', fallback: 'https://placehold.co/400x300/EBF8FE/6B4226?text=11.+Astronot' },
+      { key: 'kedi', label: 'Kedi', img: 'img/kedi.jpeg', fallback: 'https://placehold.co/400x300/EBF8FE/6B4226?text=12.+Kedi' }
     ];
 
     const SET_ITEMS = [
-      { key: 'unicorn_set', label: 'Unicorn Seti', img: 'img/unicorn_set.jpg', fallback: 'https://placehold.co/400x300/F3ECE7/6B4226?text=1.+Unicorn+Seti' },
-      { key: 'vazo_set', label: 'Vazo Seti', img: 'img/vazo_set.jpg', fallback: 'https://placehold.co/400x300/F3ECE7/6B4226?text=2.+Vazo+Seti' },
-      { key: 'sevgi_set', label: 'Sevgi Seti', img: 'img/sevgi_set.jpg', fallback: 'https://placehold.co/400x300/F3ECE7/6B4226?text=3.+Sevgi+Seti' },
-      { key: 'penguenler_set', label: 'Penguenler Seti', img: 'img/penguenler_set.jpg', fallback: 'https://placehold.co/400x300/F3ECE7/6B4226?text=4.+Penguenler+Seti' },
-      { key: 'kis_evi_set', label: 'Kış Evi Seti', img: 'img/kis_evi_set.jpg', fallback: 'https://placehold.co/400x300/F3ECE7/6B4226?text=5.+K%C4%B1%C5%9F+Evi+Seti' },
-      { key: 'lotus_set', label: 'Lotus Seti', img: 'img/lotus_set.jpg', fallback: 'https://placehold.co/400x300/F3ECE7/6B4226?text=6.+Lotus+Seti' }
+      { key: 'unicorn_set', label: 'Unicorn Seti', img: 'img/unicorn_set.jpeg', fallback: 'https://placehold.co/400x300/F3ECE7/6B4226?text=1.+Unicorn+Seti' },
+      { key: 'vazo_set', label: 'Vazo Seti', img: 'img/vazo_set.jpeg', fallback: 'https://placehold.co/400x300/F3ECE7/6B4226?text=2.+Vazo+Seti' },
+      { key: 'sevgi_set', label: 'Sevgi Seti', img: 'img/sevgi_set.jpeg', fallback: 'https://placehold.co/400x300/F3ECE7/6B4226?text=3.+Sevgi+Seti' },
+      { key: 'penguenler_set', label: 'Penguenler Seti', img: 'img/penguenler_set.jpeg', fallback: 'https://placehold.co/400x300/F3ECE7/6B4226?text=4.+Penguenler+Seti' },
+      { key: 'kis_evi_set', label: 'Kış Evi Seti', img: 'img/kis_evi_set.jpeg', fallback: 'https://placehold.co/400x300/F3ECE7/6B4226?text=5.+K%C4%B1%C5%9F+Evi+Seti' },
+      { key: 'lotus_set', label: 'Lotus Seti', img: 'img/lotus_set.jpeg', fallback: 'https://placehold.co/400x300/F3ECE7/6B4226?text=6.+Lotus+Seti' }
     ];
 
     const STORAGE_KEY = 'molde_atolye_orders_v1';
