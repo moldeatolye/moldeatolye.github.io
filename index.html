@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Molde Atölye — Okul Etkinlik ve Sipariş Yönetim Paneli</title>
+  <title>Molde Atölye – Okul Etkinlik ve Sipariş Yönetim Paneli</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -29,710 +29,514 @@
         display: none !important;
       }
       body {
-        background: #ffffff !important;
+        background-color: #FFFFFF !important;
       }
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Üst Marka Başlığı -->
-  <header class="bg-[#F9F6EE] border-b border-[#6B4226]/20 sticky top-0 z-30 shadow-xs">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      <!-- Molde Atölye Özel Kanatlı Logo & Slogan -->
-      <div class="flex items-center gap-3">
-        <div class="relative flex items-center justify-center">
-          <svg class="w-40 sm:w-44 h-16" viewBox="0 0 260 95" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Molde Atölye Hayalini Boya">
-            <!-- Sol Kanat -->
-            <path d="M120 42 C96 20, 62 8, 36 10 C46 22, 62 30, 80 34 C56 32, 42 30, 32 33 C44 43, 60 47, 78 48 C58 49, 46 51, 40 55 C54 62, 72 62, 92 58 C78 63, 70 67, 66 71 C82 74, 102 68, 122 56 Z" fill="#8FD9FB" />
-            <!-- Sağ Kanat -->
-            <path d="M140 42 C164 20, 198 8, 224 10 C214 22, 198 30, 180 34 C204 32, 218 30, 228 33 C216 43, 200 47, 182 48 C202 49, 214 51, 220 55 C206 62, 188 62, 168 58 C182 63, 190 67, 194 71 C178 74, 158 68, 138 56 Z" fill="#8FD9FB" />
-            <!-- Molde Yazısı -->
-            <text x="130" y="53" text-anchor="middle" fill="#6B4226" font-family="'Alex Brush', cursive" font-size="44" font-weight="600">Molde</text>
-            <!-- Atölye Alt Başlık -->
-            <text x="172" y="68" text-anchor="middle" fill="#6B4226" font-family="'Cormorant Garamond', serif" font-size="16" font-weight="700" letter-spacing="0.5">Atölye</text>
-            <!-- Hayalini Boya Sloganı -->
-            <text x="130" y="88" text-anchor="middle" fill="#6B4226" font-family="'Alex Brush', cursive" font-size="22">Hayalini Boya</text>
+  <!-- Üst Kurumsal Başlık Çubuğu -->
+  <header class="bg-[#F9F6EE] border-b border-[#6B4226]/15 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
+      
+      <!-- Marka Logosu (Kanatlı Molde Atölye) -->
+      <div class="flex items-center gap-3.5">
+        <div class="w-40 sm:w-44 shrink-0 select-none" aria-label="Molde Atölye Logo">
+          <svg viewBox="0 0 360 120" class="w-full h-auto overflow-visible">
+            <!-- Sol Kanat Katmanları -->
+            <g fill="#8FD9FB" opacity="0.95">
+              <path d="M128,44 C98,24 54,18 14,22 C36,34 68,42 115,50 Z" />
+              <path d="M124,52 C92,38 56,36 22,42 C44,50 74,54 114,57 Z" opacity="0.88" />
+              <path d="M122,60 C94,52 64,53 34,60 C54,65 80,66 115,64 Z" opacity="0.8" />
+              <path d="M124,68 C100,65 76,68 50,76 C68,78 90,76 118,71 Z" opacity="0.72" />
+            </g>
+            <!-- Sağ Kanat Katmanları -->
+            <g fill="#8FD9FB" opacity="0.95">
+              <path d="M232,44 C262,24 306,18 346,22 C324,34 292,42 245,50 Z" />
+              <path d="M236,52 C268,38 304,36 338,42 C316,50 286,54 246,57 Z" opacity="0.88" />
+              <path d="M238,60 C266,52 296,53 326,60 C306,65 280,66 245,64 Z" opacity="0.8" />
+              <path d="M236,68 C260,65 284,68 310,76 C292,78 270,76 242,71 Z" opacity="0.72" />
+            </g>
+            <!-- Merkez Marka Metni -->
+            <text x="180" y="66" text-anchor="middle" fill="#6B4226" class="font-serif-brand" font-size="45" font-weight="700" font-style="italic" letter-spacing="-0.5">Molde</text>
+            <text x="218" y="83" text-anchor="middle" fill="#6B4226" font-size="13" font-weight="700" letter-spacing="1.2">Atölye</text>
+            <text x="180" y="106" text-anchor="middle" fill="#6B4226" class="font-script-brand" font-size="25">Hayatını Boya</text>
           </svg>
         </div>
-        <div class="hidden md:block border-l border-[#6B4226]/20 pl-3">
-          <p class="text-xs font-bold uppercase tracking-wider text-[#6B4226]">Okul Etkinlik &amp; Sipariş Sistemi</p>
-          <p class="text-[11px] text-stone-500">Hızlı Sınıf Girişi • Otomatik Tahsilat • Atölye Döküm Özeti</p>
+        <div class="hidden md:block border-l border-[#6B4226]/20 pl-3.5">
+          <h1 class="text-sm font-extrabold tracking-wide text-[#6B4226] uppercase">Okul Etkinlik &amp; Sipariş Sistemi</h1>
+          <p class="text-xs text-[#6B4226]/75">Hızlı Sınıf Girişi • Otomatik Tahsilat • Atölye Döküm Özeti</p>
         </div>
       </div>
 
-      <!-- Sağ Üst Kontrol Butonları -->
+      <!-- Sağ Üst Kontrol ve Yönetim Paneli Giriş Alanı -->
       <div class="flex flex-wrap items-center gap-2 no-print">
-        <!-- Öğretmen Modunda Sağ Üstte Görünen Yönetim Paneli Giriş Tuşu -->
+        <!-- Varsayılan (Öğretmen Görünümü) Giriş Butonu -->
         <button
-          id="adminLoginBtn"
+          id="btnOpenAdminLogin"
           type="button"
           onclick="openAdminLoginModal()"
-          class="px-3.5 py-2 rounded-xl bg-[#6B4226] hover:bg-[#52311B] text-[#F9F6EE] border border-[#6B4226] text-xs font-bold transition flex items-center gap-1.5 shadow-xs cursor-pointer"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#6B4226] text-[#F9F6EE] hover:bg-[#56341D] shadow-sm transition"
         >
-          <svg class="w-4 h-4 text-[#8FD9FB]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-          </svg>
-          <span>Yönetim Paneli</span>
+          <span>🔒 Yönetim Paneli</span>
         </button>
 
         <!-- Sadece Yetkili Girişi Yapıldığında Açılan Admin Araçları -->
         <div id="adminHeaderControls" class="hidden flex-wrap items-center gap-2">
           <span id="syncStatusBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#6B4226]/20 text-[#6B4226]">
-            <span class="w-2 h-2 rounded-full bg-[#8FD9FB]"></span>
-            <span>Yerel Kayıt Aktif</span>
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            <span>Buluta Bağlanıyor...</span>
           </span>
 
           <button
             type="button"
             onclick="openSheetsModal()"
-            class="px-3.5 py-2 rounded-xl bg-[#8FD9FB]/45 hover:bg-[#8FD9FB] text-[#6B4226] border border-[#8FD9FB] text-xs font-bold transition flex items-center gap-1.5 cursor-pointer"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#EBF8FE] text-[#6B4226] border border-[#8FD9FB] hover:bg-[#d8f1fd] transition"
           >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
-            </svg>
-            <span>E-Tablo Bağlantısı</span>
+            <span>🔗 E-Tablo Bağlantısı</span>
           </button>
 
           <button
             type="button"
             onclick="openClearAllModal()"
-            class="px-3.5 py-2 rounded-xl bg-white hover:bg-red-50 text-red-700 border border-red-200 text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-red-700 border border-red-200 hover:bg-red-50 transition"
           >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-            </svg>
-            <span>Tümünü Temizle</span>
+            <span>🗑 Tümünü Temizle</span>
           </button>
 
           <button
             type="button"
             onclick="logoutAdmin()"
-            class="px-3 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-300 text-xs font-bold transition flex items-center gap-1 cursor-pointer"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#6B4226]/10 text-[#6B4226] hover:bg-[#6B4226]/20 transition"
           >
             <span>Çıkış Yap</span>
           </button>
         </div>
       </div>
     </div>
-
-    <!-- Sekme Navigasyonu (Sadece Yönetim Paneli Yetkilisine Görünür) -->
-    <div id="adminNavBar" class="hidden bg-white/80 border-t border-[#6B4226]/15 no-print">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 flex overflow-x-auto gap-1.5 py-2">
-        <button
-          id="tab-entry"
-          type="button"
-          onclick="switchTab('entry')"
-          class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap flex items-center gap-2 bg-[#6B4226] text-[#F9F6EE] cursor-pointer"
-        >
-          <span>+ Hızlı Sipariş Girişi</span>
-        </button>
-
-        <button
-          id="tab-classes"
-          type="button"
-          onclick="switchTab('classes')"
-          class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap flex items-center gap-2 text-[#6B4226] hover:bg-[#F9F6EE] cursor-pointer"
-        >
-          <span>Sınıf Sipariş Fişi</span>
-          <span id="badge-classes" class="px-2 py-0.5 rounded-full text-[11px] bg-[#8FD9FB] text-[#6B4226] font-extrabold">0</span>
-        </button>
-
-        <button
-          id="tab-schools"
-          type="button"
-          onclick="switchTab('schools')"
-          class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap flex items-center gap-2 text-[#6B4226] hover:bg-[#F9F6EE] cursor-pointer"
-        >
-          <span>Okul Sipariş Fişi &amp; Döküm</span>
-        </button>
-
-        <button
-          id="tab-archive"
-          type="button"
-          onclick="switchTab('archive')"
-          class="tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap flex items-center gap-2 text-[#6B4226] hover:bg-[#F9F6EE] cursor-pointer"
-        >
-          <span>Arşiv (Ödendi)</span>
-          <span id="badge-archive" class="px-2 py-0.5 rounded-full text-[11px] bg-[#F3ECE7] text-[#6B4226] font-extrabold">0</span>
-        </button>
-      </div>
-    </div>
   </header>
 
   <!-- Ana İçerik Alanı -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-    <!-- Öğretmen Bilgilendirme Şeridi (Sadece Öğretmen Görünümünde) -->
-    <section id="teacherWelcomeBanner" class="bg-white rounded-2xl p-4 sm:p-5 border border-[#6B4226]/15 shadow-xs flex flex-wrap items-center justify-between gap-3">
-      <div class="space-y-0.5">
-        <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#8FD9FB]/50 text-[#6B4226] text-[11px] font-extrabold uppercase tracking-wider">Öğretmen Sipariş Formu</span>
-        <h1 class="text-base sm:text-lg font-extrabold text-[#6B4226]">Sınıfınız İçin Etkinlik ve Ürün Seçimini Tamamlayın</h1>
-        <p class="text-xs text-stone-500">Okul adı, şube, etkinlik günü ve model adetlerini girip siparişi doğrudan Molde Atölye ekibine iletebilirsiniz.</p>
+    <!-- Yönetici Navigasyon Sekmeleri (Sadece Yetkili Girişinde Görünür) -->
+    <nav id="adminNavTabs" class="hidden flex-wrap items-center gap-2 border-b border-[#6B4226]/15 pb-3 no-print">
+      <button
+        type="button"
+        id="tabBtn-entry"
+        onclick="switchTab('entry')"
+        class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#6B4226] text-[#F9F6EE] shadow-sm transition"
+      >
+        + Hızlı Sipariş Girişi
+      </button>
+      <button
+        type="button"
+        id="tabBtn-classes"
+        onclick="switchTab('classes')"
+        class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-[#6B4226] border border-[#6B4226]/20 hover:bg-[#FAF8F5] transition"
+      >
+        Sınıf Sipariş Fişi <span id="badgeActiveClasses" class="ml-1 px-2 py-0.5 rounded-full text-xs bg-[#EBF8FE] text-[#6B4226]">0</span>
+      </button>
+      <button
+        type="button"
+        id="tabBtn-schools"
+        onclick="switchTab('schools')"
+        class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-[#6B4226] border border-[#6B4226]/20 hover:bg-[#FAF8F5] transition"
+      >
+        Okul Sipariş Fişi &amp; Döküm
+      </button>
+      <button
+        type="button"
+        id="tabBtn-archive"
+        onclick="switchTab('archive')"
+        class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-[#6B4226] border border-[#6B4226]/20 hover:bg-[#FAF8F5] transition"
+      >
+        Arşiv (Ödendi) <span id="badgeArchiveClasses" class="ml-1 px-2 py-0.5 rounded-full text-xs bg-emerald-100 text-emerald-800">0</span>
+      </button>
+    </nav>
+
+    <!-- Üst Özet KPI Kartları (Sadece Yetkili Girişinde Görünür) -->
+    <section id="adminKpiSection" class="hidden grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 no-print">
+      <div class="bg-white rounded-2xl p-4 border border-[#6B4226]/15 shadow-sm">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-[#6B4226]/70">Aktif Okul Sayısı</div>
+        <div id="kpiActiveSchools" class="text-2xl sm:text-3xl font-extrabold text-[#6B4226] mt-1">0</div>
+        <div class="text-xs text-[#6B4226]/65 mt-0.5">Ödemesi bekleyen okullar</div>
       </div>
-      <div class="text-xs text-[#6B4226] bg-[#F9F6EE] px-3.5 py-2.5 rounded-xl border border-[#6B4226]/15 font-semibold">
-        Destek Hattı: 0(507) 648 10 80
+      <div class="bg-white rounded-2xl p-4 border border-[#6B4226]/15 shadow-sm">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-[#6B4226]/70">Bekleyen Sınıf / Şube</div>
+        <div id="kpiActiveClasses" class="text-2xl sm:text-3xl font-extrabold text-[#6B4226] mt-1">0</div>
+        <div class="text-xs text-[#6B4226]/65 mt-0.5">Aktif şube siparişleri</div>
+      </div>
+      <div class="bg-white rounded-2xl p-4 border border-[#6B4226]/15 shadow-sm">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-[#6B4226]/70">Toplam Üretim Adedi</div>
+        <div id="kpiTotalItems" class="text-2xl sm:text-3xl font-extrabold text-[#6B4226] mt-1">0</div>
+        <div id="kpiItemBreakdown" class="text-xs text-[#6B4226]/65 mt-0.5">0 tekli • 0 set</div>
+      </div>
+      <div class="bg-[#6B4226] rounded-2xl p-4 text-[#F9F6EE] shadow-sm">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-[#8FD9FB]">Tahsil Edilecek Tutar</div>
+        <div id="kpiTotalRevenue" class="text-2xl sm:text-3xl font-extrabold mt-1">0 ₺</div>
+        <div class="text-xs text-[#F9F6EE]/80 mt-0.5">Aktif sınıflar genel toplamı</div>
       </div>
     </section>
 
-    <!-- Üst Özet Kartları (Sadece Yönetim Paneli Yetkilisine Görünür) -->
-    <section id="adminKpiSection" class="hidden grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-      <div class="bg-white rounded-2xl p-4 border border-[#6B4226]/15 shadow-xs">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-stone-400">Aktif Okul Sayısı</p>
-        <p id="kpiSchools" class="text-2xl sm:text-3xl font-extrabold text-[#6B4226] mt-1">0</p>
-        <p class="text-[11px] text-stone-500 mt-0.5">Ödemesi bekleyen okullar</p>
+    <!-- 1. SEKME: SİPARİŞ GİRİŞ FORMU (Hem Öğretmen Hem Yönetici Görür) -->
+    <section id="view-entry" class="space-y-6">
+      
+      <!-- Öğretmen Sipariş Gönderim Onay Banner'ı -->
+      <div id="teacherSubmitBanner" class="hidden bg-emerald-50 border-2 border-emerald-500/40 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="text-sm font-extrabold text-emerald-900">✓ Siparişiniz Molde Atölye Sistemine Başarıyla İletildi!</div>
+          <p id="teacherSubmitDetail" class="text-xs text-emerald-800 mt-0.5"></p>
+        </div>
+        <button type="button" onclick="document.getElementById('teacherSubmitBanner').classList.add('hidden')" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition">Tamam</button>
       </div>
-      <div class="bg-white rounded-2xl p-4 border border-[#6B4226]/15 shadow-xs">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-stone-400">Bekleyen Sınıf / Şube</p>
-        <p id="kpiClasses" class="text-2xl sm:text-3xl font-extrabold text-[#6B4226] mt-1">0</p>
-        <p class="text-[11px] text-stone-500 mt-0.5">Aktif şube siparişleri</p>
-      </div>
-      <div class="bg-white rounded-2xl p-4 border border-[#6B4226]/15 shadow-xs">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-stone-400">Toplam Üretim Adedi</p>
-        <p id="kpiTotalItems" class="text-2xl sm:text-3xl font-extrabold text-[#6B4226] mt-1">0</p>
-        <p id="kpiBreakdown" class="text-[11px] text-stone-500 mt-0.5">0 tekli • 0 set</p>
-      </div>
-      <div class="bg-[#6B4226] text-[#F9F6EE] rounded-2xl p-4 shadow-xs">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-[#8FD9FB]">Tahsil Edilecek Tutar</p>
-        <p id="kpiTotalRevenue" class="text-2xl sm:text-3xl font-extrabold mt-1">0 ₺</p>
-        <p class="text-[11px] text-[#F9F6EE]/80 mt-0.5">Aktif sınıflar genel toplamı</p>
-      </div>
-    </section>
 
-    <!-- SEKME 1: HIZLI SİPARİŞ GİRİŞİ -->
-    <section id="view-entry" class="space-y-5">
-      <form id="orderForm" onsubmit="handleOrderSubmit(event)" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-
-        <!-- Sol Ana Form (8 Kolon) -->
-        <div class="lg:col-span-8 space-y-5">
-
+      <form id="orderForm" onsubmit="handleOrderSubmit(event)" class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+        
+        <!-- Sol 2 Sütun: Adım 1, 2, 3, 4 -->
+        <div class="lg:col-span-2 space-y-6">
+          
           <!-- Adım 1: Etkinlik Seçeneği -->
-          <div class="bg-white rounded-2xl p-5 border border-[#6B4226]/15 shadow-xs space-y-3.5">
-            <div class="flex items-center justify-between">
+          <div class="bg-white rounded-2xl p-5 border border-[#6B4226]/15 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
               <div class="flex items-center gap-2.5">
-                <span class="w-7 h-7 rounded-lg bg-[#6B4226] text-[#F9F6EE] text-xs font-extrabold flex items-center justify-center">1</span>
-                <h2 class="text-sm sm:text-base font-extrabold text-[#6B4226]">Etkinlik Seçeneği</h2>
+                <span class="w-7 h-7 rounded-lg bg-[#6B4226] text-[#F9F6EE] font-extrabold text-xs flex items-center justify-center">1</span>
+                <h2 class="text-base font-extrabold text-[#6B4226]">Etkinlik Seçeneği</h2>
               </div>
-              <span class="text-xs text-stone-400">Fiyat tarifesini belirler</span>
+              <span class="text-xs text-[#6B4226]/65">Fiyat tarifesini belirler</span>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-              <!-- Seçenek A: Taş Biblo Boyama -->
-              <div
-                id="card-boyama"
-                onclick="selectActivity('Taş Biblo Boyama')"
-                class="rounded-2xl p-4 border-2 border-[#6B4226] bg-[#F9F6EE]/70 cursor-pointer transition space-y-2.5"
-              >
-                <div class="flex items-center justify-between">
-                  <span class="font-extrabold text-[#6B4226] text-sm sm:text-base">Taş Biblo Boyama</span>
-                  <span id="check-boyama" class="w-6 h-6 rounded-full bg-[#6B4226] text-[#F9F6EE] text-xs font-bold flex items-center justify-center">✓</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button type="button" id="btnActivityBoyama" onclick="selectActivity('Taş Biblo Boyama')" class="text-left p-4 rounded-xl border-2 border-[#6B4226] bg-[#FAF8F5] transition relative">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-extrabold text-sm text-[#6B4226]">Taş Biblo Boyama</span>
+                  <span id="checkBoyama" class="w-5 h-5 rounded-full bg-[#6B4226] text-white flex items-center justify-center text-xs font-bold">✓</span>
                 </div>
-                <div class="border-t border-[#6B4226]/15 pt-2.5 space-y-1 text-xs">
-                  <div class="flex justify-between">
-                    <span class="text-stone-600">Tekli Objeler (12 çeşit):</span>
-                    <span class="font-extrabold text-[#6B4226]">80 ₺</span>
-                  </div>
-                  <div class="flex justify-between">
-                    <span class="text-stone-600">Dekoratif Setler (6 çeşit):</span>
-                    <span class="font-extrabold text-[#6B4226]">100 ₺</span>
-                  </div>
+                <div class="space-y-1 text-xs text-[#6B4226]/80">
+                  <div class="flex justify-between"><span>Tekli Objeler (12 çeşit):</span><strong class="text-[#6B4226]">80 ₺</strong></div>
+                  <div class="flex justify-between"><span>Dekoratif Setler (6 çeşit):</span><strong class="text-[#6B4226]">100 ₺</strong></div>
                 </div>
-              </div>
+              </button>
 
-              <!-- Seçenek B: Taş Biblo Döküm -->
-              <div
-                id="card-dokum"
-                onclick="selectActivity('Taş Biblo Döküm')"
-                class="rounded-2xl p-4 border-2 border-[#6B4226]/20 bg-white hover:border-[#6B4226]/50 cursor-pointer transition space-y-2.5"
-              >
-                <div class="flex items-center justify-between">
-                  <span class="font-extrabold text-[#6B4226] text-sm sm:text-base">Taş Biblo Döküm</span>
-                  <span id="check-dokum" class="w-6 h-6 rounded-full border-2 border-stone-300 text-transparent text-xs font-bold flex items-center justify-center">✓</span>
+              <button type="button" id="btnActivityDokum" onclick="selectActivity('Taş Biblo Döküm')" class="text-left p-4 rounded-xl border-2 border-[#6B4226]/20 bg-white hover:border-[#6B4226]/40 transition relative">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-extrabold text-sm text-[#6B4226]">Taş Biblo Döküm</span>
+                  <span id="checkDokum" class="w-5 h-5 rounded-full border border-[#6B4226]/30 flex items-center justify-center text-xs"></span>
                 </div>
-                <div class="border-t border-[#6B4226]/15 pt-2.5 space-y-1 text-xs">
-                  <div class="flex justify-between gap-2">
-                    <span class="text-stone-600">Sabit Yıldız Mumluk Dökümü + Seçili Obje (12 çeşit):</span>
-                    <span class="font-extrabold text-[#6B4226] whitespace-nowrap">150 ₺</span>
-                  </div>
-                  <div class="flex justify-between">
-                    <span class="text-stone-400">Dekoratif Setler:</span>
-                    <span class="font-semibold text-stone-400">Kapalı</span>
-                  </div>
+                <div class="space-y-1 text-xs text-[#6B4226]/80">
+                  <div class="flex justify-between"><span>Sabit Yıldız Mumluk + Seçili Obje:</span><strong class="text-[#6B4226]">150 ₺</strong></div>
+                  <div class="flex justify-between"><span>Dekoratif Setler:</span><span class="text-gray-500">Kapalı</span></div>
                 </div>
-              </div>
+              </button>
             </div>
           </div>
 
           <!-- Adım 2: Okul, Sınıf ve Etkinlik Tarihi -->
-          <div class="bg-white rounded-2xl p-5 border border-[#6B4226]/15 shadow-xs space-y-3.5">
-            <div class="flex items-center justify-between">
+          <div class="bg-white rounded-2xl p-5 border border-[#6B4226]/15 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
               <div class="flex items-center gap-2.5">
-                <span class="w-7 h-7 rounded-lg bg-[#6B4226] text-[#F9F6EE] text-xs font-extrabold flex items-center justify-center">2</span>
-                <h2 class="text-sm sm:text-base font-extrabold text-[#6B4226]">Okul, Sınıf ve Etkinlik Tarihi</h2>
+                <span class="w-7 h-7 rounded-lg bg-[#6B4226] text-[#F9F6EE] font-extrabold text-xs flex items-center justify-center">2</span>
+                <h2 class="text-base font-extrabold text-[#6B4226]">Okul, Sınıf ve Etkinlik Tarihi</h2>
               </div>
-              <span class="text-[11px] text-stone-400">Boşluk &amp; noktalı harfler otomatik düzeltilir</span>
+              <span class="text-xs text-[#6B4226]/65">Boşluk &amp; noktalı harfler otomatik düzeltilir</span>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
-              <!-- Okul Adı -->
-              <div class="sm:col-span-5 space-y-1.5">
-                <label for="schoolInput" class="block text-xs font-semibold text-stone-700">Okul Adı *</label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-[#6B4226] mb-1.5">Okul Adı *</label>
                 <input
-                  id="schoolInput"
                   type="text"
-                  list="existingSchoolsList"
+                  id="schoolNameInput"
+                  list="schoolDatalist"
+                  oninput="handleSchoolNameInput()"
+                  placeholder="Örn: Aşık Veysel İlkokulu"
                   required
-                  placeholder="Örn: Aşık Veysel Bilecik Bozüyük"
-                  oninput="updateSchoolPreview()"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-[#6B4226]/25 bg-[#F9F6EE]/60 focus:bg-white focus:border-[#6B4226] focus:ring-2 focus:ring-[#8FD9FB] outline-none text-sm font-medium transition"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-[#6B4226]/25 bg-[#FAF8F5] text-sm font-medium focus:outline-none focus:border-[#8FD9FB] focus:bg-white transition"
                 />
-                <datalist id="existingSchoolsList"></datalist>
-
-                <div class="flex items-center gap-1.5 text-[11px] text-stone-500 pt-0.5">
+                <datalist id="schoolDatalist"></datalist>
+                <div id="schoolMemoryHint" class="hidden mt-1.5 flex items-center gap-1.5 text-[11px] text-[#6B4226]/70">
                   <span>Kayıt:</span>
-                  <span id="normalizedSchoolPreview" class="font-mono font-bold px-2 py-0.5 rounded-md bg-[#EBF8FE] border border-[#8FD9FB] text-[#6B4226] truncate">—</span>
+                  <span id="schoolQuickStatus" class="px-2 py-0.5 rounded bg-[#EBF8FE] text-[#6B4226] font-bold">Yeni Okul</span>
                 </div>
               </div>
 
-              <!-- Sınıf / İsim -->
-              <div class="sm:col-span-3 space-y-1.5">
-                <label for="classInput" class="block text-xs font-semibold text-stone-700">Sınıf / Şube *</label>
+              <div>
+                <label class="block text-xs font-bold text-[#6B4226] mb-1.5">Sınıf / Şube *</label>
                 <input
-                  id="classInput"
                   type="text"
-                  required
+                  id="classNameInput"
                   placeholder="Örn: 3A, 1E"
-                  class="w-full px-3.5 py-2.5 rounded-xl border border-[#6B4226]/25 bg-[#F9F6EE]/60 focus:bg-white focus:border-[#6B4226] focus:ring-2 focus:ring-[#8FD9FB] outline-none text-sm font-medium transition"
-                />
-                <p class="text-[11px] text-stone-400 pt-0.5">Şube / Öğretmen</p>
-              </div>
-
-              <!-- Etkinlik Tarihi (Takvim) -->
-              <div class="sm:col-span-4 space-y-1.5">
-                <label for="eventDateInput" class="block text-xs font-semibold text-stone-700">Etkinlik Tarihi *</label>
-                <input
-                  id="eventDateInput"
-                  type="date"
                   required
-                  class="w-full px-3 py-2.5 rounded-xl border border-[#6B4226]/25 bg-[#F9F6EE]/60 focus:bg-white focus:border-[#6B4226] focus:ring-2 focus:ring-[#8FD9FB] outline-none text-sm font-semibold text-[#6B4226] transition cursor-pointer"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-[#6B4226]/25 bg-[#FAF8F5] text-sm font-medium focus:outline-none focus:border-[#8FD9FB] focus:bg-white transition"
                 />
-                <p class="text-[11px] text-stone-400 pt-0.5">Okul etkinlik günü</p>
+                <div class="mt-1.5 text-[11px] text-[#6B4226]/70">Şube / Öğretmen</div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-[#6B4226] mb-1.5">Etkinlik Tarihi *</label>
+                <input
+                  type="date"
+                  id="eventDateInput"
+                  required
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-[#6B4226]/25 bg-[#FAF8F5] text-sm font-medium focus:outline-none focus:border-[#8FD9FB] focus:bg-white transition"
+                />
+                <div class="mt-1.5 text-[11px] text-[#6B4226]/70">Okul etkinlik günü</div>
               </div>
             </div>
           </div>
 
-          <!-- Adım 3: Tekli Objeler (12 Model - Fiziksel Katalog Sırası) -->
-          <div class="bg-white rounded-2xl p-5 border border-[#6B4226]/15 shadow-xs space-y-3.5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
+          <!-- Adım 3: Tekli Objeler (12 Model - Fotoğraflı) -->
+          <div class="bg-white rounded-2xl p-5 border border-[#6B4226]/15 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
               <div class="flex items-center gap-2.5">
-                <span class="w-7 h-7 rounded-lg bg-[#6B4226] text-[#F9F6EE] text-xs font-extrabold flex items-center justify-center">3</span>
+                <span class="w-7 h-7 rounded-lg bg-[#6B4226] text-[#F9F6EE] font-extrabold text-xs flex items-center justify-center">3</span>
                 <div>
-                  <h2 class="text-sm sm:text-base font-extrabold text-[#6B4226]">Tekli Objeler (12 Model)</h2>
-                  <p class="text-[11px] text-stone-400">Fotoğrafa tıklayarak büyütebilir, alttan adet girebilirsiniz</p>
+                  <h2 class="text-base font-extrabold text-[#6B4226]">Tekli Objeler (12 Model)</h2>
+                  <p class="text-xs text-[#6B4226]/65">Fotoğrafa tıklayarak büyütebilir, alttan adet girebilirsiniz</p>
                 </div>
               </div>
-              <span id="singlePriceBadge" class="px-3 py-1 rounded-full bg-[#8FD9FB]/45 text-[#6B4226] text-xs font-extrabold">Birim: 80 ₺</span>
+              <span id="singleUnitPriceBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-[#EBF8FE] text-[#6B4226]">Birim: 80 ₺</span>
             </div>
 
-            <div id="singleItemsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+            <div id="singleProductsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
           </div>
 
-          <!-- Adım 4: Dekoratif Set Ürünleri (6 Model - Fiziksel Katalog Sırası) -->
-          <div id="setItemsSection" class="bg-white rounded-2xl p-5 border border-[#6B4226]/15 shadow-xs space-y-3.5 transition">
-            <div class="flex flex-wrap items-center justify-between gap-2">
+          <!-- Adım 4: Dekoratif Set Ürünleri (6 Model - Fotoğraflı) -->
+          <div id="setSectionCard" class="bg-white rounded-2xl p-5 border border-[#6B4226]/15 shadow-sm transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
               <div class="flex items-center gap-2.5">
-                <span class="w-7 h-7 rounded-lg bg-[#6B4226] text-[#F9F6EE] text-xs font-extrabold flex items-center justify-center">4</span>
+                <span class="w-7 h-7 rounded-lg bg-[#6B4226] text-[#F9F6EE] font-extrabold text-xs flex items-center justify-center">4</span>
                 <div>
-                  <h2 class="text-sm sm:text-base font-extrabold text-[#6B4226]">Dekoratif Set Ürünleri (6 Model)</h2>
-                  <p id="setItemsSubtitle" class="text-[11px] text-stone-400">Katalog sırası: Unicorn, Vazo, Sevgi, Penguenler, Kış Evi, Lotus</p>
+                  <h2 class="text-base font-extrabold text-[#6B4226]">Dekoratif Set Ürünleri (6 Model)</h2>
+                  <p class="text-xs text-[#6B4226]/65">Katalog sırası: Unicorn, Vazo, Sevgi, Penguenler, Kış Evi, Lotus</p>
                 </div>
               </div>
-              <span id="setPriceBadge" class="px-3 py-1 rounded-full bg-[#8FD9FB]/45 text-[#6B4226] text-xs font-extrabold">Birim: 100 ₺</span>
+              <span id="setUnitPriceBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-[#EBF8FE] text-[#6B4226]">Birim: 100 ₺</span>
             </div>
 
-            <div id="setItemsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+            <div id="dokumSetNote" class="hidden mb-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-900">
+              ℹ️ "Taş Biblo Döküm" etkinliğinde dekoratif set seçimi kapalıdır.
+            </div>
+
+            <div id="setProductsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
           </div>
 
         </div>
 
-        <!-- Sağ Canlı Hesaplama Özeti (4 Kolon) -->
-        <div class="lg:col-span-4 lg:sticky lg:top-32 space-y-4">
-          <div class="bg-white rounded-2xl p-5 border-2 border-[#6B4226]/25 shadow-sm space-y-4">
-            <div class="flex items-center justify-between border-b border-[#6B4226]/15 pb-3">
-              <h3 class="font-extrabold text-[#6B4226] text-base">Sınıf Sipariş Özeti</h3>
-              <span id="summaryActivityTag" class="px-2.5 py-1 rounded-lg bg-[#8FD9FB]/45 text-[#6B4226] text-[11px] font-bold">Taş Biblo Boyama</span>
-            </div>
-
-            <div class="space-y-2.5 text-sm">
-              <div class="flex justify-between text-stone-600">
-                <span>Tekli Obje Adedi:</span>
-                <span id="liveSingleCount" class="font-bold text-stone-800">0 adet</span>
-              </div>
-              <div class="flex justify-between text-stone-600">
-                <span>Tekli Obje Tutarı:</span>
-                <span id="liveSingleTotal" class="font-bold text-stone-800">0 ₺</span>
-              </div>
-              <div class="flex justify-between text-stone-600">
-                <span>Dekoratif Set Adedi:</span>
-                <span id="liveSetCount" class="font-bold text-stone-800">0 adet</span>
-              </div>
-              <div class="flex justify-between text-stone-600">
-                <span>Dekoratif Set Tutarı:</span>
-                <span id="liveSetTotal" class="font-bold text-stone-800">0 ₺</span>
-              </div>
-            </div>
-
-            <div class="bg-[#F9F6EE] rounded-xl p-3.5 border border-[#6B4226]/15 space-y-1">
-              <div class="flex justify-between text-xs text-stone-500">
-                <span>Sınıf Toplam Ürün:</span>
-                <span id="liveGrandCount" class="font-bold text-[#6B4226]">0 adet</span>
-              </div>
-              <div class="flex justify-between items-baseline pt-1">
-                <span class="text-xs font-bold uppercase text-[#6B4226]">Alınacak Sınıf Ücreti:</span>
-                <span id="liveGrandTotal" class="text-2xl font-extrabold text-[#6B4226]">0 ₺</span>
-              </div>
-            </div>
-
-            <div class="space-y-2 pt-1">
-              <button
-                id="submitOrderBtn"
-                type="submit"
-                class="w-full py-3.5 px-4 rounded-xl bg-[#6B4226] hover:bg-[#52311B] text-[#F9F6EE] font-extrabold text-sm shadow-sm transition flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <span>✓ Siparişi Molde Atölye'ye Gönder</span>
-              </button>
-
-              <button
-                type="button"
-                onclick="resetEntryForm(false)"
-                class="w-full py-2.5 px-4 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-600 font-semibold text-xs transition cursor-pointer"
-              >
-                Formu Sıfırla
-              </button>
-            </div>
-
-            <!-- Öğretmen Sipariş Gönderim Onay Kutusu -->
-            <div id="teacherOrderSuccessBox" class="hidden rounded-xl p-3.5 bg-[#EBF8FE] border border-[#8FD9FB] text-xs text-[#6B4226] space-y-1">
-              <p class="font-extrabold">✓ Siparişiniz başarıyla iletildi!</p>
-              <p id="teacherOrderSuccessText" class="text-[11px] leading-relaxed">Aynı okulun başka bir şubesi varsa şube adını yazıp yeni sipariş gönderebilirsiniz.</p>
-            </div>
-
-            <p class="text-[11px] text-stone-400 leading-relaxed">
-              💡 Kaydettiğinizde <strong>Okul Adı</strong> ve <strong>Etkinlik Tarihi</strong> korunur; aynı okulun diğer şubelerini hızlıca art arda girebilirsiniz.
-            </p>
+        <!-- Sağ Sütun: Canlı Sınıf Sipariş Özeti ve Gönderim -->
+        <div class="bg-white rounded-2xl p-5 border border-[#6B4226]/15 shadow-sm lg:sticky lg:top-24 space-y-4">
+          <div class="flex items-center justify-between border-b border-[#6B4226]/10 pb-3">
+            <h3 class="text-base font-extrabold text-[#6B4226]">Sınıf Sipariş Özeti</h3>
+            <span id="summaryActivityBadge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#EBF8FE] text-[#6B4226]">Taş Biblo Boyama</span>
           </div>
+
+          <div class="space-y-2.5 text-sm">
+            <div class="flex justify-between text-[#6B4226]/80">
+              <span>Tekli Obje Adedi:</span>
+              <strong id="summarySingleQty" class="text-[#6B4226]">0 adet</strong>
+            </div>
+            <div class="flex justify-between text-[#6B4226]/80">
+              <span>Tekli Obje Tutarı:</span>
+              <strong id="summarySingleAmount" class="text-[#6B4226]">0 ₺</strong>
+            </div>
+            <div class="flex justify-between text-[#6B4226]/80">
+              <span>Dekoratif Set Adedi:</span>
+              <strong id="summarySetQty" class="text-[#6B4226]">0 adet</strong>
+            </div>
+            <div class="flex justify-between text-[#6B4226]/80">
+              <span>Dekoratif Set Tutarı:</span>
+              <strong id="summarySetAmount" class="text-[#6B4226]">0 ₺</strong>
+            </div>
+          </div>
+
+          <div class="bg-[#FAF8F5] rounded-xl p-4 border border-[#6B4226]/15 space-y-1.5">
+            <div class="flex justify-between text-xs text-[#6B4226]/75">
+              <span>Sınıf Toplam Ürün:</span>
+              <strong id="summaryTotalQty">0 adet</strong>
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-xs font-extrabold uppercase text-[#6B4226]">Alınacak Sınıf Ücreti:</span>
+              <span id="summaryTotalAmount" class="text-2xl font-extrabold text-[#6B4226]">0 ₺</span>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-3.5 px-4 rounded-xl bg-[#6B4226] text-[#F9F6EE] font-extrabold text-sm hover:bg-[#56341D] shadow-md transition flex items-center justify-center gap-2"
+          >
+            <span>✓ Siparişi Kaydet ve Gönder</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="resetFullForm()"
+            class="w-full py-2.5 px-4 rounded-xl bg-[#FAF8F5] text-[#6B4226] border border-[#6B4226]/20 font-bold text-xs hover:bg-[#F3ECE7] transition"
+          >
+            Formu Sıfırla
+          </button>
+
+          <p class="text-[11px] text-[#6B4226]/70 leading-relaxed">
+            💡 Kaydettiğinizde <strong>Okul Adı</strong> ve <strong>Etkinlik Tarihi</strong> korunur; aynı okulun diğer şubelerini hızlıca art arda girebilirsiniz.
+          </p>
         </div>
 
       </form>
     </section>
 
-    <!-- SEKME 2: SINIF SİPARİŞ FİŞİ -->
+    <!-- 2. SEKME: SINIF SİPARİŞ FİŞİ (Sadece Yönetici Görür) -->
     <section id="view-classes" class="hidden space-y-4">
-      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#6B4226]/15 shadow-xs space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="bg-white rounded-2xl p-5 border border-[#6B4226]/15 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div>
-            <h2 class="text-base sm:text-lg font-extrabold text-[#6B4226]">Sınıf Sipariş Fişi (Aktif / Bekleyen)</h2>
-            <p class="text-xs text-stone-500">Aynı okullar alfabetik alt alta dizilir; kendi içinde en son girilen sınıf en üsttedir.</p>
+            <h2 class="text-base font-extrabold text-[#6B4226]">Aktif Sınıf Sipariş Fişleri</h2>
+            <p class="text-xs text-[#6B4226]/70">Tahsilatı tamamlanan sınıfları "Ödendi" yaparak arşive aktarabilirsiniz</p>
           </div>
-
-          <div class="flex flex-wrap items-center gap-2.5 no-print">
-            <div class="relative flex-1 sm:w-56">
-              <input
-                id="classSearchInput"
-                type="text"
-                placeholder="Okul veya sınıf ara..."
-                oninput="renderAll()"
-                class="w-full pl-9 pr-3 py-2 rounded-xl border border-[#6B4226]/25 bg-[#F9F6EE]/60 focus:bg-white focus:border-[#6B4226] outline-none text-xs sm:text-sm"
-              />
-              <svg class="w-4 h-4 text-stone-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-              </svg>
-            </div>
-
-            <div class="flex items-center gap-1.5">
-              <input
-                id="classDateFilterInput"
-                type="date"
-                title="Etkinlik tarihine göre filtrele"
-                onchange="renderAll()"
-                class="px-3 py-2 rounded-xl border border-[#6B4226]/25 bg-[#F9F6EE]/60 focus:bg-white focus:border-[#6B4226] outline-none text-xs sm:text-sm font-medium text-[#6B4226] cursor-pointer"
-              />
-              <button
-                id="clearDateFilterBtn"
-                type="button"
-                onclick="clearDateFilter()"
-                title="Tarih filtresini sıfırla"
-                class="hidden px-2.5 py-2 rounded-xl bg-[#8FD9FB]/50 hover:bg-[#8FD9FB] text-[#6B4226] text-xs font-bold cursor-pointer"
-              >
-                ✕
-              </button>
-            </div>
-
-            <button
-              type="button"
-              onclick="window.print()"
-              class="px-3.5 py-2 rounded-xl border border-[#6B4226]/30 hover:bg-[#F9F6EE] text-[#6B4226] text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
-            >
-              <span>🖨️ Yazdır</span>
+          <div class="flex items-center gap-2 no-print">
+            <select id="schoolFilterSelect" onchange="renderAll()" class="px-3 py-2 rounded-xl border border-[#6B4226]/20 bg-[#FAF8F5] text-xs font-bold text-[#6B4226]">
+              <option value="ALL">Tüm Aktif Okullar</option>
+            </select>
+            <button type="button" onclick="window.print()" class="px-3 py-2 rounded-xl bg-[#EBF8FE] text-[#6B4226] border border-[#8FD9FB] text-xs font-bold hover:bg-[#d8f1fd] transition">
+              🖨 Yazdır
             </button>
           </div>
         </div>
 
-        <div class="overflow-x-auto rounded-xl border border-[#6B4226]/15">
-          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
             <thead>
-              <tr class="bg-[#6B4226] text-[#F9F6EE] text-xs uppercase tracking-wider">
-                <th class="py-3.5 px-4 font-semibold">Okul Adı (Standart)</th>
-                <th class="py-3.5 px-3 font-semibold">Etkinlik Tarihi</th>
-                <th class="py-3.5 px-3 font-semibold">Sınıf</th>
-                <th class="py-3.5 px-3 font-semibold">Etkinlik</th>
-                <th class="py-3.5 px-4 font-semibold">Sipariş Detayı (Adetler)</th>
-                <th class="py-3.5 px-3 font-semibold text-center">Tekli / Set</th>
-                <th class="py-3.5 px-3 font-semibold text-center">Toplam Adet</th>
-                <th class="py-3.5 px-4 font-semibold text-right">Sınıf Ücreti</th>
-                <th class="py-3.5 px-4 font-semibold text-center no-print">İşlemler</th>
+              <tr class="border-b border-[#6B4226]/15 text-[11px] uppercase text-[#6B4226]/70">
+                <th class="px-4 py-3">Tarih</th>
+                <th class="px-4 py-3">Okul Adı</th>
+                <th class="px-4 py-3">Sınıf</th>
+                <th class="px-4 py-3">Etkinlik</th>
+                <th class="px-4 py-3">Model Dökümü</th>
+                <th class="px-4 py-3 text-right">Adet</th>
+                <th class="px-4 py-3 text-right">Tutar</th>
+                <th class="px-4 py-3 text-center no-print">İşlem</th>
               </tr>
             </thead>
-            <tbody id="classOrdersTableBody" class="divide-y divide-[#6B4226]/10 bg-white"></tbody>
+            <tbody id="activeClassesTableBody" class="divide-y divide-[#6B4226]/10 text-sm"></tbody>
           </table>
         </div>
+        <div id="emptyActiveClasses" class="hidden py-10 text-center text-xs text-[#6B4226]/65">
+          Henüz aktif sınıf siparişi bulunmuyor.
+        </div>
       </div>
     </section>
 
-    <!-- SEKME 3: OKUL SİPARİŞ FİŞİ & ATÖLYE DÖKÜM ÖZETİ -->
-    <section id="view-schools" class="hidden space-y-5">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-
-        <!-- Sol: Okul Bazlı Toplamlar (7 Kolon) -->
-        <div class="lg:col-span-7 bg-white rounded-2xl p-4 sm:p-5 border border-[#6B4226]/15 shadow-xs space-y-4">
-          <div class="flex items-center justify-between">
-            <div>
-              <h2 class="text-base sm:text-lg font-extrabold text-[#6B4226]">Okul Sipariş Fişi (Genel Toplamlar)</h2>
-              <p class="text-xs text-stone-500">Yalnızca ödemesi bekleyen aktif şubelerin okul bazlı toplamı</p>
-            </div>
-            <button
-              type="button"
-              onclick="window.print()"
-              class="no-print px-3 py-1.5 rounded-xl border border-[#6B4226]/30 hover:bg-[#F9F6EE] text-[#6B4226] text-xs font-semibold cursor-pointer"
-            >
-              🖨️ Yazdır
-            </button>
-          </div>
-
-          <div class="overflow-x-auto rounded-xl border border-[#6B4226]/15">
-            <table class="w-full text-left border-collapse text-xs sm:text-sm">
-              <thead>
-                <tr class="bg-[#6B4226] text-[#F9F6EE] text-xs uppercase tracking-wider">
-                  <th class="py-3 px-4 font-semibold">Okul Adı</th>
-                  <th class="py-3 px-3 font-semibold">Etkinlik Tarihi</th>
-                  <th class="py-3 px-3 font-semibold text-center">Sınıf</th>
-                  <th class="py-3 px-3 font-semibold text-center">Tekli / Set</th>
-                  <th class="py-3 px-3 font-semibold text-center">Toplam Adet</th>
-                  <th class="py-3 px-4 font-semibold text-right">Okul Ücreti</th>
-                  <th class="py-3 px-3 font-semibold text-center no-print">Özet</th>
-                </tr>
-              </thead>
-              <tbody id="schoolSummaryTableBody" class="divide-y divide-[#6B4226]/10 bg-white"></tbody>
-            </table>
-          </div>
+    <!-- 3. SEKME: OKUL SİPARİŞ FİŞİ & ATÖLYE DÖKÜMÜ (Sadece Yönetici Görür) -->
+    <section id="view-schools" class="hidden space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-extrabold text-[#6B4226]">Okul Bazlı Toplam Üretim &amp; Tahsilat Özeti</h2>
+          <p class="text-xs text-[#6B4226]/70">Atölye kalıp dökümü için okul bazında tüm şubelerin birleştirilmiş ürün adetleri</p>
         </div>
-
-        <!-- Sağ: Dereköy Atölye Döküm Üretim Özeti (5 Kolon) -->
-        <div class="lg:col-span-5 bg-white rounded-2xl p-4 sm:p-5 border border-[#6B4226]/15 shadow-xs space-y-4">
-          <div class="flex items-center justify-between">
-            <div>
-              <h2 class="text-base font-extrabold text-[#6B4226]">Atölye Döküm &amp; Hazırlık Listesi</h2>
-              <p class="text-xs text-stone-500">Bekleyen siparişler için dökülecek toplam ürün adetleri</p>
-            </div>
-            <span id="workshopGrandBadge" class="px-3 py-1 rounded-full bg-[#8FD9FB]/50 text-[#6B4226] text-xs font-extrabold">0 Adet</span>
-          </div>
-
-          <div id="workshopBreakdownList" class="space-y-3"></div>
-        </div>
-
+        <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-[#6B4226] text-[#F9F6EE] text-xs font-bold hover:bg-[#56341D] transition no-print">
+          🖨 Döküm Listesini Yazdır
+        </button>
+      </div>
+      <div id="schoolSummaryContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      <div id="emptySchoolSummary" class="hidden bg-white rounded-2xl p-10 border border-[#6B4226]/15 text-center text-xs text-[#6B4226]/65">
+        Aktif okul siparişi bulunmuyor.
       </div>
     </section>
 
-    <!-- SEKME 4: ARŞİV (ÖDENDİ) -->
+    <!-- 4. SEKME: ARŞİV (ÖDENDİ) (Sadece Yönetici Görür) -->
     <section id="view-archive" class="hidden space-y-4">
-      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-[#6B4226]/15 shadow-xs space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="text-base sm:text-lg font-extrabold text-[#6B4226]">Arşiv (Ödemesi Tamamlanan Siparişler)</h2>
-            <p class="text-xs text-stone-500">"Ödendi" işaretlenen sınıflar otomatik buraya aktarılır ve aktif borçlardan düşer.</p>
-          </div>
-          <span id="archiveTotalBadge" class="px-3.5 py-1.5 rounded-xl bg-[#F3ECE7] text-[#6B4226] text-xs font-extrabold">Tahsil Edilen: 0 ₺</span>
+      <div class="bg-white rounded-2xl p-5 border border-[#6B4226]/15 shadow-sm">
+        <div class="mb-4">
+          <h2 class="text-base font-extrabold text-[#6B4226]">Tahsilatı Tamamlanan Siparişler (Arşiv)</h2>
+          <p class="text-xs text-[#6B4226]/70">Ödemesi alınan geçmiş okul ve sınıf etkinlik kayıtları</p>
         </div>
-
-        <div class="overflow-x-auto rounded-xl border border-[#6B4226]/15">
-          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
             <thead>
-              <tr class="bg-[#52311B] text-[#F9F6EE] text-xs uppercase tracking-wider">
-                <th class="py-3.5 px-4 font-semibold">Okul Adı</th>
-                <th class="py-3.5 px-3 font-semibold">Etkinlik Tarihi</th>
-                <th class="py-3.5 px-3 font-semibold">Sınıf</th>
-                <th class="py-3.5 px-3 font-semibold">Etkinlik</th>
-                <th class="py-3.5 px-4 font-semibold">Sipariş Detayı</th>
-                <th class="py-3.5 px-3 font-semibold text-center">Toplam Adet</th>
-                <th class="py-3.5 px-4 font-semibold text-right">Tahsil Edilen</th>
-                <th class="py-3.5 px-4 font-semibold text-center no-print">İşlem</th>
+              <tr class="border-b border-[#6B4226]/15 text-[11px] uppercase text-[#6B4226]/70">
+                <th class="px-4 py-3">Tarih</th>
+                <th class="px-4 py-3">Okul Adı</th>
+                <th class="px-4 py-3">Sınıf</th>
+                <th class="px-4 py-3">Etkinlik</th>
+                <th class="px-4 py-3 text-right">Adet</th>
+                <th class="px-4 py-3 text-right">Tahsil Edilen</th>
+                <th class="px-4 py-3 text-center">İşlem</th>
               </tr>
             </thead>
-            <tbody id="archiveOrdersTableBody" class="divide-y divide-[#6B4226]/10 bg-white"></tbody>
+            <tbody id="archiveTableBody" class="divide-y divide-[#6B4226]/10 text-sm"></tbody>
           </table>
+        </div>
+        <div id="emptyArchive" class="hidden py-10 text-center text-xs text-[#6B4226]/65">
+          Arşivde henüz kayıt bulunmuyor.
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- Alt Katalog Misyon / Vizyon & İletişim Footer -->
-  <footer class="bg-white/70 border-t border-[#6B4226]/15 mt-10 py-6 px-4 sm:px-6 no-print">
-    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-5 text-xs text-stone-600 items-center">
-      <div>
-        <h4 class="font-serif-brand font-bold text-base text-[#6B4226]">Misyonumuz</h4>
-        <p class="leading-relaxed mt-0.5">Çocukların hayal dünyasını renklerle somutlaştırmak; sanatı oyunla, öğrenmeyi eğlenceyle birleştirerek okullarda yaratıcı bir keşif alanı açmak.</p>
+  <!-- Yönetici Giriş Modalı -->
+  <div id="adminLoginModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 border border-[#6B4226]/20 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-[#6B4226]">🔒 Yönetim Paneli Girişi</h3>
+        <button type="button" onclick="closeAdminLoginModal()" class="text-[#6B4226]/60 hover:text-[#6B4226] font-bold">✕</button>
       </div>
-      <div>
-        <h4 class="font-serif-brand font-bold text-base text-[#6B4226]">Vizyonumuz</h4>
-        <p class="leading-relaxed mt-0.5">Her çocuğun kendi eserini üretme heyecanını yaşadığı, el becerilerinin sanatsal özgüvenle desteklendiği bir gelecek inşa etmek.</p>
-      </div>
-      <div class="md:text-right space-y-1">
-        <p class="font-extrabold text-[#6B4226] text-sm">Instagram: @moldeatolye</p>
-        <p class="font-extrabold text-[#6B4226] text-sm">WhatsApp: 0(507) 648 10 80</p>
-        <p class="text-[11px] text-stone-400">Molde Atölye • Hayalini Boya</p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- MODAL 1: GOOGLE E-TABLO (APPS SCRIPT) BAĞLANTI AYARLARI -->
-  <div id="sheetsModal" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-2xl w-full p-5 sm:p-6 border border-[#6B4226]/20 shadow-xl space-y-4 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between border-b border-[#6B4226]/15 pb-3">
+      <p class="text-xs text-[#6B4226]/75">Tüm okul siparişlerini, tahsilat ve arşiv tablolarını görüntülemek için yetkili bilgilerinizi girin.</p>
+      <form onsubmit="handleAdminLogin(event)" class="space-y-3">
         <div>
-          <h3 class="text-base sm:text-lg font-extrabold text-[#6B4226]">Google E-Tablo Kalıcı Bağlantı (Formsuz)</h3>
-          <p class="text-xs text-stone-500">Google Formlar olmadan siparişleri doğrudan Google E-Tablonuza aktarır.</p>
+          <label class="block text-xs font-bold text-[#6B4226] mb-1">Yetkili Adı</label>
+          <input type="text" id="adminUsernameInput" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#6B4226]/25 bg-[#FAF8F5] text-sm focus:outline-none focus:border-[#8FD9FB]" />
         </div>
-        <button type="button" onclick="closeSheetsModal()" class="p-2 rounded-xl hover:bg-stone-100 text-stone-500 font-bold cursor-pointer">✕</button>
-      </div>
-
-      <div class="space-y-3 text-xs sm:text-sm text-stone-700">
-        <div class="bg-[#F9F6EE] p-3.5 rounded-xl border border-[#6B4226]/15 space-y-1.5">
-          <p class="font-bold text-[#6B4226]">1 Kez Kurulum Adımları:</p>
-          <ol class="list-decimal list-inside space-y-1 text-xs text-stone-600">
-            <li>Google E-Tablonuzda üst menüden <strong>Uzantılar &gt; Apps Script</strong> bölümünü açın.</li>
-            <li>İçindeki mevcut kodları silip aşağıdaki kodu yapıştırın ve kaydedin.</li>
-            <li>Sağ üstten <strong>Dağıt &gt; Yeni dağıtım &gt; Tür: Web uygulaması</strong> seçin (Erişim: <em>Herkes</em>) ve verilen URL'yi aşağıya yapıştırın.</li>
-          </ol>
-        </div>
-
-        <div class="space-y-1.5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-[#6B4226]">Apps Script Kodu:</span>
-            <button type="button" onclick="copyAppsScriptCode()" class="px-2.5 py-1 rounded-lg bg-[#8FD9FB]/50 hover:bg-[#8FD9FB] text-[#6B4226] text-xs font-bold cursor-pointer">Kodu Kopyala</button>
-          </div>
-          <textarea id="appsScriptCodeBox" readonly rows="7" class="w-full p-3 rounded-xl bg-stone-900 text-emerald-300 font-mono text-[11px] leading-relaxed outline-none"></textarea>
-        </div>
-
-        <div class="space-y-1.5">
-          <label for="webhookUrlInput" class="block text-xs font-bold text-[#6B4226]">Web Uygulaması URL'si:</label>
-          <input
-            id="webhookUrlInput"
-            type="url"
-            placeholder="https://script.google.com/macros/s/.../exec"
-            class="w-full px-3.5 py-2.5 rounded-xl border border-[#6B4226]/25 bg-[#F9F6EE]/60 focus:bg-white focus:border-[#6B4226] outline-none text-xs font-mono"
-          />
-        </div>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-[#6B4226]/15">
-        <button type="button" onclick="pullFromGoogleSheets()" class="px-3.5 py-2 rounded-xl bg-[#8FD9FB]/50 hover:bg-[#8FD9FB] text-[#6B4226] text-xs font-bold cursor-pointer">Tablodan Verileri Çek</button>
-        <button type="button" onclick="saveWebhookUrl()" class="px-4 py-2 rounded-xl bg-[#6B4226] hover:bg-[#52311B] text-[#F9F6EE] text-xs font-bold cursor-pointer">URL'yi Kaydet &amp; Senkronize Et</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL 2: TÜMÜNÜ TEMİZLE ONAYI -->
-  <div id="clearAllModal" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-5 border border-[#6B4226]/20 shadow-xl space-y-4">
-      <h3 class="text-base font-extrabold text-[#6B4226]">Tüm Sipariş Kayıtlarını Temizle</h3>
-      <p class="text-xs sm:text-sm text-stone-600">
-        Aktif sınıflar ve arşiv dahil paneldeki tüm kayıtlar silinecek. Bu işlem geri alınamaz. Devam etmek istiyor musunuz?
-      </p>
-      <div class="flex justify-end gap-2 pt-2">
-        <button type="button" onclick="closeClearAllModal()" class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold cursor-pointer">Vazgeç</button>
-        <button type="button" onclick="confirmClearAllOrders()" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold cursor-pointer">Evet, Tümünü Sil</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL 3: YÖNETİM PANELİ YETKİLİ GİRİŞİ -->
-  <div id="adminLoginModal" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-    <form onsubmit="handleAdminLogin(event)" class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 border border-[#6B4226]/20 shadow-xl space-y-4">
-      <div class="flex items-center justify-between border-b border-[#6B4226]/15 pb-3">
-        <div class="flex items-center gap-2">
-          <span class="w-8 h-8 rounded-xl bg-[#6B4226] text-[#8FD9FB] flex items-center justify-center">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-            </svg>
-          </span>
-          <div>
-            <h3 class="text-base font-extrabold text-[#6B4226]">Yönetim Paneli Girişi</h3>
-            <p class="text-[11px] text-stone-500">Sipariş fişleri, tahsilat ve arşiv yönetimi</p>
-          </div>
-        </div>
-        <button type="button" onclick="closeAdminLoginModal()" class="p-2 rounded-xl hover:bg-stone-100 text-stone-500 font-bold cursor-pointer">✕</button>
-      </div>
-
-      <div class="space-y-3">
-        <div class="space-y-1">
-          <label for="adminUsernameInput" class="block text-xs font-bold text-[#6B4226]">Yetkili Adı</label>
-          <input
-            id="adminUsernameInput"
-            type="text"
-            required
-            autocomplete="username"
-            placeholder="Yetkili adını girin"
-            class="w-full px-3.5 py-2.5 rounded-xl border border-[#6B4226]/25 bg-[#F9F6EE]/60 focus:bg-white focus:border-[#6B4226] focus:ring-2 focus:ring-[#8FD9FB] outline-none text-sm font-medium"
-          />
-        </div>
-
-        <div class="space-y-1">
-          <label for="adminPasswordInput" class="block text-xs font-bold text-[#6B4226]">Şifre</label>
-          <input
-            id="adminPasswordInput"
-            type="password"
-            required
-            autocomplete="current-password"
-            placeholder="Şifrenizi girin"
-            class="w-full px-3.5 py-2.5 rounded-xl border border-[#6B4226]/25 bg-[#F9F6EE]/60 focus:bg-white focus:border-[#6B4226] focus:ring-2 focus:ring-[#8FD9FB] outline-none text-sm font-medium"
-          />
-        </div>
-
-        <p id="adminLoginError" class="hidden text-xs font-bold text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2">
-          Yetkili adı veya şifre hatalı! Lütfen tekrar deneyin.
-        </p>
-      </div>
-
-      <div class="flex justify-end gap-2 pt-2 border-t border-[#6B4226]/15">
-        <button type="button" onclick="closeAdminLoginModal()" class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold cursor-pointer">Vazgeç</button>
-        <button type="submit" class="px-5 py-2 rounded-xl bg-[#6B4226] hover:bg-[#52311B] text-[#F9F6EE] text-xs font-bold cursor-pointer">Giriş Yap</button>
-      </div>
-    </form>
-  </div>
-
-  <!-- MODAL 4: ÜRÜN FOTOĞRAFI BÜYÜTME / ÖNİZLEME PENCERESİ -->
-  <div id="imagePreviewModal" onclick="closeImagePreview()" class="fixed inset-0 bg-black/70 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-    <div onclick="event.stopPropagation()" class="bg-white rounded-2xl max-w-md w-full p-4 border border-[#6B4226]/20 shadow-2xl space-y-3">
-      <div class="flex items-center justify-between border-b border-[#6B4226]/15 pb-2.5">
         <div>
-          <h3 id="previewModalTitle" class="text-base font-extrabold text-[#6B4226]">Ürün Önizleme</h3>
-          <p id="previewModalSubtitle" class="text-[11px] text-stone-500">Model Görseli</p>
+          <label class="block text-xs font-bold text-[#6B4226] mb-1">Şifre</label>
+          <input type="password" id="adminPasswordInput" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#6B4226]/25 bg-[#FAF8F5] text-sm focus:outline-none focus:border-[#8FD9FB]" />
         </div>
-        <button type="button" onclick="closeImagePreview()" class="p-2 rounded-xl hover:bg-stone-100 text-stone-600 font-bold cursor-pointer">✕</button>
+        <div id="adminLoginError" class="hidden text-xs font-bold text-red-600 bg-red-50 p-2.5 rounded-xl border border-red-200">
+          Yetkili adı veya şifre hatalı!
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-[#6B4226] text-[#F9F6EE] font-extrabold text-sm hover:bg-[#56341D] transition">
+          Giriş Yap
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Ürün Fotoğrafı Büyütme (Lightbox) Modalı -->
+  <div id="imageLightboxModal" onclick="closeImageLightbox()" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-[#6B4226]/20">
+      <div class="aspect-[4/3] w-full bg-[#FAF8F5]">
+        <img id="lightboxImg" src="" alt="Ürün Görseli" class="w-full h-full object-cover" />
       </div>
-      <div class="rounded-xl overflow-hidden bg-[#F9F6EE] border border-[#6B4226]/15 aspect-square flex items-center justify-center">
-        <img id="previewModalImg" src="" alt="Ürün Önizleme" class="w-full h-full object-cover" />
+      <div class="p-4 flex items-center justify-between">
+        <span id="lightboxCaption" class="text-sm font-extrabold text-[#6B4226]"></span>
+        <button type="button" onclick="closeImageLightbox()" class="px-3.5 py-1.5 rounded-xl bg-[#6B4226] text-[#F9F6EE] text-xs font-bold">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- E-Tablo Bağlantı Modalı -->
+  <div id="sheetsModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 border border-[#6B4226]/20 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-[#6B4226]">🔗 Google E-Tablo Yedek Bağlantısı</h3>
+        <button type="button" onclick="closeSheetsModal()" class="text-[#6B4226]/60 hover:text-[#6B4226] font-bold">✕</button>
+      </div>
+      <p class="text-xs text-[#6B4226]/75">Sistem şu an Firebase Bulut Veritabanı ile canlı çalışmaktadır. İsteğe bağlı olarak Google Apps Script URL'nizi de ekleyebilirsiniz.</p>
+      <input type="url" id="webhookUrlInput" placeholder="https://script.google.com/macros/s/..." class="w-full px-3.5 py-2.5 rounded-xl border border-[#6B4226]/25 bg-[#FAF8F5] text-xs" />
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeSheetsModal()" class="px-4 py-2 rounded-xl border border-[#6B4226]/20 text-xs font-bold">İptal</button>
+        <button type="button" onclick="saveWebhookUrl()" class="px-4 py-2 rounded-xl bg-[#6B4226] text-[#F9F6EE] text-xs font-bold">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tümünü Temizle Onay Modalı -->
+  <div id="clearAllModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 border border-red-200 shadow-2xl space-y-4">
+      <h3 class="text-base font-extrabold text-red-700">⚠️ Tüm Kayıtları Sil</h3>
+      <p class="text-xs text-gray-700">Bulut veritabanındaki ve bu cihazdaki tüm aktif ve arşiv sipariş kayıtları kalıcı olarak silinecektir. Emin misiniz?</p>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeClearAllModal()" class="px-4 py-2 rounded-xl border border-gray-300 text-xs font-bold">Vazgeç</button>
+        <button type="button" onclick="confirmClearAllOrders()" class="px-4 py-2 rounded-xl bg-red-600 text-white text-xs font-bold hover:bg-red-700">Evet, Tümünü Sil</button>
       </div>
     </div>
   </div>
@@ -740,11 +544,40 @@
   <!-- Bildirim Toast Mesajı -->
   <div id="toastContainer" class="fixed bottom-4 right-4 z-50 pointer-events-none"></div>
 
+  <!-- Firebase App & Cloud Firestore SDK (Compat Sürümü - Tek Dosya HTML Uyumlu) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
   <script>
     const ADMIN_AUTH_USER = 'uğur tunç';
     const ADMIN_AUTH_PASS = 'uurtunc3711';
     const ADMIN_SESSION_KEY = 'molde_atolye_admin_session_v1';
     let isAdminAuthenticated = false;
+
+    // Firebase Bulut Veritabanı Yapılandırması (molde-atolye)
+    const firebaseConfig = {
+      apiKey: "AIzaSyBCyZpSsTM0pj8xTQD7yw8q-4kDoYZtQUU",
+      authDomain: "molde-atolye.firebaseapp.com",
+      projectId: "molde-atolye",
+      storageBucket: "molde-atolye.firebasestorage.app",
+      messagingSenderId: "582618038302",
+      appId: "1:582618038302:web:9b4f7a0343437d7c422e0f"
+    };
+
+    let db = null;
+    let isCloudConnected = false;
+    const FIRESTORE_COLLECTION = 'molde_orders';
+
+    try {
+      if (typeof firebase !== 'undefined') {
+        if (!firebase.apps.length) {
+          firebase.initializeApp(firebaseConfig);
+        }
+        db = firebase.firestore();
+      }
+    } catch (err) {
+      console.error('Firebase başlatma hatası:', err);
+    }
 
     // Fiziksel Katalog Sırasına Göre Ürün Tanımları (img/ klasöründeki .jpeg fotoğrafları öncelikli yükler)
     const SINGLE_ITEMS = [
@@ -771,470 +604,363 @@
       { key: 'lotus_set', label: 'Lotus Seti', img: 'img/lotus_set.jpeg', fallback: 'https://placehold.co/400x300/F3ECE7/6B4226?text=6.+Lotus+Seti' }
     ];
 
+    const PRICES = {
+      'Taş Biblo Boyama': { single: 80, set: 100 },
+      'Taş Biblo Döküm': { single: 150, set: 0 }
+    };
+
     const STORAGE_KEY = 'molde_atolye_orders_v1';
-    const WEBHOOK_KEY = 'molde_atolye_webhook_url_v1';
+    const WEBHOOK_KEY = 'molde_atolye_webhook_v1';
 
-    let orders = [];
     let currentActivity = 'Taş Biblo Boyama';
+    let orders = [];
 
-    // Google Apps Script Kodu
-    const APPS_SCRIPT_TEMPLATE = `function doGet(e) {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var sheet = getOrCreateDataSheet(ss);
-  var lastRow = sheet.getLastRow();
-  var list = [];
-  if (lastRow > 1) {
-    var rawVals = sheet.getRange(2, 27, lastRow - 1, 1).getValues();
-    for (var i = 0; i < rawVals.length; i++) {
-      if (rawVals[i][0]) {
-        try { list.push(JSON.parse(rawVals[i][0])); } catch (err) {}
-      }
-    }
-  }
-  return ContentService.createTextOutput(JSON.stringify({ status: 'ok', orders: list }))
-    .setMimeType(ContentService.MimeType.JSON);
-}
-
-function doPost(e) {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var sheet = getOrCreateDataSheet(ss);
-  var payload = JSON.parse(e.postData.contents);
-  if (payload && payload.action === 'sync_all') {
-    rewriteSheet(sheet, payload.orders || []);
-  }
-  return ContentService.createTextOutput(JSON.stringify({ status: 'ok' }))
-    .setMimeType(ContentService.MimeType.JSON);
-}
-
-function getOrCreateDataSheet(ss) {
-  var sheet = ss.getSheetByName('Web_Siparis_Kayitlari');
-  if (!sheet) {
-    sheet = ss.insertSheet('Web_Siparis_Kayitlari');
-    sheet.appendRow([
-      'ID', 'Kayıt Tarihi', 'Etkinlik Tarihi', 'Okul Adı', 'Sınıf/Şube', 'Etkinlik',
-      'Takılık', 'Sandık', 'Bal Kabağı', 'Vos Vos', 'Kalemlik', 'Kaplumbağa',
-      'Atlıkarınca', 'Mantar Ev', 'Hayalet', 'Köpek', 'Astronot', 'Kedi',
-      'Unicorn Seti', 'Vazo Seti', 'Sevgi Seti', 'Penguenler Seti', 'Kış Evi Seti', 'Lotus Seti',
-      'Toplam Ücret (₺)', 'Ödeme Durumu', 'JSON_RAW'
-    ]);
-  }
-  return sheet;
-}
-
-function rewriteSheet(sheet, orders) {
-  var lastRow = sheet.getLastRow();
-  if (lastRow > 1) {
-    sheet.getRange(2, 1, lastRow - 1, 27).clearContent();
-  }
-  if (!orders || orders.length === 0) return;
-  var rows = orders.map(function(o) {
-    var s = o.singles || {};
-    var st = o.sets || {};
-    return [
-      o.id, o.dateFormatted, o.eventDateFormatted || '', o.school, o.className, o.activity,
-      s.takilik||0, s.sandik||0, s.bal_kabagi||0, s.vos_vos||0, s.kalemlik||0, s.kaplumbaga||0,
-      s.atlikarinca||0, s.mantar_ev||0, s.hayalet||0, s.kopek||0, s.astronot||0, s.kedi||0,
-      st.unicorn_set||0, st.vazo_set||0, st.sevgi_set||0, st.penguenler_set||0, st.kis_evi_set||0, st.lotus_set||0,
-      o.totalPrice || 0, o.status, JSON.stringify(o)
-    ];
-  });
-  sheet.getRange(2, 1, rows.length, 27).setValues(rows);
-}`;
-
-    // Okul Adı Standardizasyonu (Boşluksuz ve Noktasız Büyük Harf)
-    function normalizeSchoolName(raw) {
-      if (!raw) return '';
-      return String(raw)
-        .replace(/\s+/g, '')
-        .replace(/ç/g, 'C').replace(/Ç/g, 'C')
-        .replace(/ğ/g, 'G').replace(/Ğ/g, 'G')
-        .replace(/ı/g, 'I').replace(/İ/g, 'I').replace(/i/g, 'I')
-        .replace(/ö/g, 'O').replace(/Ö/g, 'O')
-        .replace(/ş/g, 'S').replace(/Ş/g, 'S')
-        .replace(/ü/g, 'U').replace(/Ü/g, 'U')
-        .toUpperCase()
-        .replace(/[^A-Z0-9]/g, '');
+    function getTodayIsoDate() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
     }
 
-    function formatCurrency(val) {
-      return new Intl.NumberFormat('tr-TR').format(val || 0) + ' ₺';
-    }
-
-    function formatDateTr(ts) {
-      const d = new Date(ts);
-      const pad = n => String(n).padStart(2, '0');
-      return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
-    }
-
-    function formatEventDateTr(isoDate) {
-      if (!isoDate) return 'Belirtilmedi';
+    function formatDisplayDate(isoDate) {
+      if (!isoDate) return '-';
       const parts = isoDate.split('-');
       if (parts.length !== 3) return isoDate;
       return `${parts[2]}.${parts[1]}.${parts[0]}`;
     }
 
-    function getTodayIsoDate() {
-      const d = new Date();
-      const pad = n => String(n).padStart(2, '0');
-      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    function normalizeSchoolName(raw) {
+      if (!raw) return '';
+      let cleaned = raw
+        .trim()
+        .replace(/\s+/g, ' ')
+        .replace(/\bi\b/g, 'İ')
+        .replace(/i̇/g, 'İ');
+      return cleaned
+        .split(' ')
+        .map(word => {
+          if (!word) return '';
+          const first = word.charAt(0).toLocaleUpperCase('tr-TR');
+          const rest = word.slice(1).toLocaleLowerCase('tr-TR');
+          return first + rest;
+        })
+        .join(' ');
     }
 
-    function clearDateFilter() {
-      const el = document.getElementById('classDateFilterInput');
-      if (el) el.value = '';
-      renderAll();
+    function normalizeClassName(raw) {
+      if (!raw) return '';
+      return raw.trim().replace(/\s+/g, ' ').toLocaleUpperCase('tr-TR');
     }
 
-    function openImagePreview(itemKey, categoryLabel) {
-      const allItems = [...SINGLE_ITEMS, ...SET_ITEMS];
-      const found = allItems.find(i => i.key === itemKey);
-      if (!found) return;
-      const imgEl = document.getElementById(`img_${itemKey}`);
-      const activeSrc = imgEl ? imgEl.src : found.fallback;
-
-      document.getElementById('previewModalTitle').textContent = found.label;
-      document.getElementById('previewModalSubtitle').textContent = categoryLabel;
-      document.getElementById('previewModalImg').src = activeSrc;
-
-      const modal = document.getElementById('imagePreviewModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+    function formatCurrency(val) {
+      return `${Number(val || 0).toLocaleString('tr-TR')} ₺`;
     }
 
-    function closeImagePreview() {
-      const modal = document.getElementById('imagePreviewModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    // Dinamik Ürün Giriş Kartlarını Fotoğraflı Olarak Oluştur
     function buildProductInputs() {
-      const singleGrid = document.getElementById('singleItemsGrid');
+      const singleGrid = document.getElementById('singleProductsGrid');
+      const setGrid = document.getElementById('setProductsGrid');
+      if (!singleGrid || !setGrid) return;
+
       singleGrid.innerHTML = SINGLE_ITEMS.map((item, idx) => `
-        <div class="rounded-xl border border-[#6B4226]/20 bg-[#F9F6EE]/60 overflow-hidden flex flex-col justify-between shadow-2xs hover:border-[#6B4226]/50 transition">
-          <div onclick="openImagePreview('${item.key}', 'Tekli Obje Modeli')" class="relative aspect-[4/3] w-full bg-[#EBF8FE]/60 overflow-hidden cursor-pointer group">
+        <div class="bg-[#FAF8F5] border border-[#6B4226]/15 rounded-xl overflow-hidden hover:border-[#8FD9FB] transition flex flex-col justify-between shadow-sm">
+          <div class="relative aspect-[4/3] w-full bg-[#EBF8FE]/50 overflow-hidden group cursor-pointer" onclick="openImageLightbox('${item.img}', '${idx + 1}. ${item.label}', '${item.fallback}')">
             <img
-              id="img_${item.key}"
               src="${item.img}"
               alt="${item.label}"
               onerror="this.onerror=null; this.src='${item.fallback}';"
-              class="w-full h-full object-cover group-hover:scale-105 transition duration-200"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
             />
-            <span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-md bg-[#6B4226]/85 text-[#F9F6EE] text-[10px] font-extrabold">
+            <span class="absolute top-2 left-2 bg-[#6B4226]/85 text-[#F9F6EE] text-[10px] font-bold px-2 py-0.5 rounded-md shadow">
               #${idx + 1}
             </span>
-            <span class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded-md bg-white/90 text-[#6B4226] text-[10px] font-bold opacity-0 group-hover:opacity-100 transition">
-              🔍 Büyüt
+            <span class="absolute bottom-2 right-2 bg-white/90 text-[#6B4226] text-[10px] font-semibold px-2 py-0.5 rounded-md opacity-0 group-hover:opacity-100 transition shadow">
+              Büyüt
             </span>
           </div>
-          <div class="p-2.5 flex flex-col gap-2">
-            <span class="text-xs font-extrabold text-[#6B4226] text-center truncate">${item.label}</span>
-            <div class="flex items-center gap-1">
-              <button type="button" onclick="stepInput('input_${item.key}', -1)" class="w-7 h-7 rounded-lg bg-white border border-[#6B4226]/20 hover:bg-[#8FD9FB]/40 text-[#6B4226] font-extrabold text-sm cursor-pointer">−</button>
+          <div class="p-3">
+            <div class="text-xs font-bold text-[#6B4226] mb-2 truncate" title="${idx + 1}. ${item.label}">${idx + 1}. ${item.label}</div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="stepInput('qty_${item.key}', -1)" class="w-8 h-8 rounded-lg bg-white border border-[#6B4226]/20 text-[#6B4226] font-bold hover:bg-[#EBF8FE] transition flex items-center justify-center">-</button>
               <input
-                id="input_${item.key}"
                 type="number"
+                id="qty_${item.key}"
+                data-type="single"
+                data-key="${item.key}"
                 min="0"
                 value="0"
-                oninput="updateLiveCalculation()"
-                onfocus="this.select()"
-                class="w-full text-center py-1 rounded-lg border border-[#6B4226]/20 bg-white font-extrabold text-sm text-[#6B4226] outline-none focus:border-[#6B4226]"
+                oninput="recalculateFormSummary()"
+                class="w-full h-8 text-center font-bold text-sm rounded-lg border border-[#6B4226]/20 bg-white focus:outline-none focus:border-[#8FD9FB]"
               />
-              <button type="button" onclick="stepInput('input_${item.key}', 1)" class="w-7 h-7 rounded-lg bg-white border border-[#6B4226]/20 hover:bg-[#8FD9FB]/40 text-[#6B4226] font-extrabold text-sm cursor-pointer">+</button>
+              <button type="button" onclick="stepInput('qty_${item.key}', 1)" class="w-8 h-8 rounded-lg bg-white border border-[#6B4226]/20 text-[#6B4226] font-bold hover:bg-[#EBF8FE] transition flex items-center justify-center">+</button>
             </div>
           </div>
         </div>
       `).join('');
 
-      const setGrid = document.getElementById('setItemsGrid');
       setGrid.innerHTML = SET_ITEMS.map((item, idx) => `
-        <div class="rounded-xl border border-[#6B4226]/20 bg-[#F9F6EE]/60 overflow-hidden flex flex-col justify-between shadow-2xs hover:border-[#6B4226]/50 transition">
-          <div onclick="openImagePreview('${item.key}', 'Dekoratif Set Modeli')" class="relative aspect-[4/3] w-full bg-[#F3ECE7] overflow-hidden cursor-pointer group">
+        <div class="bg-[#FAF8F5] border border-[#6B4226]/15 rounded-xl overflow-hidden hover:border-[#8FD9FB] transition flex flex-col justify-between shadow-sm">
+          <div class="relative aspect-[4/3] w-full bg-[#F3ECE7]/70 overflow-hidden group cursor-pointer" onclick="openImageLightbox('${item.img}', '${idx + 1}. ${item.label}', '${item.fallback}')">
             <img
-              id="img_${item.key}"
               src="${item.img}"
               alt="${item.label}"
               onerror="this.onerror=null; this.src='${item.fallback}';"
-              class="w-full h-full object-cover group-hover:scale-105 transition duration-200"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
             />
-            <span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-md bg-[#6B4226]/85 text-[#F9F6EE] text-[10px] font-extrabold">
+            <span class="absolute top-2 left-2 bg-[#6B4226]/85 text-[#F9F6EE] text-[10px] font-bold px-2 py-0.5 rounded-md shadow">
               Set #${idx + 1}
             </span>
-            <span class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded-md bg-white/90 text-[#6B4226] text-[10px] font-bold opacity-0 group-hover:opacity-100 transition">
-              🔍 Büyüt
+            <span class="absolute bottom-2 right-2 bg-white/90 text-[#6B4226] text-[10px] font-semibold px-2 py-0.5 rounded-md opacity-0 group-hover:opacity-100 transition shadow">
+              Büyüt
             </span>
           </div>
-          <div class="p-2.5 flex flex-col gap-2">
-            <span class="text-xs font-extrabold text-[#6B4226] text-center truncate">${item.label}</span>
-            <div class="flex items-center gap-1">
-              <button type="button" onclick="stepInput('input_${item.key}', -1)" class="set-step-btn w-7 h-7 rounded-lg bg-white border border-[#6B4226]/20 hover:bg-[#8FD9FB]/40 text-[#6B4226] font-extrabold text-sm cursor-pointer">−</button>
+          <div class="p-3">
+            <div class="text-xs font-bold text-[#6B4226] mb-2 truncate" title="${idx + 1}. ${item.label}">${idx + 1}. ${item.label}</div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="stepInput('qty_${item.key}', -1)" class="w-8 h-8 rounded-lg bg-white border border-[#6B4226]/20 text-[#6B4226] font-bold hover:bg-[#EBF8FE] transition flex items-center justify-center">-</button>
               <input
-                id="input_${item.key}"
                 type="number"
+                id="qty_${item.key}"
+                data-type="set"
+                data-key="${item.key}"
                 min="0"
                 value="0"
-                oninput="updateLiveCalculation()"
-                onfocus="this.select()"
-                class="set-qty-input w-full text-center py-1 rounded-lg border border-[#6B4226]/20 bg-white font-extrabold text-sm text-[#6B4226] outline-none focus:border-[#6B4226]"
+                oninput="recalculateFormSummary()"
+                class="w-full h-8 text-center font-bold text-sm rounded-lg border border-[#6B4226]/20 bg-white focus:outline-none focus:border-[#8FD9FB]"
               />
-              <button type="button" onclick="stepInput('input_${item.key}', 1)" class="set-step-btn w-7 h-7 rounded-lg bg-white border border-[#6B4226]/20 hover:bg-[#8FD9FB]/40 text-[#6B4226] font-extrabold text-sm cursor-pointer">+</button>
+              <button type="button" onclick="stepInput('qty_${item.key}', 1)" class="w-8 h-8 rounded-lg bg-white border border-[#6B4226]/20 text-[#6B4226] font-bold hover:bg-[#EBF8FE] transition flex items-center justify-center">+</button>
             </div>
           </div>
         </div>
       `).join('');
     }
 
-    function stepInput(id, delta) {
-      const el = document.getElementById(id);
+    function openImageLightbox(src, title, fallback) {
+      const modal = document.getElementById('imageLightboxModal');
+      const img = document.getElementById('lightboxImg');
+      const caption = document.getElementById('lightboxCaption');
+      if (!modal || !img || !caption) return;
+      img.onerror = function() {
+        this.onerror = null;
+        this.src = fallback;
+      };
+      img.src = src;
+      caption.textContent = title;
+      modal.classList.remove('hidden');
+    }
+
+    function closeImageLightbox() {
+      const modal = document.getElementById('imageLightboxModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function stepInput(inputId, delta) {
+      const el = document.getElementById(inputId);
       if (!el || el.disabled) return;
       const current = parseInt(el.value, 10) || 0;
-      el.value = Math.max(0, current + delta);
-      updateLiveCalculation();
+      const next = Math.max(0, current + delta);
+      el.value = next;
+      recalculateFormSummary();
     }
 
-    // Etkinlik Seçimi & Kural Uygulama (Boyama: 80/100 ₺, Döküm: 150 ₺ ve Setler Kapalı)
-    function selectActivity(activity) {
-      currentActivity = activity;
-      const isDokum = activity === 'Taş Biblo Döküm';
+    function selectActivity(activityName) {
+      currentActivity = activityName;
+      const btnBoyama = document.getElementById('btnActivityBoyama');
+      const btnDokum = document.getElementById('btnActivityDokum');
+      const checkBoyama = document.getElementById('checkBoyama');
+      const checkDokum = document.getElementById('checkDokum');
 
-      const cardBoyama = document.getElementById('card-boyama');
-      const cardDokum = document.getElementById('card-dokum');
-      const checkBoyama = document.getElementById('check-boyama');
-      const checkDokum = document.getElementById('check-dokum');
+      if (!btnBoyama || !btnDokum || !checkBoyama || !checkDokum) return;
 
-      if (!isDokum) {
-        cardBoyama.className = 'rounded-2xl p-4 border-2 border-[#6B4226] bg-[#F9F6EE]/70 cursor-pointer transition space-y-2.5';
-        checkBoyama.className = 'w-6 h-6 rounded-full bg-[#6B4226] text-[#F9F6EE] text-xs font-bold flex items-center justify-center';
-        cardDokum.className = 'rounded-2xl p-4 border-2 border-[#6B4226]/20 bg-white hover:border-[#6B4226]/50 cursor-pointer transition space-y-2.5';
-        checkDokum.className = 'w-6 h-6 rounded-full border-2 border-stone-300 text-transparent text-xs font-bold flex items-center justify-center';
+      const isBoyama = activityName === 'Taş Biblo Boyama';
+
+      if (isBoyama) {
+        btnBoyama.className = 'text-left p-4 rounded-xl border-2 border-[#6B4226] bg-[#FAF8F5] transition relative';
+        btnDokum.className = 'text-left p-4 rounded-xl border-2 border-[#6B4226]/20 bg-white hover:border-[#6B4226]/40 transition relative';
+        checkBoyama.className = 'w-5 h-5 rounded-full bg-[#6B4226] text-white flex items-center justify-center text-xs font-bold';
+        checkDokum.className = 'w-5 h-5 rounded-full border border-[#6B4226]/30 flex items-center justify-center text-xs';
+        checkBoyama.innerHTML = '✓';
+        checkDokum.innerHTML = '';
       } else {
-        cardDokum.className = 'rounded-2xl p-4 border-2 border-[#6B4226] bg-[#F9F6EE]/70 cursor-pointer transition space-y-2.5';
-        checkDokum.className = 'w-6 h-6 rounded-full bg-[#6B4226] text-[#F9F6EE] text-xs font-bold flex items-center justify-center';
-        cardBoyama.className = 'rounded-2xl p-4 border-2 border-[#6B4226]/20 bg-white hover:border-[#6B4226]/50 cursor-pointer transition space-y-2.5';
-        checkBoyama.className = 'w-6 h-6 rounded-full border-2 border-stone-300 text-transparent text-xs font-bold flex items-center justify-center';
+        btnDokum.className = 'text-left p-4 rounded-xl border-2 border-[#6B4226] bg-[#FAF8F5] transition relative';
+        btnBoyama.className = 'text-left p-4 rounded-xl border-2 border-[#6B4226]/20 bg-white hover:border-[#6B4226]/40 transition relative';
+        checkDokum.className = 'w-5 h-5 rounded-full bg-[#6B4226] text-white flex items-center justify-center text-xs font-bold';
+        checkBoyama.className = 'w-5 h-5 rounded-full border border-[#6B4226]/30 flex items-center justify-center text-xs';
+        checkDokum.innerHTML = '✓';
+        checkBoyama.innerHTML = '';
       }
 
-      document.getElementById('singlePriceBadge').textContent = isDokum ? 'Birim: 150 ₺' : 'Birim: 80 ₺';
-      document.getElementById('setPriceBadge').textContent = isDokum ? 'Dökümde Kapalı' : 'Birim: 100 ₺';
-      document.getElementById('summaryActivityTag').textContent = activity;
+      const singleBadge = document.getElementById('singleUnitPriceBadge');
+      const summaryBadge = document.getElementById('summaryActivityBadge');
+      if (singleBadge) singleBadge.textContent = `Birim: ${PRICES[activityName].single} ₺`;
+      if (summaryBadge) summaryBadge.textContent = activityName;
 
-      const setSection = document.getElementById('setItemsSection');
-      const setSubtitle = document.getElementById('setItemsSubtitle');
-      const setInputs = document.querySelectorAll('.set-qty-input');
-      const setBtns = document.querySelectorAll('.set-step-btn');
+      const setCard = document.getElementById('setSectionCard');
+      const setInputs = document.querySelectorAll('#setProductsGrid input');
+      const dokumNote = document.getElementById('dokumSetNote');
+      const setBadge = document.getElementById('setUnitPriceBadge');
 
-      if (isDokum) {
-        setSection.classList.add('opacity-50');
-        setSubtitle.textContent = 'Taş Biblo Döküm etkinliğinde dekoratif set seçimi kapalıdır';
-        setInputs.forEach(inp => {
-          inp.value = 0;
-          inp.disabled = true;
-        });
-        setBtns.forEach(btn => {
-          btn.disabled = true;
-        });
-      } else {
-        setSection.classList.remove('opacity-50');
-        setSubtitle.textContent = 'Katalog sırası: Unicorn, Vazo, Sevgi, Penguenler, Kış Evi, Lotus';
-        setInputs.forEach(inp => {
-          inp.disabled = false;
-        });
-        setBtns.forEach(btn => {
-          btn.disabled = false;
-        });
-      }
-
-      updateLiveCalculation();
-    }
-
-    function updateSchoolPreview() {
-      const raw = document.getElementById('schoolInput').value;
-      const norm = normalizeSchoolName(raw);
-      document.getElementById('normalizedSchoolPreview').textContent = norm || '—';
-
-      // Eğer aynı okul daha önce girilmişse etkinlik tarihini otomatik doldur
-      if (norm) {
-        const existing = orders.find(o => o.school === norm && o.eventDate);
-        if (existing) {
-          document.getElementById('eventDateInput').value = existing.eventDate;
+      if (setCard && dokumNote && setBadge) {
+        if (isBoyama) {
+          setCard.classList.remove('opacity-60');
+          dokumNote.classList.add('hidden');
+          setBadge.textContent = 'Birim: 100 ₺';
+          setBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-[#EBF8FE] text-[#6B4226]';
+          setInputs.forEach(inp => { inp.disabled = false; });
+        } else {
+          setCard.classList.add('opacity-60');
+          dokumNote.classList.remove('hidden');
+          setBadge.textContent = 'Bu etkinlikte pasif';
+          setBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-gray-200 text-gray-600';
+          setInputs.forEach(inp => {
+            inp.value = 0;
+            inp.disabled = true;
+          });
         }
       }
+
+      recalculateFormSummary();
     }
 
-    function updateLiveCalculation() {
-      const isDokum = currentActivity === 'Taş Biblo Döküm';
-      const singleUnitPrice = isDokum ? 150 : 80;
-      const setUnitPrice = isDokum ? 0 : 100;
+    function recalculateFormSummary() {
+      const tariff = PRICES[currentActivity];
+      let singleQty = 0;
+      let setQty = 0;
 
-      let singleCount = 0;
       SINGLE_ITEMS.forEach(item => {
-        const val = parseInt(document.getElementById(`input_${item.key}`)?.value, 10) || 0;
-        singleCount += Math.max(0, val);
+        const val = parseInt(document.getElementById(`qty_${item.key}`)?.value, 10) || 0;
+        singleQty += Math.max(0, val);
       });
 
-      let setCount = 0;
-      if (!isDokum) {
+      if (currentActivity === 'Taş Biblo Boyama') {
         SET_ITEMS.forEach(item => {
-          const val = parseInt(document.getElementById(`input_${item.key}`)?.value, 10) || 0;
-          setCount += Math.max(0, val);
+          const val = parseInt(document.getElementById(`qty_${item.key}`)?.value, 10) || 0;
+          setQty += Math.max(0, val);
         });
       }
 
-      const singleTotal = singleCount * singleUnitPrice;
-      const setTotal = setCount * setUnitPrice;
-      const grandCount = singleCount + setCount;
-      const grandTotal = singleTotal + setTotal;
+      const singleAmount = singleQty * tariff.single;
+      const setAmount = setQty * tariff.set;
+      const totalQty = singleQty + setQty;
+      const totalAmount = singleAmount + setAmount;
 
-      document.getElementById('liveSingleCount').textContent = `${singleCount} adet`;
-      document.getElementById('liveSingleTotal').textContent = formatCurrency(singleTotal);
-      document.getElementById('liveSetCount').textContent = `${setCount} adet`;
-      document.getElementById('liveSetTotal').textContent = formatCurrency(setTotal);
-      document.getElementById('liveGrandCount').textContent = `${grandCount} adet`;
-      document.getElementById('liveGrandTotal').textContent = formatCurrency(grandTotal);
+      const elSingleQty = document.getElementById('summarySingleQty');
+      const elSingleAmt = document.getElementById('summarySingleAmount');
+      const elSetQty = document.getElementById('summarySetQty');
+      const elSetAmt = document.getElementById('summarySetAmount');
+      const elTotalQty = document.getElementById('summaryTotalQty');
+      const elTotalAmt = document.getElementById('summaryTotalAmount');
+
+      if (elSingleQty) elSingleQty.textContent = `${singleQty} adet`;
+      if (elSingleAmt) elSingleAmt.textContent = formatCurrency(singleAmount);
+      if (elSetQty) elSetQty.textContent = `${setQty} adet`;
+      if (elSetAmt) elSetAmt.textContent = formatCurrency(setAmount);
+      if (elTotalQty) elTotalQty.textContent = `${totalQty} adet`;
+      if (elTotalAmt) elTotalAmt.textContent = formatCurrency(totalAmount);
     }
 
-    function resetEntryForm(keepSchoolAndDate) {
-      if (!keepSchoolAndDate) {
-        document.getElementById('schoolInput').value = '';
-        document.getElementById('normalizedSchoolPreview').textContent = '—';
-        document.getElementById('eventDateInput').value = getTodayIsoDate();
-      }
-      document.getElementById('classInput').value = '';
-
-      [...SINGLE_ITEMS, ...SET_ITEMS].forEach(item => {
-        const el = document.getElementById(`input_${item.key}`);
-        if (el) el.value = 0;
+    function resetProductQuantitiesOnly() {
+      document.querySelectorAll('#orderForm input[type="number"]').forEach(inp => {
+        inp.value = 0;
       });
+      const classInput = document.getElementById('classNameInput');
+      if (classInput) classInput.value = '';
+      recalculateFormSummary();
+    }
 
-      updateLiveCalculation();
+    function resetFullForm() {
+      const schoolInput = document.getElementById('schoolNameInput');
+      const classInput = document.getElementById('classNameInput');
+      const dateInput = document.getElementById('eventDateInput');
+      if (schoolInput) schoolInput.value = '';
+      if (classInput) classInput.value = '';
+      if (dateInput) dateInput.value = getTodayIsoDate();
+      document.querySelectorAll('#orderForm input[type="number"]').forEach(inp => {
+        inp.value = 0;
+      });
+      recalculateFormSummary();
+      showToast('Form tamamen sıfırlandı.');
     }
 
     function handleOrderSubmit(e) {
       e.preventDefault();
+      const rawSchool = document.getElementById('schoolNameInput')?.value || '';
+      const rawClass = document.getElementById('classNameInput')?.value || '';
+      const eventDate = document.getElementById('eventDateInput')?.value || '';
 
-      const rawSchool = document.getElementById('schoolInput').value.trim();
       const normSchool = normalizeSchoolName(rawSchool);
-      const className = document.getElementById('classInput').value.trim();
-      const eventDate = document.getElementById('eventDateInput').value;
+      const className = normalizeClassName(rawClass);
 
-      if (!normSchool) {
-        showToast('Lütfen geçerli bir okul adı girin.', 'error');
-        return;
-      }
-      if (!className) {
-        showToast('Lütfen sınıf / şube bilgisini girin.', 'error');
+      if (!normSchool || !className || !eventDate) {
+        showToast('Lütfen Okul Adı, Sınıf/Şube ve Etkinlik Tarihi alanlarını doldurun.', 'error');
         return;
       }
 
-      const isDokum = currentActivity === 'Taş Biblo Döküm';
-      const singleUnitPrice = isDokum ? 150 : 80;
-      const setUnitPrice = isDokum ? 0 : 100;
+      document.getElementById('schoolNameInput').value = normSchool;
+      document.getElementById('classNameInput').value = className;
 
-      const singles = {};
-      let singleCount = 0;
+      const singleCounts = {};
+      let singleQty = 0;
       SINGLE_ITEMS.forEach(item => {
-        const val = Math.max(0, parseInt(document.getElementById(`input_${item.key}`).value, 10) || 0);
-        singles[item.key] = val;
-        singleCount += val;
+        const val = Math.max(0, parseInt(document.getElementById(`qty_${item.key}`)?.value, 10) || 0);
+        singleCounts[item.key] = val;
+        singleQty += val;
       });
 
-      const sets = {};
-      let setCount = 0;
-      SET_ITEMS.forEach(item => {
-        const val = isDokum ? 0 : Math.max(0, parseInt(document.getElementById(`input_${item.key}`).value, 10) || 0);
-        sets[item.key] = val;
-        setCount += val;
-      });
+      const setCounts = {};
+      let setQty = 0;
+      if (currentActivity === 'Taş Biblo Boyama') {
+        SET_ITEMS.forEach(item => {
+          const val = Math.max(0, parseInt(document.getElementById(`qty_${item.key}`)?.value, 10) || 0);
+          setCounts[item.key] = val;
+          setQty += val;
+        });
+      } else {
+        SET_ITEMS.forEach(item => { setCounts[item.key] = 0; });
+      }
 
-      const totalCount = singleCount + setCount;
-      if (totalCount === 0) {
-        showToast('En az 1 adet ürün seçmelisiniz.', 'error');
+      if (singleQty + setQty === 0) {
+        showToast('En az 1 adet ürün veya set seçmelisiniz.', 'error');
         return;
       }
 
-      const totalPrice = (singleCount * singleUnitPrice) + (setCount * setUnitPrice);
-      const now = Date.now();
+      const tariff = PRICES[currentActivity];
+      const singleAmount = singleQty * tariff.single;
+      const setAmount = setQty * tariff.set;
+      const totalAmount = singleAmount + setAmount;
 
       const newOrder = {
-        id: 'ORD-' + now + '-' + Math.floor(Math.random() * 1000),
-        timestamp: now,
-        dateFormatted: formatDateTr(now),
-        eventDate: eventDate,
-        eventDateFormatted: formatEventDateTr(eventDate),
-        schoolRaw: rawSchool,
-        school: normSchool,
+        id: 'ORD-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+        timestamp: Date.now(),
+        activityType: currentActivity,
+        schoolName: normSchool,
         className: className,
-        activity: currentActivity,
-        singles,
-        sets,
-        singleCount,
-        setCount,
-        totalCount,
-        totalPrice,
+        eventDate: eventDate,
+        singleCounts,
+        setCounts,
+        singleQty,
+        setQty,
+        totalQty: singleQty + setQty,
+        singleAmount,
+        setAmount,
+        totalAmount,
         status: 'Bekliyor'
       };
 
       orders.unshift(newOrder);
-      saveOrdersAndSync();
+      saveOrdersAndSync(newOrder);
       renderAll();
-      resetEntryForm(true);
+      resetProductQuantitiesOnly();
 
       if (!isAdminAuthenticated) {
-        const box = document.getElementById('teacherOrderSuccessBox');
-        const txt = document.getElementById('teacherOrderSuccessText');
-        txt.textContent = `${normSchool} (${className}) için ${totalCount} adetlik siparişiniz (${formatCurrency(totalPrice)}) kaydedildi.`;
-        box.classList.remove('hidden');
+        const banner = document.getElementById('teacherSubmitBanner');
+        const detail = document.getElementById('teacherSubmitDetail');
+        if (banner && detail) {
+          detail.textContent = `${normSchool} (${className}) için ${newOrder.totalQty} adet ürün (${formatCurrency(totalAmount)}) siparişi kaydedildi. Aynı okulun başka şubesi varsa aşağıdan devam edebilirsiniz.`;
+          banner.classList.remove('hidden');
+        }
       }
-
       showToast(`${normSchool} — ${className} siparişi kaydedildi!`);
-    }
-
-    // Sekme Geçişi
-    function switchTab(tabName) {
-      if (!isAdminAuthenticated && tabName !== 'entry') {
-        openAdminLoginModal();
-        return;
-      }
-
-      const views = ['entry', 'classes', 'schools', 'archive'];
-      views.forEach(v => {
-        const viewEl = document.getElementById(`view-${v}`);
-        const btnEl = document.getElementById(`tab-${v}`);
-        if (viewEl) {
-          if (v === tabName) {
-            viewEl.classList.remove('hidden');
-          } else {
-            viewEl.classList.add('hidden');
-          }
-        }
-        if (btnEl) {
-          if (v === tabName) {
-            btnEl.className = 'tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap flex items-center gap-2 bg-[#6B4226] text-[#F9F6EE] cursor-pointer';
-          } else {
-            btnEl.className = 'tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap flex items-center gap-2 text-[#6B4226] hover:bg-[#F9F6EE] cursor-pointer';
-          }
-        }
-      });
-
-      renderAll();
-    }
-
-    // Sınıf Sipariş Detayı Özeti Oluştur
-    function buildOrderDetailBadges(order) {
-      const chips = [];
-      SINGLE_ITEMS.forEach(item => {
-        const qty = order.singles?.[item.key] || 0;
-        if (qty > 0) {
-          chips.push(`<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-[#EBF8FE] border border-[#8FD9FB] text-[#6B4226] text-[11px] font-semibold">${item.label}: <strong>${qty}</strong></span>`);
-        }
-      });
-      SET_ITEMS.forEach(item => {
-        const qty = order.sets?.[item.key] || 0;
-        if (qty > 0) {
-          chips.push(`<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-[#F3ECE7] border border-[#6B4226]/20 text-[#6B4226] text-[11px] font-semibold">${item.label}: <strong>${qty}</strong></span>`);
-        }
-      });
-      return chips.length ? `<div class="flex flex-wrap gap-1">${chips.join('')}</div>` : '<span class="text-stone-400">—</span>';
     }
 
     function markOrderPaid(id) {
@@ -1242,7 +968,7 @@ function rewriteSheet(sheet, orders) {
       if (idx === -1) return;
       orders[idx].status = 'Ödendi';
       orders[idx].paidAt = Date.now();
-      saveOrdersAndSync();
+      saveOrdersAndSync(orders[idx]);
       renderAll();
       showToast('Sipariş "Ödendi" olarak işaretlendi ve Arşive taşındı.');
     }
@@ -1251,367 +977,22 @@ function rewriteSheet(sheet, orders) {
       const idx = orders.findIndex(o => o.id === id);
       if (idx === -1) return;
       orders[idx].status = 'Bekliyor';
-      saveOrdersAndSync();
+      saveOrdersAndSync(orders[idx]);
       renderAll();
       showToast('Sipariş tekrar aktif sınıflar listesine alındı.');
     }
 
     function deleteOrder(id) {
       orders = orders.filter(o => o.id !== id);
+      if (db) {
+        db.collection(FIRESTORE_COLLECTION).doc(id).delete().catch(() => {});
+      }
       saveOrdersAndSync();
       renderAll();
       showToast('Kayıt silindi.');
     }
 
-    function copySchoolWhatsAppSummary(normSchool) {
-      const schoolOrders = orders.filter(o => o.status === 'Bekliyor' && o.school === normSchool);
-      if (!schoolOrders.length) return;
-
-      const eventDates = [...new Set(schoolOrders.map(o => o.eventDateFormatted).filter(Boolean))].join(', ');
-      const totalClasses = schoolOrders.length;
-      const totalItems = schoolOrders.reduce((acc, o) => acc + o.totalCount, 0);
-      const totalPrice = schoolOrders.reduce((acc, o) => acc + o.totalPrice, 0);
-
-      const lines = [
-        `🎨 *MOLDE ATÖLYE — OKUL SİPARİŞ ÖZETİ*`,
-        `🏫 *Okul:* ${normSchool}`,
-        `📅 *Etkinlik Tarihi:* ${eventDates || 'Planlanacak'}`,
-        `📚 *Toplam Sınıf:* ${totalClasses} şube`,
-        `📦 *Toplam Ürün:* ${totalItems} adet`,
-        `💰 *Toplam Tutar:* ${formatCurrency(totalPrice)}`,
-        ``,
-        `*Sınıf Dağılımı:*`
-      ];
-
-      schoolOrders.forEach(o => {
-        lines.push(`• ${o.className} (${o.activity}): ${o.totalCount} adet — ${formatCurrency(o.totalPrice)}`);
-      });
-
-      navigator.clipboard?.writeText(lines.join('\n')).then(() => {
-        showToast(`${normSchool} WhatsApp özeti panoya kopyalandı!`);
-      }).catch(() => {
-        showToast('Özet metni kopyalanamadı.');
-      });
-    }
-
-    // Tüm Tabloları ve KPI Kartlarını Güncelle
-    function renderAll() {
-      const pendingOrders = orders.filter(o => o.status === 'Bekliyor');
-      const archivedOrders = orders.filter(o => o.status === 'Ödendi');
-
-      // Rozetler & KPI
-      document.getElementById('badge-classes').textContent = pendingOrders.length;
-      document.getElementById('badge-archive').textContent = archivedOrders.length;
-
-      const uniqueSchools = new Set(pendingOrders.map(o => o.school));
-      const totalSingles = pendingOrders.reduce((s, o) => s + (o.singleCount || 0), 0);
-      const totalSets = pendingOrders.reduce((s, o) => s + (o.setCount || 0), 0);
-      const totalItems = totalSingles + totalSets;
-      const totalRevenue = pendingOrders.reduce((s, o) => s + (o.totalPrice || 0), 0);
-
-      document.getElementById('kpiSchools').textContent = uniqueSchools.size;
-      document.getElementById('kpiClasses').textContent = pendingOrders.length;
-      document.getElementById('kpiTotalItems').textContent = totalItems;
-      document.getElementById('kpiBreakdown').textContent = `${totalSingles} tekli • ${totalSets} set`;
-      document.getElementById('kpiTotalRevenue').textContent = formatCurrency(totalRevenue);
-
-      // Okul Otomatik Tamamlama Listesi (Sadece Admin Oturumunda)
-      const datalist = document.getElementById('existingSchoolsList');
-      if (isAdminAuthenticated) {
-        datalist.innerHTML = [...uniqueSchools].sort().map(s => `<option value="${s}"></option>`).join('');
-      } else {
-        datalist.innerHTML = '';
-      }
-
-      // 1. Sınıf Sipariş Fişi Tablosu (Okul Alfabetik A->Z, Kendi İçinde En Yeni Üstte)
-      const searchQ = normalizeSchoolName(document.getElementById('classSearchInput')?.value || '');
-      const rawSearch = (document.getElementById('classSearchInput')?.value || '').trim().toLowerCase();
-      const dateFilter = document.getElementById('classDateFilterInput')?.value || '';
-
-      const clearDateBtn = document.getElementById('clearDateFilterBtn');
-      if (clearDateBtn) {
-        if (dateFilter) clearDateBtn.classList.remove('hidden');
-        else clearDateBtn.classList.add('hidden');
-      }
-
-      const filteredPending = pendingOrders
-        .filter(o => {
-          if (dateFilter && o.eventDate !== dateFilter) return false;
-          if (!rawSearch) return true;
-          return o.school.includes(searchQ) || o.className.toLowerCase().includes(rawSearch);
-        })
-        .sort((a, b) => {
-          const cmp = a.school.localeCompare(b.school, 'tr');
-          if (cmp !== 0) return cmp;
-          return b.timestamp - a.timestamp;
-        });
-
-      const classTbody = document.getElementById('classOrdersTableBody');
-      if (filteredPending.length === 0) {
-        classTbody.innerHTML = `
-          <tr>
-            <td colspan="9" class="py-10 text-center text-stone-400 text-xs sm:text-sm">
-              Henüz bekleyen aktif sınıf siparişi bulunmuyor.
-            </td>
-          </tr>
-        `;
-      } else {
-        classTbody.innerHTML = filteredPending.map(o => `
-          <tr class="hover:bg-[#F9F6EE]/60 transition">
-            <td class="py-3 px-4 font-extrabold text-[#6B4226] whitespace-nowrap">${o.school}</td>
-            <td class="py-3 px-3 whitespace-nowrap">
-              <span class="px-2 py-1 rounded-lg bg-[#EBF8FE] border border-[#8FD9FB] text-[#6B4226] text-xs font-bold">${o.eventDateFormatted || formatEventDateTr(o.eventDate)}</span>
-            </td>
-            <td class="py-3 px-3 font-bold text-stone-800 whitespace-nowrap">${o.className}</td>
-            <td class="py-3 px-3 text-xs text-stone-600 whitespace-nowrap">${o.activity}</td>
-            <td class="py-3 px-4">${buildOrderDetailBadges(o)}</td>
-            <td class="py-3 px-3 text-center text-xs text-stone-600 whitespace-nowrap">${o.singleCount} / ${o.setCount}</td>
-            <td class="py-3 px-3 text-center font-extrabold text-[#6B4226] whitespace-nowrap">${o.totalCount} adet</td>
-            <td class="py-3 px-4 text-right font-extrabold text-[#6B4226] whitespace-nowrap">${formatCurrency(o.totalPrice)}</td>
-            <td class="py-3 px-4 text-center whitespace-nowrap no-print">
-              <div class="inline-flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onclick="markOrderPaid('${o.id}')"
-                  class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer"
-                >
-                  ✓ Ödendi Yap
-                </button>
-                <button
-                  type="button"
-                  onclick="deleteOrder('${o.id}')"
-                  title="Kaydı Sil"
-                  class="p-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 text-xs font-bold transition cursor-pointer"
-                >
-                  🗑
-                </button>
-              </div>
-            </td>
-          </tr>
-        `).join('');
-      }
-
-      // 2. Okul Sipariş Fişi (Okul Bazlı Toplamlar)
-      const schoolMap = {};
-      pendingOrders.forEach(o => {
-        if (!schoolMap[o.school]) {
-          schoolMap[o.school] = {
-            school: o.school,
-            dates: new Set(),
-            classCount: 0,
-            singleCount: 0,
-            setCount: 0,
-            totalCount: 0,
-            totalPrice: 0
-          };
-        }
-        const entry = schoolMap[o.school];
-        if (o.eventDateFormatted) entry.dates.add(o.eventDateFormatted);
-        entry.classCount += 1;
-        entry.singleCount += o.singleCount;
-        entry.setCount += o.setCount;
-        entry.totalCount += o.totalCount;
-        entry.totalPrice += o.totalPrice;
-      });
-
-      const schoolList = Object.values(schoolMap).sort((a, b) => a.school.localeCompare(b.school, 'tr'));
-      const schoolTbody = document.getElementById('schoolSummaryTableBody');
-      if (schoolList.length === 0) {
-        schoolTbody.innerHTML = `
-          <tr>
-            <td colspan="7" class="py-10 text-center text-stone-400 text-xs sm:text-sm">
-              Bekleyen okul siparişi bulunmuyor.
-            </td>
-          </tr>
-        `;
-      } else {
-        schoolTbody.innerHTML = schoolList.map(s => `
-          <tr class="hover:bg-[#F9F6EE]/60 transition">
-            <td class="py-3 px-4 font-extrabold text-[#6B4226] whitespace-nowrap">${s.school}</td>
-            <td class="py-3 px-3 text-xs font-semibold text-stone-600 whitespace-nowrap">${[...s.dates].join(', ') || '—'}</td>
-            <td class="py-3 px-3 text-center font-bold text-stone-800">${s.classCount}</td>
-            <td class="py-3 px-3 text-center text-xs text-stone-600">${s.singleCount} / ${s.setCount}</td>
-            <td class="py-3 px-3 text-center font-extrabold text-[#6B4226]">${s.totalCount} adet</td>
-            <td class="py-3 px-4 text-right font-extrabold text-[#6B4226] whitespace-nowrap">${formatCurrency(s.totalPrice)}</td>
-            <td class="py-3 px-3 text-center no-print">
-              <button
-                type="button"
-                onclick="copySchoolWhatsAppSummary('${s.school}')"
-                class="px-2.5 py-1 rounded-lg bg-[#8FD9FB]/50 hover:bg-[#8FD9FB] text-[#6B4226] text-xs font-bold transition cursor-pointer"
-              >
-                📋 Kopyala
-              </button>
-            </td>
-          </tr>
-        `).join('');
-      }
-
-      // 3. Dereköy Atölye Döküm & Hazırlık Listesi
-      document.getElementById('workshopGrandBadge').textContent = `${totalItems} Adet`;
-      const workshopList = document.getElementById('workshopBreakdownList');
-
-      // Sabit Yıldız Mumluk (Taş Biblo Döküm sınıfları için)
-      const dokumSingleCount = pendingOrders
-        .filter(o => o.activity === 'Taş Biblo Döküm')
-        .reduce((acc, o) => acc + (o.singleCount || 0), 0);
-
-      const workshopRows = [];
-      if (dokumSingleCount > 0) {
-        workshopRows.push(`
-          <div class="flex items-center justify-between p-2.5 rounded-xl bg-[#EBF8FE] border border-[#8FD9FB]">
-            <span class="text-xs font-extrabold text-[#6B4226]">★ Sabit Yıldız Mumluk (Döküm Etkinliği)</span>
-            <span class="px-2.5 py-0.5 rounded-lg bg-[#6B4226] text-[#F9F6EE] text-xs font-extrabold">${dokumSingleCount} adet</span>
-          </div>
-        `);
-      }
-
-      SINGLE_ITEMS.forEach(item => {
-        const sum = pendingOrders.reduce((acc, o) => acc + (o.singles?.[item.key] || 0), 0);
-        if (sum > 0) {
-          workshopRows.push(`
-            <div class="flex items-center justify-between py-1.5 px-3 rounded-xl bg-[#F9F6EE] border border-[#6B4226]/10">
-              <span class="text-xs font-bold text-[#6B4226]">${item.label}</span>
-              <span class="text-xs font-extrabold text-[#6B4226]">${sum} adet</span>
-            </div>
-          `);
-        }
-      });
-
-      SET_ITEMS.forEach(item => {
-        const sum = pendingOrders.reduce((acc, o) => acc + (o.sets?.[item.key] || 0), 0);
-        if (sum > 0) {
-          workshopRows.push(`
-            <div class="flex items-center justify-between py-1.5 px-3 rounded-xl bg-[#F3ECE7] border border-[#6B4226]/15">
-              <span class="text-xs font-bold text-[#6B4226]">${item.label}</span>
-              <span class="text-xs font-extrabold text-[#6B4226]">${sum} adet</span>
-            </div>
-          `);
-        }
-      });
-
-      workshopList.innerHTML = workshopRows.length
-        ? workshopRows.join('')
-        : `<p class="text-xs text-stone-400 text-center py-6">Döküm listesi için bekleyen aktif sipariş yok.</p>`;
-
-      // 4. Arşiv (Ödendi) Tablosu
-      const archiveRevenue = archivedOrders.reduce((s, o) => s + (o.totalPrice || 0), 0);
-      document.getElementById('archiveTotalBadge').textContent = `Tahsil Edilen: ${formatCurrency(archiveRevenue)}`;
-
-      const archiveTbody = document.getElementById('archiveOrdersTableBody');
-      if (archivedOrders.length === 0) {
-        archiveTbody.innerHTML = `
-          <tr>
-            <td colspan="8" class="py-10 text-center text-stone-400 text-xs sm:text-sm">
-              Arşivde henüz ödemesi tamamlanan sipariş bulunmuyor.
-            </td>
-          </tr>
-        `;
-      } else {
-        archiveTbody.innerHTML = archivedOrders.map(o => `
-          <tr class="hover:bg-[#F9F6EE]/60 transition">
-            <td class="py-3 px-4 font-extrabold text-[#6B4226] whitespace-nowrap">${o.school}</td>
-            <td class="py-3 px-3 text-xs font-semibold text-stone-600 whitespace-nowrap">${o.eventDateFormatted || formatEventDateTr(o.eventDate)}</td>
-            <td class="py-3 px-3 font-bold text-stone-800 whitespace-nowrap">${o.className}</td>
-            <td class="py-3 px-3 text-xs text-stone-600 whitespace-nowrap">${o.activity}</td>
-            <td class="py-3 px-4">${buildOrderDetailBadges(o)}</td>
-            <td class="py-3 px-3 text-center font-extrabold text-[#6B4226] whitespace-nowrap">${o.totalCount} adet</td>
-            <td class="py-3 px-4 text-right font-extrabold text-emerald-700 whitespace-nowrap">${formatCurrency(o.totalPrice)}</td>
-            <td class="py-3 px-4 text-center whitespace-nowrap no-print">
-              <div class="inline-flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onclick="restoreOrderPending('${o.id}')"
-                  class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold transition cursor-pointer"
-                >
-                  ↩ Geri Al
-                </button>
-                <button
-                  type="button"
-                  onclick="deleteOrder('${o.id}')"
-                  title="Kalıcı Sil"
-                  class="p-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 text-xs font-bold transition cursor-pointer"
-                >
-                  🗑
-                </button>
-              </div>
-            </td>
-          </tr>
-        `).join('');
-      }
-    }
-
-    // Yönetim Paneli Yetkili Giriş & Rol Kontrolü
-    function applyRoleState() {
-      const loginBtn = document.getElementById('adminLoginBtn');
-      const adminControls = document.getElementById('adminHeaderControls');
-      const adminNav = document.getElementById('adminNavBar');
-      const adminKpis = document.getElementById('adminKpiSection');
-      const teacherBanner = document.getElementById('teacherWelcomeBanner');
-      const submitBtn = document.getElementById('submitOrderBtn');
-
-      if (isAdminAuthenticated) {
-        loginBtn.classList.add('hidden');
-        adminControls.classList.remove('hidden');
-        adminControls.classList.add('flex');
-        adminNav.classList.remove('hidden');
-        adminKpis.classList.remove('hidden');
-        adminKpis.classList.add('grid');
-        teacherBanner.classList.add('hidden');
-        submitBtn.innerHTML = '<span>✓ Siparişi Kaydet ve Listeye Ekle</span>';
-      } else {
-        loginBtn.classList.remove('hidden');
-        adminControls.classList.add('hidden');
-        adminControls.classList.remove('flex');
-        adminNav.classList.add('hidden');
-        adminKpis.classList.add('hidden');
-        adminKpis.classList.remove('grid');
-        teacherBanner.classList.remove('hidden');
-        submitBtn.innerHTML = "<span>✓ Siparişi Molde Atölye'ye Gönder</span>";
-        switchTab('entry');
-      }
-      renderAll();
-    }
-
-    function openAdminLoginModal() {
-      document.getElementById('adminLoginError').classList.add('hidden');
-      document.getElementById('adminUsernameInput').value = '';
-      document.getElementById('adminPasswordInput').value = '';
-      const modal = document.getElementById('adminLoginModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      setTimeout(() => document.getElementById('adminUsernameInput').focus(), 50);
-    }
-
-    function closeAdminLoginModal() {
-      const modal = document.getElementById('adminLoginModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function handleAdminLogin(e) {
-      e.preventDefault();
-      const userVal = document.getElementById('adminUsernameInput').value.trim().toLocaleLowerCase('tr-TR');
-      const passVal = document.getElementById('adminPasswordInput').value;
-
-      if (userVal === ADMIN_AUTH_USER && passVal === ADMIN_AUTH_PASS) {
-        isAdminAuthenticated = true;
-        sessionStorage.setItem(ADMIN_SESSION_KEY, '1');
-        closeAdminLoginModal();
-        applyRoleState();
-        showToast('Hoş geldiniz Uğur Tunç — Yönetim Paneli açıldı.');
-      } else {
-        document.getElementById('adminLoginError').classList.remove('hidden');
-      }
-    }
-
-    function logoutAdmin() {
-      isAdminAuthenticated = false;
-      sessionStorage.removeItem(ADMIN_SESSION_KEY);
-      applyRoleState();
-      showToast('Yönetim panelinden çıkış yapıldı.');
-    }
-
-    // Yerel Depolama & Google E-Tablo Senkronizasyonu
+    // Yerel Depolama, Firebase Firestore Bulut & Google E-Tablo Senkronizasyonu
     function loadOrdersFromStorage() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -1621,10 +1002,53 @@ function rewriteSheet(sheet, orders) {
       }
     }
 
-    function saveOrdersAndSync() {
+    function initCloudRealtimeListener() {
+      if (!db) {
+        isCloudConnected = false;
+        updateSyncBadge();
+        return;
+      }
+
+      db.collection(FIRESTORE_COLLECTION)
+        .orderBy('timestamp', 'desc')
+        .onSnapshot(
+          snapshot => {
+            isCloudConnected = true;
+            const cloudOrders = [];
+            snapshot.forEach(doc => {
+              const data = doc.data();
+              if (data && data.id) {
+                cloudOrders.push(data);
+              }
+            });
+
+            orders = cloudOrders;
+            try {
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
+            } catch (e) {}
+
+            updateSyncBadge();
+            renderAll();
+          },
+          error => {
+            console.warn('Firestore dinleme hatası:', error);
+            isCloudConnected = false;
+            updateSyncBadge();
+          }
+        );
+    }
+
+    function saveOrdersAndSync(targetOrder = null) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
       } catch (e) {}
+
+      if (db && targetOrder && targetOrder.id) {
+        db.collection(FIRESTORE_COLLECTION)
+          .doc(targetOrder.id)
+          .set(targetOrder)
+          .catch(err => console.error('Firestore yazma hatası:', err));
+      }
 
       const webhookUrl = localStorage.getItem(WEBHOOK_KEY);
       if (webhookUrl) {
@@ -1636,96 +1060,29 @@ function rewriteSheet(sheet, orders) {
       const badge = document.getElementById('syncStatusBadge');
       const webhookUrl = localStorage.getItem(WEBHOOK_KEY);
       if (!badge) return;
-      if (webhookUrl) {
+      if (isCloudConnected) {
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>Bulut Veritabanı Canlı</span>`;
+      } else if (webhookUrl) {
         badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>E-Tablo Bağlı</span>`;
       } else {
         badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-[#8FD9FB]"></span><span>Yerel Kayıt Aktif</span>`;
       }
     }
 
-    function openSheetsModal() {
-      document.getElementById('appsScriptCodeBox').value = APPS_SCRIPT_TEMPLATE;
-      document.getElementById('webhookUrlInput').value = localStorage.getItem(WEBHOOK_KEY) || '';
-      const modal = document.getElementById('sheetsModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeSheetsModal() {
-      const modal = document.getElementById('sheetsModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function copyAppsScriptCode() {
-      const box = document.getElementById('appsScriptCodeBox');
-      box.select();
-      navigator.clipboard?.writeText(box.value).then(() => {
-        showToast('Apps Script kodu panoya kopyalandı!');
-      });
-    }
-
-    function saveWebhookUrl() {
-      const url = document.getElementById('webhookUrlInput').value.trim();
-      if (!url) {
-        localStorage.removeItem(WEBHOOK_KEY);
-        updateSyncBadge();
-        closeSheetsModal();
-        showToast('E-Tablo bağlantısı kaldırıldı.');
-        return;
-      }
-      localStorage.setItem(WEBHOOK_KEY, url);
-      updateSyncBadge();
-      pushToGoogleSheets(url);
-      closeSheetsModal();
-      showToast('Google E-Tablo bağlantısı kaydedildi ve eşitlendi!');
-    }
-
-    function pushToGoogleSheets(webhookUrl) {
-      fetch(webhookUrl, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'sync_all', orders })
-      }).catch(() => {});
-    }
-
-    function pullFromGoogleSheets() {
-      const url = document.getElementById('webhookUrlInput').value.trim() || localStorage.getItem(WEBHOOK_KEY);
-      if (!url) {
-        showToast('Önce geçerli bir Web Uygulaması URL girin.', 'error');
-        return;
-      }
-      fetch(url)
-        .then(res => res.json())
-        .then(data => {
-          if (data && Array.isArray(data.orders)) {
-            orders = data.orders;
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
-            renderAll();
-            closeSheetsModal();
-            showToast(`Google E-Tablodan ${orders.length} kayıt başarıyla çekildi!`);
-          }
-        })
-        .catch(() => {
-          showToast('E-Tablodan veri çekilirken bağlantı hatası oluştu.', 'error');
-        });
-    }
-
-    function openClearAllModal() {
-      const modal = document.getElementById('clearAllModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeClearAllModal() {
-      const modal = document.getElementById('clearAllModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function confirmClearAllOrders() {
+    async function confirmClearAllOrders() {
+      const idsToDelete = orders.map(o => o.id);
       orders = [];
+      if (db && idsToDelete.length > 0) {
+        try {
+          const batch = db.batch();
+          idsToDelete.forEach(id => {
+            batch.delete(db.collection(FIRESTORE_COLLECTION).doc(id));
+          });
+          await batch.commit();
+        } catch (err) {
+          console.error('Toplu silme hatası:', err);
+        }
+      }
       saveOrdersAndSync();
       renderAll();
       closeClearAllModal();
@@ -1734,6 +1091,7 @@ function rewriteSheet(sheet, orders) {
 
     function showToast(msg, type = 'success') {
       const container = document.getElementById('toastContainer');
+      if (!container) return;
       const el = document.createElement('div');
       const bg = type === 'error' ? 'bg-red-600 text-white' : 'bg-[#6B4226] text-[#F9F6EE]';
       el.className = `${bg} px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-bold mb-2 transition opacity-100`;
@@ -1745,15 +1103,347 @@ function rewriteSheet(sheet, orders) {
       }, 2800);
     }
 
+    function applyRoleState() {
+      const loginBtn = document.getElementById('btnOpenAdminLogin');
+      const adminHeader = document.getElementById('adminHeaderControls');
+      const kpiSection = document.getElementById('adminKpiSection');
+      const navTabs = document.getElementById('adminNavTabs');
+      const tabEntryBtn = document.getElementById('tabBtn-entry');
+      const schoolHint = document.getElementById('schoolMemoryHint');
+
+      if (isAdminAuthenticated) {
+        if (loginBtn) loginBtn.classList.add('hidden');
+        if (adminHeader) {
+          adminHeader.classList.remove('hidden');
+          adminHeader.classList.add('flex');
+        }
+        if (kpiSection) kpiSection.classList.remove('hidden');
+        if (navTabs) {
+          navTabs.classList.remove('hidden');
+          navTabs.classList.add('flex');
+        }
+        if (tabEntryBtn) tabEntryBtn.textContent = '+ Hızlı Sipariş Girişi';
+        if (schoolHint) schoolHint.classList.remove('hidden');
+      } else {
+        if (loginBtn) loginBtn.classList.remove('hidden');
+        if (adminHeader) {
+          adminHeader.classList.add('hidden');
+          adminHeader.classList.remove('flex');
+        }
+        if (kpiSection) kpiSection.classList.add('hidden');
+        if (navTabs) {
+          navTabs.classList.add('hidden');
+          navTabs.classList.remove('flex');
+        }
+        if (tabEntryBtn) tabEntryBtn.textContent = 'Sipariş Formu';
+        if (schoolHint) schoolHint.classList.add('hidden');
+        switchTab('entry');
+      }
+    }
+
+    function openAdminLoginModal() {
+      const modal = document.getElementById('adminLoginModal');
+      const userInp = document.getElementById('adminUsernameInput');
+      const passInp = document.getElementById('adminPasswordInput');
+      const errBox = document.getElementById('adminLoginError');
+      if (errBox) errBox.classList.add('hidden');
+      if (userInp) userInp.value = '';
+      if (passInp) passInp.value = '';
+      if (modal) modal.classList.remove('hidden');
+      setTimeout(() => { if (userInp) userInp.focus(); }, 50);
+    }
+
+    function closeAdminLoginModal() {
+      const modal = document.getElementById('adminLoginModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function handleAdminLogin(e) {
+      if (e) e.preventDefault();
+      const userVal = (document.getElementById('adminUsernameInput')?.value || '').trim().toLocaleLowerCase('tr-TR');
+      const passVal = (document.getElementById('adminPasswordInput')?.value || '').trim();
+      const errBox = document.getElementById('adminLoginError');
+
+      if (userVal === ADMIN_AUTH_USER.toLocaleLowerCase('tr-TR') && passVal === ADMIN_AUTH_PASS) {
+        isAdminAuthenticated = true;
+        try { sessionStorage.setItem(ADMIN_SESSION_KEY, '1'); } catch (err) {}
+        closeAdminLoginModal();
+        applyRoleState();
+        renderAll();
+        showToast('Hoş geldiniz, Yönetim Paneli açıldı.');
+      } else {
+        if (errBox) errBox.classList.remove('hidden');
+      }
+    }
+
+    function logoutAdmin() {
+      isAdminAuthenticated = false;
+      try { sessionStorage.removeItem(ADMIN_SESSION_KEY); } catch (err) {}
+      applyRoleState();
+      showToast('Yönetim panelinden çıkış yapıldı.');
+    }
+
+    function switchTab(tabName) {
+      const views = ['entry', 'classes', 'schools', 'archive'];
+      views.forEach(v => {
+        const viewEl = document.getElementById(`view-${v}`);
+        const btnEl = document.getElementById(`tabBtn-${v}`);
+        if (viewEl) {
+          if (v === tabName) viewEl.classList.remove('hidden');
+          else viewEl.classList.add('hidden');
+        }
+        if (btnEl) {
+          if (v === tabName) {
+            btnEl.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#6B4226] text-[#F9F6EE] shadow-sm transition';
+          } else {
+            btnEl.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-[#6B4226] border border-[#6B4226]/20 hover:bg-[#FAF8F5] transition';
+          }
+        }
+      });
+    }
+
+    function openSheetsModal() {
+      const modal = document.getElementById('sheetsModal');
+      const inp = document.getElementById('webhookUrlInput');
+      if (inp) inp.value = localStorage.getItem(WEBHOOK_KEY) || '';
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeSheetsModal() {
+      const modal = document.getElementById('sheetsModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function saveWebhookUrl() {
+      const inp = document.getElementById('webhookUrlInput');
+      const url = (inp?.value || '').trim();
+      if (url) {
+        localStorage.setItem(WEBHOOK_KEY, url);
+        showToast('E-Tablo bağlantısı kaydedildi.');
+      } else {
+        localStorage.removeItem(WEBHOOK_KEY);
+        showToast('E-Tablo bağlantısı kaldırıldı.');
+      }
+      updateSyncBadge();
+      closeSheetsModal();
+    }
+
+    function pushToGoogleSheets(webhookUrl) {
+      if (!webhookUrl) return;
+      fetch(webhookUrl, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ orders })
+      }).catch(() => {});
+    }
+
+    function openClearAllModal() {
+      const modal = document.getElementById('clearAllModal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeClearAllModal() {
+      const modal = document.getElementById('clearAllModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function handleSchoolNameInput() {
+      const inp = document.getElementById('schoolNameInput');
+      const badge = document.getElementById('schoolQuickStatus');
+      if (!inp || !badge) return;
+      const val = normalizeSchoolName(inp.value);
+      if (!val) {
+        badge.textContent = 'Yeni Okul';
+        return;
+      }
+      const existingCount = orders.filter(o => o.schoolName === val && o.status !== 'Ödendi').length;
+      badge.textContent = existingCount > 0 ? `${existingCount} aktif şube mevcut` : 'Yeni Okul';
+    }
+
+    function renderAll() {
+      const activeOrders = orders.filter(o => o.status !== 'Ödendi');
+      const archivedOrders = orders.filter(o => o.status === 'Ödendi');
+
+      const activeBadge = document.getElementById('badgeActiveClasses');
+      const archiveBadge = document.getElementById('badgeArchiveClasses');
+      if (activeBadge) activeBadge.textContent = activeOrders.length;
+      if (archiveBadge) archiveBadge.textContent = archivedOrders.length;
+
+      const uniqueSchools = new Set(activeOrders.map(o => o.schoolName));
+      let totalSingle = 0;
+      let totalSet = 0;
+      let totalRevenue = 0;
+
+      activeOrders.forEach(o => {
+        totalSingle += Number(o.singleQty || 0);
+        totalSet += Number(o.setQty || 0);
+        totalRevenue += Number(o.totalAmount || 0);
+      });
+
+      const kpiSchools = document.getElementById('kpiActiveSchools');
+      const kpiClasses = document.getElementById('kpiActiveClasses');
+      const kpiItems = document.getElementById('kpiTotalItems');
+      const kpiSub = document.getElementById('kpiItemBreakdown');
+      const kpiRev = document.getElementById('kpiTotalRevenue');
+
+      if (kpiSchools) kpiSchools.textContent = uniqueSchools.size;
+      if (kpiClasses) kpiClasses.textContent = activeOrders.length;
+      if (kpiItems) kpiItems.textContent = totalSingle + totalSet;
+      if (kpiSub) kpiSub.textContent = `${totalSingle} tekli • ${totalSet} set`;
+      if (kpiRev) kpiRev.textContent = formatCurrency(totalRevenue);
+
+      if (!isAdminAuthenticated) return;
+
+      const datalist = document.getElementById('schoolDatalist');
+      if (datalist) {
+        const allSchools = Array.from(new Set(orders.map(o => o.schoolName)));
+        datalist.innerHTML = allSchools.map(s => `<option value="${s}">`).join('');
+      }
+
+      const schoolFilter = document.getElementById('schoolFilterSelect');
+      const currentFilter = schoolFilter ? schoolFilter.value : 'ALL';
+      if (schoolFilter) {
+        const activeSchoolList = Array.from(uniqueSchools);
+        schoolFilter.innerHTML = `<option value="ALL">Tüm Aktif Okullar (${activeSchoolList.length})</option>` +
+          activeSchoolList.map(s => `<option value="${s}" ${s === currentFilter ? 'selected' : ''}>${s}</option>`).join('');
+      }
+
+      const activeBody = document.getElementById('activeClassesTableBody');
+      const activeEmpty = document.getElementById('emptyActiveClasses');
+      if (activeBody) {
+        const filtered = (currentFilter && currentFilter !== 'ALL')
+          ? activeOrders.filter(o => o.schoolName === currentFilter)
+          : activeOrders;
+
+        if (filtered.length === 0) {
+          activeBody.innerHTML = '';
+          if (activeEmpty) activeEmpty.classList.remove('hidden');
+        } else {
+          if (activeEmpty) activeEmpty.classList.add('hidden');
+          activeBody.innerHTML = filtered.map(o => {
+            const parts = [];
+            SINGLE_ITEMS.forEach(it => {
+              const q = o.singleCounts?.[it.key] || 0;
+              if (q > 0) parts.push(`${it.label}: <b>${q}</b>`);
+            });
+            SET_ITEMS.forEach(it => {
+              const q = o.setCounts?.[it.key] || 0;
+              if (q > 0) parts.push(`${it.label}: <b>${q}</b>`);
+            });
+            return `
+              <tr class="hover:bg-[#FAF8F5] transition">
+                <td class="px-4 py-3 font-medium text-xs">${formatDisplayDate(o.eventDate)}</td>
+                <td class="px-4 py-3 font-bold">${o.schoolName}</td>
+                <td class="px-4 py-3 font-bold text-[#6B4226]">${o.className}</td>
+                <td class="px-4 py-3 text-xs">${o.activityType}</td>
+                <td class="px-4 py-3 text-xs text-gray-600 max-w-xs">${parts.join(', ') || '-'}</td>
+                <td class="px-4 py-3 text-right font-bold">${o.totalQty} adet</td>
+                <td class="px-4 py-3 text-right font-extrabold text-[#6B4226]">${formatCurrency(o.totalAmount)}</td>
+                <td class="px-4 py-3 text-center no-print">
+                  <div class="inline-flex items-center gap-1.5">
+                    <button type="button" onclick="markOrderPaid('${o.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition">Ödendi</button>
+                    <button type="button" onclick="deleteOrder('${o.id}')" class="px-2 py-1 rounded-lg bg-red-50 text-red-600 border border-red-200 text-xs font-bold hover:bg-red-100 transition">Sil</button>
+                  </div>
+                </td>
+              </tr>
+            `;
+          }).join('');
+        }
+      }
+
+      const schoolContainer = document.getElementById('schoolSummaryContainer');
+      const schoolEmpty = document.getElementById('emptySchoolSummary');
+      if (schoolContainer) {
+        if (activeOrders.length === 0) {
+          schoolContainer.innerHTML = '';
+          if (schoolEmpty) schoolEmpty.classList.remove('hidden');
+        } else {
+          if (schoolEmpty) schoolEmpty.classList.add('hidden');
+          const grouped = {};
+          activeOrders.forEach(o => {
+            if (!grouped[o.schoolName]) grouped[o.schoolName] = [];
+            grouped[o.schoolName].push(o);
+          });
+
+          schoolContainer.innerHTML = Object.entries(grouped).map(([school, list]) => {
+            const sumQty = list.reduce((acc, x) => acc + Number(x.totalQty || 0), 0);
+            const sumAmt = list.reduce((acc, x) => acc + Number(x.totalAmount || 0), 0);
+            const itemTotals = {};
+            list.forEach(o => {
+              SINGLE_ITEMS.forEach(it => {
+                const q = o.singleCounts?.[it.key] || 0;
+                if (q > 0) itemTotals[it.label] = (itemTotals[it.label] || 0) + q;
+              });
+              SET_ITEMS.forEach(it => {
+                const q = o.setCounts?.[it.key] || 0;
+                if (q > 0) itemTotals[it.label] = (itemTotals[it.label] || 0) + q;
+              });
+            });
+
+            const breakdownBadges = Object.entries(itemTotals)
+              .map(([lbl, cnt]) => `<span class="px-2.5 py-1 rounded-lg bg-[#EBF8FE] text-[#6B4226] text-xs font-bold">${lbl}: ${cnt}</span>`)
+              .join('');
+
+            return `
+              <div class="bg-white rounded-2xl border border-[#6B4226]/15 p-5 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#6B4226]/10 mb-3">
+                  <div>
+                    <h3 class="text-base font-extrabold text-[#6B4226]">${school}</h3>
+                    <p class="text-xs text-[#6B4226]/70">${list.length} Şube • Toplam ${sumQty} Ürün</p>
+                  </div>
+                  <div class="text-right">
+                    <div class="text-xs text-[#6B4226]/70">Okul Toplam Tahsilat</div>
+                    <div class="text-lg font-extrabold text-[#6B4226]">${formatCurrency(sumAmt)}</div>
+                  </div>
+                </div>
+                <div class="flex flex-wrap gap-1.5">${breakdownBadges}</div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      const archiveBody = document.getElementById('archiveTableBody');
+      const archiveEmpty = document.getElementById('emptyArchive');
+      if (archiveBody) {
+        if (archivedOrders.length === 0) {
+          archiveBody.innerHTML = '';
+          if (archiveEmpty) archiveEmpty.classList.remove('hidden');
+        } else {
+          if (archiveEmpty) archiveEmpty.classList.add('hidden');
+          archiveBody.innerHTML = archivedOrders.map(o => `
+            <tr class="hover:bg-[#FAF8F5] transition">
+              <td class="px-4 py-3 text-xs">${formatDisplayDate(o.eventDate)}</td>
+              <td class="px-4 py-3 font-bold">${o.schoolName}</td>
+              <td class="px-4 py-3 font-bold">${o.className}</td>
+              <td class="px-4 py-3 text-xs">${o.activityType}</td>
+              <td class="px-4 py-3 text-right font-bold">${o.totalQty} adet</td>
+              <td class="px-4 py-3 text-right font-extrabold text-emerald-700">${formatCurrency(o.totalAmount)}</td>
+              <td class="px-4 py-3 text-center">
+                <div class="inline-flex items-center gap-1.5">
+                  <button type="button" onclick="restoreOrderPending('${o.id}')" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold hover:bg-amber-200 transition">Geri Al</button>
+                  <button type="button" onclick="deleteOrder('${o.id}')" class="px-2 py-1 rounded-lg bg-red-50 text-red-600 text-xs font-bold hover:bg-red-100 transition">Sil</button>
+                </div>
+              </td>
+            </tr>
+          `).join('');
+        }
+      }
+    }
+
     // Başlangıç Kurulumu
     window.addEventListener('DOMContentLoaded', () => {
       buildProductInputs();
       loadOrdersFromStorage();
-      document.getElementById('eventDateInput').value = getTodayIsoDate();
+      const dateInput = document.getElementById('eventDateInput');
+      if (dateInput) dateInput.value = getTodayIsoDate();
       isAdminAuthenticated = sessionStorage.getItem(ADMIN_SESSION_KEY) === '1';
       updateSyncBadge();
       selectActivity('Taş Biblo Boyama');
       applyRoleState();
+      renderAll();
+      initCloudRealtimeListener();
     });
   </script>
 </body>
