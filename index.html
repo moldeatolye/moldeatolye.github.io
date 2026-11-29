@@ -328,7 +328,7 @@
                 <span class="w-7 h-7 rounded-lg bg-[#6B4226] text-[#F9F6EE] text-xs font-extrabold flex items-center justify-center">3</span>
                 <div>
                   <h2 class="text-sm sm:text-base font-extrabold text-[#6B4226]">Tekli Objeler (12 Model)</h2>
-                  <p class="text-[11px] text-stone-400">Fiziksel katalog sırasına göre dizilmiştir</p>
+                  <p class="text-[11px] text-stone-400">Fotoğrafa tıklayarak büyütebilir, alttan adet girebilirsiniz</p>
                 </div>
               </div>
               <span id="singlePriceBadge" class="px-3 py-1 rounded-full bg-[#8FD9FB]/45 text-[#6B4226] text-xs font-extrabold">Birim: 80 ₺</span>
@@ -721,6 +721,22 @@
     </form>
   </div>
 
+  <!-- MODAL 4: ÜRÜN FOTOĞRAFI BÜYÜTME / ÖNİZLEME PENCERESİ -->
+  <div id="imagePreviewModal" onclick="closeImagePreview()" class="fixed inset-0 bg-black/70 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-2xl max-w-md w-full p-4 border border-[#6B4226]/20 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between border-b border-[#6B4226]/15 pb-2.5">
+        <div>
+          <h3 id="previewModalTitle" class="text-base font-extrabold text-[#6B4226]">Ürün Önizleme</h3>
+          <p id="previewModalSubtitle" class="text-[11px] text-stone-500">Model Görseli</p>
+        </div>
+        <button type="button" onclick="closeImagePreview()" class="p-2 rounded-xl hover:bg-stone-100 text-stone-600 font-bold cursor-pointer">✕</button>
+      </div>
+      <div class="rounded-xl overflow-hidden bg-[#F9F6EE] border border-[#6B4226]/15 aspect-square flex items-center justify-center">
+        <img id="previewModalImg" src="" alt="Ürün Önizleme" class="w-full h-full object-cover" />
+      </div>
+    </div>
+  </div>
+
   <!-- Bildirim Toast Mesajı -->
   <div id="toastContainer" class="fixed bottom-4 right-4 z-50 pointer-events-none"></div>
 
@@ -732,29 +748,29 @@
 
     let isAdminAuthenticated = false;
 
-    // Fiziksel Katalog Sırasına Göre Ürün Tanımları
+    // Fiziksel Katalog Sırasına Göre Ürün Tanımları (img/ klasöründeki özel fotoğrafları öncelikli yükler)
     const SINGLE_ITEMS = [
-      { key: 'takilik', label: 'Takılık' },
-      { key: 'sandik', label: 'Sandık' },
-      { key: 'bal_kabagi', label: 'Bal Kabağı' },
-      { key: 'vos_vos', label: 'Vos Vos' },
-      { key: 'kalemlik', label: 'Kalemlik' },
-      { key: 'kaplumbaga', label: 'Kaplumbağa' },
-      { key: 'atlikarinca', label: 'Atlıkarınca' },
-      { key: 'mantar_ev', label: 'Mantar Ev' },
-      { key: 'hayalet', label: 'Hayalet' },
-      { key: 'kopek', label: 'Köpek' },
-      { key: 'astronot', label: 'Astronot' },
-      { key: 'kedi', label: 'Kedi' }
+      { key: 'takilik', label: 'Takılık', img: 'img/takilik.jpg', fallback: 'https://placehold.co/400x300/EBF8FE/6B4226?text=1.+Tak%C4%B1l%C4%B1k' },
+      { key: 'sandik', label: 'Sandık', img: 'img/sandik.jpg', fallback: 'https://placehold.co/400x300/EBF8FE/6B4226?text=2.+Sand%C4%B1k' },
+      { key: 'bal_kabagi', label: 'Bal Kabağı', img: 'img/bal_kabagi.jpg', fallback: 'https://placehold.co/400x300/EBF8FE/6B4226?text=3.+Bal+Kaba%C4%9F%C4%B1' },
+      { key: 'vos_vos', label: 'Vos Vos', img: 'img/vos_vos.jpg', fallback: 'https://placehold.co/400x300/EBF8FE/6B4226?text=4.+Vos+Vos' },
+      { key: 'kalemlik', label: 'Kalemlik', img: 'img/kalemlik.jpg', fallback: 'https://placehold.co/400x300/EBF8FE/6B4226?text=5.+Kalemlik' },
+      { key: 'kaplumbaga', label: 'Kaplumbağa', img: 'img/kaplumbaga.jpg', fallback: 'https://placehold.co/400x300/EBF8FE/6B4226?text=6.+Kaplumba%C4%9Fa' },
+      { key: 'atlikarinca', label: 'Atlıkarınca', img: 'img/atlikarinca.jpg', fallback: 'https://placehold.co/400x300/EBF8FE/6B4226?text=7.+Atl%C4%B1kar%C4%B1nca' },
+      { key: 'mantar_ev', label: 'Mantar Ev', img: 'img/mantar_ev.jpg', fallback: 'https://placehold.co/400x300/EBF8FE/6B4226?text=8.+Mantar+Ev' },
+      { key: 'hayalet', label: 'Hayalet', img: 'img/hayalet.jpg', fallback: 'https://placehold.co/400x300/EBF8FE/6B4226?text=9.+Hayalet' },
+      { key: 'kopek', label: 'Köpek', img: 'img/kopek.jpg', fallback: 'https://placehold.co/400x300/EBF8FE/6B4226?text=10.+K%C3%B6pek' },
+      { key: 'astronot', label: 'Astronot', img: 'img/astronot.jpg', fallback: 'https://placehold.co/400x300/EBF8FE/6B4226?text=11.+Astronot' },
+      { key: 'kedi', label: 'Kedi', img: 'img/kedi.jpg', fallback: 'https://placehold.co/400x300/EBF8FE/6B4226?text=12.+Kedi' }
     ];
 
     const SET_ITEMS = [
-      { key: 'unicorn_set', label: 'Unicorn Seti' },
-      { key: 'vazo_set', label: 'Vazo Seti' },
-      { key: 'sevgi_set', label: 'Sevgi Seti' },
-      { key: 'penguenler_set', label: 'Penguenler Seti' },
-      { key: 'kis_evi_set', label: 'Kış Evi Seti' },
-      { key: 'lotus_set', label: 'Lotus Seti' }
+      { key: 'unicorn_set', label: 'Unicorn Seti', img: 'img/unicorn_set.jpg', fallback: 'https://placehold.co/400x300/F3ECE7/6B4226?text=1.+Unicorn+Seti' },
+      { key: 'vazo_set', label: 'Vazo Seti', img: 'img/vazo_set.jpg', fallback: 'https://placehold.co/400x300/F3ECE7/6B4226?text=2.+Vazo+Seti' },
+      { key: 'sevgi_set', label: 'Sevgi Seti', img: 'img/sevgi_set.jpg', fallback: 'https://placehold.co/400x300/F3ECE7/6B4226?text=3.+Sevgi+Seti' },
+      { key: 'penguenler_set', label: 'Penguenler Seti', img: 'img/penguenler_set.jpg', fallback: 'https://placehold.co/400x300/F3ECE7/6B4226?text=4.+Penguenler+Seti' },
+      { key: 'kis_evi_set', label: 'Kış Evi Seti', img: 'img/kis_evi_set.jpg', fallback: 'https://placehold.co/400x300/F3ECE7/6B4226?text=5.+K%C4%B1%C5%9F+Evi+Seti' },
+      { key: 'lotus_set', label: 'Lotus Seti', img: 'img/lotus_set.jpg', fallback: 'https://placehold.co/400x300/F3ECE7/6B4226?text=6.+Lotus+Seti' }
     ];
 
     const STORAGE_KEY = 'molde_atolye_orders_v1';
@@ -871,48 +887,100 @@ function rewriteSheet(sheet, orders) {
       renderAll();
     }
 
-    // Dinamik Ürün Giriş Kartlarını Oluştur
+    function openImagePreview(itemKey, categoryLabel) {
+      const allItems = [...SINGLE_ITEMS, ...SET_ITEMS];
+      const found = allItems.find(i => i.key === itemKey);
+      if (!found) return;
+      const imgEl = document.getElementById(`img_${itemKey}`);
+      const activeSrc = imgEl ? imgEl.src : found.fallback;
+
+      document.getElementById('previewModalTitle').textContent = found.label;
+      document.getElementById('previewModalSubtitle').textContent = categoryLabel;
+      document.getElementById('previewModalImg').src = activeSrc;
+
+      const modal = document.getElementById('imagePreviewModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeImagePreview() {
+      const modal = document.getElementById('imagePreviewModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Dinamik Ürün Giriş Kartlarını Fotoğraflı Olarak Oluştur
     function buildProductInputs() {
       const singleGrid = document.getElementById('singleItemsGrid');
       singleGrid.innerHTML = SINGLE_ITEMS.map((item, idx) => `
-        <div class="rounded-xl border border-[#6B4226]/20 bg-[#F9F6EE]/50 p-2.5 flex flex-col justify-between gap-2">
-          <div class="flex items-center justify-between gap-1">
-            <span class="text-xs font-bold text-[#6B4226] truncate">${idx + 1}. ${item.label}</span>
-          </div>
-          <div class="flex items-center gap-1">
-            <button type="button" onclick="stepInput('input_${item.key}', -1)" class="w-7 h-7 rounded-lg bg-white border border-[#6B4226]/20 hover:bg-[#8FD9FB]/40 text-[#6B4226] font-extrabold text-sm cursor-pointer">−</button>
-            <input
-              id="input_${item.key}"
-              type="number"
-              min="0"
-              value="0"
-              oninput="updateLiveCalculation()"
-              onfocus="this.select()"
-              class="w-full text-center py-1 rounded-lg border border-[#6B4226]/20 bg-white font-extrabold text-sm text-[#6B4226] outline-none focus:border-[#6B4226]"
+        <div class="rounded-xl border border-[#6B4226]/20 bg-[#F9F6EE]/60 overflow-hidden flex flex-col justify-between shadow-2xs hover:border-[#6B4226]/50 transition">
+          <div onclick="openImagePreview('${item.key}', 'Tekli Obje Modeli')" class="relative aspect-[4/3] w-full bg-[#EBF8FE]/60 overflow-hidden cursor-pointer group">
+            <img
+              id="img_${item.key}"
+              src="${item.img}"
+              alt="${item.label}"
+              onerror="this.onerror=null; this.src='${item.fallback}';"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-200"
             />
-            <button type="button" onclick="stepInput('input_${item.key}', 1)" class="w-7 h-7 rounded-lg bg-white border border-[#6B4226]/20 hover:bg-[#8FD9FB]/40 text-[#6B4226] font-extrabold text-sm cursor-pointer">+</button>
+            <span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-md bg-[#6B4226]/85 text-[#F9F6EE] text-[10px] font-extrabold">
+              #${idx + 1}
+            </span>
+            <span class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded-md bg-white/90 text-[#6B4226] text-[10px] font-bold opacity-0 group-hover:opacity-100 transition">
+              🔍 Büyüt
+            </span>
+          </div>
+          <div class="p-2.5 flex flex-col gap-2">
+            <span class="text-xs font-extrabold text-[#6B4226] text-center truncate">${item.label}</span>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="stepInput('input_${item.key}', -1)" class="w-7 h-7 rounded-lg bg-white border border-[#6B4226]/20 hover:bg-[#8FD9FB]/40 text-[#6B4226] font-extrabold text-sm cursor-pointer">−</button>
+              <input
+                id="input_${item.key}"
+                type="number"
+                min="0"
+                value="0"
+                oninput="updateLiveCalculation()"
+                onfocus="this.select()"
+                class="w-full text-center py-1 rounded-lg border border-[#6B4226]/20 bg-white font-extrabold text-sm text-[#6B4226] outline-none focus:border-[#6B4226]"
+              />
+              <button type="button" onclick="stepInput('input_${item.key}', 1)" class="w-7 h-7 rounded-lg bg-white border border-[#6B4226]/20 hover:bg-[#8FD9FB]/40 text-[#6B4226] font-extrabold text-sm cursor-pointer">+</button>
+            </div>
           </div>
         </div>
       `).join('');
 
       const setGrid = document.getElementById('setItemsGrid');
       setGrid.innerHTML = SET_ITEMS.map((item, idx) => `
-        <div class="rounded-xl border border-[#6B4226]/20 bg-[#F9F6EE]/50 p-2.5 flex flex-col justify-between gap-2">
-          <div class="flex items-center justify-between gap-1">
-            <span class="text-xs font-bold text-[#6B4226] truncate">${idx + 1}. ${item.label}</span>
-          </div>
-          <div class="flex items-center gap-1">
-            <button type="button" onclick="stepInput('input_${item.key}', -1)" class="set-step-btn w-7 h-7 rounded-lg bg-white border border-[#6B4226]/20 hover:bg-[#8FD9FB]/40 text-[#6B4226] font-extrabold text-sm cursor-pointer">−</button>
-            <input
-              id="input_${item.key}"
-              type="number"
-              min="0"
-              value="0"
-              oninput="updateLiveCalculation()"
-              onfocus="this.select()"
-              class="set-qty-input w-full text-center py-1 rounded-lg border border-[#6B4226]/20 bg-white font-extrabold text-sm text-[#6B4226] outline-none focus:border-[#6B4226]"
+        <div class="rounded-xl border border-[#6B4226]/20 bg-[#F9F6EE]/60 overflow-hidden flex flex-col justify-between shadow-2xs hover:border-[#6B4226]/50 transition">
+          <div onclick="openImagePreview('${item.key}', 'Dekoratif Set Modeli')" class="relative aspect-[4/3] w-full bg-[#F3ECE7] overflow-hidden cursor-pointer group">
+            <img
+              id="img_${item.key}"
+              src="${item.img}"
+              alt="${item.label}"
+              onerror="this.onerror=null; this.src='${item.fallback}';"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-200"
             />
-            <button type="button" onclick="stepInput('input_${item.key}', 1)" class="set-step-btn w-7 h-7 rounded-lg bg-white border border-[#6B4226]/20 hover:bg-[#8FD9FB]/40 text-[#6B4226] font-extrabold text-sm cursor-pointer">+</button>
+            <span class="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-md bg-[#6B4226]/85 text-[#F9F6EE] text-[10px] font-extrabold">
+              Set #${idx + 1}
+            </span>
+            <span class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded-md bg-white/90 text-[#6B4226] text-[10px] font-bold opacity-0 group-hover:opacity-100 transition">
+              🔍 Büyüt
+            </span>
+          </div>
+          <div class="p-2.5 flex flex-col gap-2">
+            <span class="text-xs font-extrabold text-[#6B4226] text-center truncate">${item.label}</span>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="stepInput('input_${item.key}', -1)" class="set-step-btn w-7 h-7 rounded-lg bg-white border border-[#6B4226]/20 hover:bg-[#8FD9FB]/40 text-[#6B4226] font-extrabold text-sm cursor-pointer">−</button>
+              <input
+                id="input_${item.key}"
+                type="number"
+                min="0"
+                value="0"
+                oninput="updateLiveCalculation()"
+                onfocus="this.select()"
+                class="set-qty-input w-full text-center py-1 rounded-lg border border-[#6B4226]/20 bg-white font-extrabold text-sm text-[#6B4226] outline-none focus:border-[#6B4226]"
+              />
+              <button type="button" onclick="stepInput('input_${item.key}', 1)" class="set-step-btn w-7 h-7 rounded-lg bg-white border border-[#6B4226]/20 hover:bg-[#8FD9FB]/40 text-[#6B4226] font-extrabold text-sm cursor-pointer">+</button>
+            </div>
           </div>
         </div>
       `).join('');
@@ -921,21 +989,22 @@ function rewriteSheet(sheet, orders) {
     function stepInput(id, delta) {
       const el = document.getElementById(id);
       if (!el || el.disabled) return;
-      const cur = parseInt(el.value, 10) || 0;
-      el.value = Math.max(0, cur + delta);
+      const current = parseInt(el.value, 10) || 0;
+      el.value = Math.max(0, current + delta);
       updateLiveCalculation();
     }
 
-    function selectActivity(activityName) {
-      currentActivity = activityName;
-      const isBoyama = activityName === 'Taş Biblo Boyama';
+    // Etkinlik Seçimi & Kural Uygulama (Boyama: 80/100 ₺, Döküm: 150 ₺ ve Setler Kapalı)
+    function selectActivity(activity) {
+      currentActivity = activity;
+      const isDokum = activity === 'Taş Biblo Döküm';
 
       const cardBoyama = document.getElementById('card-boyama');
       const cardDokum = document.getElementById('card-dokum');
       const checkBoyama = document.getElementById('check-boyama');
       const checkDokum = document.getElementById('check-dokum');
 
-      if (isBoyama) {
+      if (!isDokum) {
         cardBoyama.className = 'rounded-2xl p-4 border-2 border-[#6B4226] bg-[#F9F6EE]/70 cursor-pointer transition space-y-2.5';
         checkBoyama.className = 'w-6 h-6 rounded-full bg-[#6B4226] text-[#F9F6EE] text-xs font-bold flex items-center justify-center';
         cardDokum.className = 'rounded-2xl p-4 border-2 border-[#6B4226]/20 bg-white hover:border-[#6B4226]/50 cursor-pointer transition space-y-2.5';
@@ -947,26 +1016,34 @@ function rewriteSheet(sheet, orders) {
         checkBoyama.className = 'w-6 h-6 rounded-full border-2 border-stone-300 text-transparent text-xs font-bold flex items-center justify-center';
       }
 
-      document.getElementById('singlePriceBadge').textContent = isBoyama ? 'Birim: 80 ₺' : 'Birim: 150 ₺';
-      document.getElementById('summaryActivityTag').textContent = activityName;
+      document.getElementById('singlePriceBadge').textContent = isDokum ? 'Birim: 150 ₺' : 'Birim: 80 ₺';
+      document.getElementById('setPriceBadge').textContent = isDokum ? 'Dökümde Kapalı' : 'Birim: 100 ₺';
+      document.getElementById('summaryActivityTag').textContent = activity;
 
       const setSection = document.getElementById('setItemsSection');
+      const setSubtitle = document.getElementById('setItemsSubtitle');
       const setInputs = document.querySelectorAll('.set-qty-input');
       const setBtns = document.querySelectorAll('.set-step-btn');
 
-      if (isBoyama) {
-        setSection.classList.remove('opacity-50');
-        document.getElementById('setPriceBadge').textContent = 'Birim: 100 ₺';
-        setInputs.forEach(inp => (inp.disabled = false));
-        setBtns.forEach(btn => (btn.disabled = false));
-      } else {
+      if (isDokum) {
         setSection.classList.add('opacity-50');
-        document.getElementById('setPriceBadge').textContent = 'Bu etkinlikte kapalı';
+        setSubtitle.textContent = 'Taş Biblo Döküm etkinliğinde dekoratif set seçimi kapalıdır';
         setInputs.forEach(inp => {
           inp.value = 0;
           inp.disabled = true;
         });
-        setBtns.forEach(btn => (btn.disabled = true));
+        setBtns.forEach(btn => {
+          btn.disabled = true;
+        });
+      } else {
+        setSection.classList.remove('opacity-50');
+        setSubtitle.textContent = 'Katalog sırası: Unicorn, Vazo, Sevgi, Penguenler, Kış Evi, Lotus';
+        setInputs.forEach(inp => {
+          inp.disabled = false;
+        });
+        setBtns.forEach(btn => {
+          btn.disabled = false;
+        });
       }
 
       updateLiveCalculation();
@@ -977,6 +1054,7 @@ function rewriteSheet(sheet, orders) {
       const norm = normalizeSchoolName(raw);
       document.getElementById('normalizedSchoolPreview').textContent = norm || '—';
 
+      // Eğer aynı okul daha önce girilmişse etkinlik tarihini otomatik doldur
       if (norm) {
         const existing = orders.find(o => o.school === norm && o.eventDate);
         if (existing) {
@@ -985,163 +1063,515 @@ function rewriteSheet(sheet, orders) {
       }
     }
 
-    function calculateOrderTotals(order) {
+    function updateLiveCalculation() {
+      const isDokum = currentActivity === 'Taş Biblo Döküm';
+      const singleUnitPrice = isDokum ? 150 : 80;
+      const setUnitPrice = isDokum ? 0 : 100;
+
       let singleCount = 0;
       SINGLE_ITEMS.forEach(item => {
-        singleCount += Number((order.singles && order.singles[item.key]) || 0);
+        const val = parseInt(document.getElementById(`input_${item.key}`)?.value, 10) || 0;
+        singleCount += Math.max(0, val);
       });
 
       let setCount = 0;
-      if (order.activity === 'Taş Biblo Boyama') {
+      if (!isDokum) {
         SET_ITEMS.forEach(item => {
-          setCount += Number((order.sets && order.sets[item.key]) || 0);
+          const val = parseInt(document.getElementById(`input_${item.key}`)?.value, 10) || 0;
+          setCount += Math.max(0, val);
         });
       }
 
-      const isBoyama = order.activity === 'Taş Biblo Boyama';
-      const singleUnitPrice = isBoyama ? 80 : 150;
-      const setUnitPrice = isBoyama ? 100 : 0;
-
       const singleTotal = singleCount * singleUnitPrice;
       const setTotal = setCount * setUnitPrice;
+      const grandCount = singleCount + setCount;
+      const grandTotal = singleTotal + setTotal;
 
-      return {
-        singleCount,
-        setCount,
-        totalCount: singleCount + setCount,
-        singleTotal,
-        setTotal,
-        totalPrice: singleTotal + setTotal
-      };
+      document.getElementById('liveSingleCount').textContent = `${singleCount} adet`;
+      document.getElementById('liveSingleTotal').textContent = formatCurrency(singleTotal);
+      document.getElementById('liveSetCount').textContent = `${setCount} adet`;
+      document.getElementById('liveSetTotal').textContent = formatCurrency(setTotal);
+      document.getElementById('liveGrandCount').textContent = `${grandCount} adet`;
+      document.getElementById('liveGrandTotal').textContent = formatCurrency(grandTotal);
     }
 
-    function updateLiveCalculation() {
-      const singles = {};
-      SINGLE_ITEMS.forEach(item => {
-        singles[item.key] = Math.max(0, parseInt(document.getElementById(`input_${item.key}`).value, 10) || 0);
-      });
-      const sets = {};
-      SET_ITEMS.forEach(item => {
-        sets[item.key] = Math.max(0, parseInt(document.getElementById(`input_${item.key}`).value, 10) || 0);
-      });
-
-      const totals = calculateOrderTotals({ activity: currentActivity, singles, sets });
-
-      document.getElementById('liveSingleCount').textContent = `${totals.singleCount} adet`;
-      document.getElementById('liveSingleTotal').textContent = formatCurrency(totals.singleTotal);
-      document.getElementById('liveSetCount').textContent = `${totals.setCount} adet`;
-      document.getElementById('liveSetTotal').textContent = formatCurrency(totals.setTotal);
-      document.getElementById('liveGrandCount').textContent = `${totals.totalCount} adet`;
-      document.getElementById('liveGrandTotal').textContent = formatCurrency(totals.totalPrice);
-    }
-
-    function resetEntryForm(keepSchoolAndDate = false) {
+    function resetEntryForm(keepSchoolAndDate) {
       if (!keepSchoolAndDate) {
         document.getElementById('schoolInput').value = '';
+        document.getElementById('normalizedSchoolPreview').textContent = '—';
         document.getElementById('eventDateInput').value = getTodayIsoDate();
-        updateSchoolPreview();
       }
       document.getElementById('classInput').value = '';
-      SINGLE_ITEMS.forEach(item => {
-        document.getElementById(`input_${item.key}`).value = 0;
+
+      [...SINGLE_ITEMS, ...SET_ITEMS].forEach(item => {
+        const el = document.getElementById(`input_${item.key}`);
+        if (el) el.value = 0;
       });
-      SET_ITEMS.forEach(item => {
-        document.getElementById(`input_${item.key}`).value = 0;
-      });
+
       updateLiveCalculation();
     }
 
-    async function handleOrderSubmit(e) {
+    function handleOrderSubmit(e) {
       e.preventDefault();
-      const rawSchool = document.getElementById('schoolInput').value;
-      const school = normalizeSchoolName(rawSchool);
+
+      const rawSchool = document.getElementById('schoolInput').value.trim();
+      const normSchool = normalizeSchoolName(rawSchool);
       const className = document.getElementById('classInput').value.trim();
       const eventDate = document.getElementById('eventDateInput').value;
 
-      if (!school || !className || !eventDate) {
-        showToast('Lütfen Okul Adı, Sınıf/Şube ve Etkinlik Tarihi alanlarını doldurun.', 'error');
+      if (!normSchool) {
+        showToast('Lütfen geçerli bir okul adı girin.', 'error');
+        return;
+      }
+      if (!className) {
+        showToast('Lütfen sınıf / şube bilgisini girin.', 'error');
         return;
       }
 
+      const isDokum = currentActivity === 'Taş Biblo Döküm';
+      const singleUnitPrice = isDokum ? 150 : 80;
+      const setUnitPrice = isDokum ? 0 : 100;
+
       const singles = {};
+      let singleCount = 0;
       SINGLE_ITEMS.forEach(item => {
-        singles[item.key] = Math.max(0, parseInt(document.getElementById(`input_${item.key}`).value, 10) || 0);
+        const val = Math.max(0, parseInt(document.getElementById(`input_${item.key}`).value, 10) || 0);
+        singles[item.key] = val;
+        singleCount += val;
       });
 
       const sets = {};
+      let setCount = 0;
       SET_ITEMS.forEach(item => {
-        sets[item.key] =
-          currentActivity === 'Taş Biblo Boyama'
-            ? Math.max(0, parseInt(document.getElementById(`input_${item.key}`).value, 10) || 0)
-            : 0;
+        const val = isDokum ? 0 : Math.max(0, parseInt(document.getElementById(`input_${item.key}`).value, 10) || 0);
+        sets[item.key] = val;
+        setCount += val;
       });
 
-      const draftOrder = { activity: currentActivity, singles, sets };
-      const totals = calculateOrderTotals(draftOrder);
-
-      if (totals.totalCount === 0) {
+      const totalCount = singleCount + setCount;
+      if (totalCount === 0) {
         showToast('En az 1 adet ürün seçmelisiniz.', 'error');
         return;
       }
 
+      const totalPrice = (singleCount * singleUnitPrice) + (setCount * setUnitPrice);
       const now = Date.now();
+
       const newOrder = {
         id: 'ORD-' + now + '-' + Math.floor(Math.random() * 1000),
         timestamp: now,
         dateFormatted: formatDateTr(now),
-        eventDate,
+        eventDate: eventDate,
         eventDateFormatted: formatEventDateTr(eventDate),
-        school,
-        className,
+        schoolRaw: rawSchool,
+        school: normSchool,
+        className: className,
         activity: currentActivity,
         singles,
         sets,
-        totalPrice: totals.totalPrice,
+        singleCount,
+        setCount,
+        totalCount,
+        totalPrice,
         status: 'Bekliyor'
       };
 
       orders.unshift(newOrder);
-      saveOrdersLocal();
+      saveOrdersAndSync();
       renderAll();
       resetEntryForm(true);
-      await pushAllToGoogleSheets();
 
       if (!isAdminAuthenticated) {
-        const successBox = document.getElementById('teacherOrderSuccessBox');
-        const successText = document.getElementById('teacherOrderSuccessText');
-        if (successBox && successText) {
-          successText.textContent = `${school} (${className} • ${newOrder.eventDateFormatted}) için toplam ${totals.totalCount} adet (${formatCurrency(totals.totalPrice)}) siparişiniz kaydedildi.`;
-          successBox.classList.remove('hidden');
-        }
+        const box = document.getElementById('teacherOrderSuccessBox');
+        const txt = document.getElementById('teacherOrderSuccessText');
+        txt.textContent = `${normSchool} (${className}) için ${totalCount} adetlik siparişiniz (${formatCurrency(totalPrice)}) kaydedildi.`;
+        box.classList.remove('hidden');
       }
 
-      showToast(`${school} (${className} • ${newOrder.eventDateFormatted}) siparişi eklendi — ${formatCurrency(totals.totalPrice)}`);
+      showToast(`${normSchool} — ${className} siparişi kaydedildi!`);
     }
 
-    async function toggleOrderStatus(orderId, newStatus) {
-      if (!isAdminAuthenticated) return;
-      const idx = orders.findIndex(o => o.id === orderId);
+    // Sekme Geçişi
+    function switchTab(tabName) {
+      if (!isAdminAuthenticated && tabName !== 'entry') {
+        openAdminLoginModal();
+        return;
+      }
+
+      const views = ['entry', 'classes', 'schools', 'archive'];
+      views.forEach(v => {
+        const viewEl = document.getElementById(`view-${v}`);
+        const btnEl = document.getElementById(`tab-${v}`);
+        if (viewEl) {
+          if (v === tabName) {
+            viewEl.classList.remove('hidden');
+          } else {
+            viewEl.classList.add('hidden');
+          }
+        }
+        if (btnEl) {
+          if (v === tabName) {
+            btnEl.className = 'tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap flex items-center gap-2 bg-[#6B4226] text-[#F9F6EE] cursor-pointer';
+          } else {
+            btnEl.className = 'tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap flex items-center gap-2 text-[#6B4226] hover:bg-[#F9F6EE] cursor-pointer';
+          }
+        }
+      });
+
+      renderAll();
+    }
+
+    // Sınıf Sipariş Detayı Özeti Oluştur
+    function buildOrderDetailBadges(order) {
+      const chips = [];
+      SINGLE_ITEMS.forEach(item => {
+        const qty = order.singles?.[item.key] || 0;
+        if (qty > 0) {
+          chips.push(`<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-[#EBF8FE] border border-[#8FD9FB] text-[#6B4226] text-[11px] font-semibold">${item.label}: <strong>${qty}</strong></span>`);
+        }
+      });
+      SET_ITEMS.forEach(item => {
+        const qty = order.sets?.[item.key] || 0;
+        if (qty > 0) {
+          chips.push(`<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-[#F3ECE7] border border-[#6B4226]/20 text-[#6B4226] text-[11px] font-semibold">${item.label}: <strong>${qty}</strong></span>`);
+        }
+      });
+      return chips.length ? `<div class="flex flex-wrap gap-1">${chips.join('')}</div>` : '<span class="text-stone-400">—</span>';
+    }
+
+    function markOrderPaid(id) {
+      const idx = orders.findIndex(o => o.id === id);
       if (idx === -1) return;
-      orders[idx].status = newStatus;
-      saveOrdersLocal();
+      orders[idx].status = 'Ödendi';
+      orders[idx].paidAt = Date.now();
+      saveOrdersAndSync();
       renderAll();
-      await pushAllToGoogleSheets();
-      showToast(
-        newStatus === 'Ödendi'
-          ? `${orders[idx].school} (${orders[idx].className}) Ödendi olarak Arşive taşındı.`
-          : `${orders[idx].school} (${orders[idx].className}) tekrar Bekliyor listesine alındı.`
-      );
+      showToast('Sipariş "Ödendi" olarak işaretlendi ve Arşive taşındı.');
     }
 
-    async function deleteSingleOrder(orderId) {
-      if (!isAdminAuthenticated) return;
-      const target = orders.find(o => o.id === orderId);
-      if (!target) return;
-      orders = orders.filter(o => o.id !== orderId);
-      saveOrdersLocal();
+    function restoreOrderPending(id) {
+      const idx = orders.findIndex(o => o.id === id);
+      if (idx === -1) return;
+      orders[idx].status = 'Bekliyor';
+      saveOrdersAndSync();
       renderAll();
-      await pushAllToGoogleSheets();
-      showToast(`${target.school} (${target.className}) kaydı silindi.`);
+      showToast('Sipariş tekrar aktif sınıflar listesine alındı.');
+    }
+
+    function deleteOrder(id) {
+      orders = orders.filter(o => o.id !== id);
+      saveOrdersAndSync();
+      renderAll();
+      showToast('Kayıt silindi.');
+    }
+
+    function copySchoolWhatsAppSummary(normSchool) {
+      const schoolOrders = orders.filter(o => o.status === 'Bekliyor' && o.school === normSchool);
+      if (!schoolOrders.length) return;
+
+      const eventDates = [...new Set(schoolOrders.map(o => o.eventDateFormatted).filter(Boolean))].join(', ');
+      const totalClasses = schoolOrders.length;
+      const totalItems = schoolOrders.reduce((acc, o) => acc + o.totalCount, 0);
+      const totalPrice = schoolOrders.reduce((acc, o) => acc + o.totalPrice, 0);
+
+      const lines = [
+        `🎨 *MOLDE ATÖLYE — OKUL SİPARİŞ ÖZETİ*`,
+        `🏫 *Okul:* ${normSchool}`,
+        `📅 *Etkinlik Tarihi:* ${eventDates || 'Planlanacak'}`,
+        `📚 *Toplam Sınıf:* ${totalClasses} şube`,
+        `📦 *Toplam Ürün:* ${totalItems} adet`,
+        `💰 *Toplam Tutar:* ${formatCurrency(totalPrice)}`,
+        ``,
+        `*Sınıf Dağılımı:*`
+      ];
+
+      schoolOrders.forEach(o => {
+        lines.push(`• ${o.className} (${o.activity}): ${o.totalCount} adet — ${formatCurrency(o.totalPrice)}`);
+      });
+
+      navigator.clipboard?.writeText(lines.join('\n')).then(() => {
+        showToast(`${normSchool} WhatsApp özeti panoya kopyalandı!`);
+      }).catch(() => {
+        showToast('Özet metni kopyalanamadı.');
+      });
+    }
+
+    // Tüm Tabloları ve KPI Kartlarını Güncelle
+    function renderAll() {
+      const pendingOrders = orders.filter(o => o.status === 'Bekliyor');
+      const archivedOrders = orders.filter(o => o.status === 'Ödendi');
+
+      // Rozetler & KPI
+      document.getElementById('badge-classes').textContent = pendingOrders.length;
+      document.getElementById('badge-archive').textContent = archivedOrders.length;
+
+      const uniqueSchools = new Set(pendingOrders.map(o => o.school));
+      const totalSingles = pendingOrders.reduce((s, o) => s + (o.singleCount || 0), 0);
+      const totalSets = pendingOrders.reduce((s, o) => s + (o.setCount || 0), 0);
+      const totalItems = totalSingles + totalSets;
+      const totalRevenue = pendingOrders.reduce((s, o) => s + (o.totalPrice || 0), 0);
+
+      document.getElementById('kpiSchools').textContent = uniqueSchools.size;
+      document.getElementById('kpiClasses').textContent = pendingOrders.length;
+      document.getElementById('kpiTotalItems').textContent = totalItems;
+      document.getElementById('kpiBreakdown').textContent = `${totalSingles} tekli • ${totalSets} set`;
+      document.getElementById('kpiTotalRevenue').textContent = formatCurrency(totalRevenue);
+
+      // Okul Otomatik Tamamlama Listesi (Sadece Admin Oturumunda)
+      const datalist = document.getElementById('existingSchoolsList');
+      if (isAdminAuthenticated) {
+        datalist.innerHTML = [...uniqueSchools].sort().map(s => `<option value="${s}"></option>`).join('');
+      } else {
+        datalist.innerHTML = '';
+      }
+
+      // 1. Sınıf Sipariş Fişi Tablosu (Okul Alfabetik A->Z, Kendi İçinde En Yeni Üstte)
+      const searchQ = normalizeSchoolName(document.getElementById('classSearchInput')?.value || '');
+      const rawSearch = (document.getElementById('classSearchInput')?.value || '').trim().toLowerCase();
+      const dateFilter = document.getElementById('classDateFilterInput')?.value || '';
+
+      const clearDateBtn = document.getElementById('clearDateFilterBtn');
+      if (clearDateBtn) {
+        if (dateFilter) clearDateBtn.classList.remove('hidden');
+        else clearDateBtn.classList.add('hidden');
+      }
+
+      const filteredPending = pendingOrders
+        .filter(o => {
+          if (dateFilter && o.eventDate !== dateFilter) return false;
+          if (!rawSearch) return true;
+          return o.school.includes(searchQ) || o.className.toLowerCase().includes(rawSearch);
+        })
+        .sort((a, b) => {
+          const cmp = a.school.localeCompare(b.school, 'tr');
+          if (cmp !== 0) return cmp;
+          return b.timestamp - a.timestamp;
+        });
+
+      const classTbody = document.getElementById('classOrdersTableBody');
+      if (filteredPending.length === 0) {
+        classTbody.innerHTML = `
+          <tr>
+            <td colspan="9" class="py-10 text-center text-stone-400 text-xs sm:text-sm">
+              Henüz bekleyen aktif sınıf siparişi bulunmuyor.
+            </td>
+          </tr>
+        `;
+      } else {
+        classTbody.innerHTML = filteredPending.map(o => `
+          <tr class="hover:bg-[#F9F6EE]/60 transition">
+            <td class="py-3 px-4 font-extrabold text-[#6B4226] whitespace-nowrap">${o.school}</td>
+            <td class="py-3 px-3 whitespace-nowrap">
+              <span class="px-2 py-1 rounded-lg bg-[#EBF8FE] border border-[#8FD9FB] text-[#6B4226] text-xs font-bold">${o.eventDateFormatted || formatEventDateTr(o.eventDate)}</span>
+            </td>
+            <td class="py-3 px-3 font-bold text-stone-800 whitespace-nowrap">${o.className}</td>
+            <td class="py-3 px-3 text-xs text-stone-600 whitespace-nowrap">${o.activity}</td>
+            <td class="py-3 px-4">${buildOrderDetailBadges(o)}</td>
+            <td class="py-3 px-3 text-center text-xs text-stone-600 whitespace-nowrap">${o.singleCount} / ${o.setCount}</td>
+            <td class="py-3 px-3 text-center font-extrabold text-[#6B4226] whitespace-nowrap">${o.totalCount} adet</td>
+            <td class="py-3 px-4 text-right font-extrabold text-[#6B4226] whitespace-nowrap">${formatCurrency(o.totalPrice)}</td>
+            <td class="py-3 px-4 text-center whitespace-nowrap no-print">
+              <div class="inline-flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onclick="markOrderPaid('${o.id}')"
+                  class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition cursor-pointer"
+                >
+                  ✓ Ödendi Yap
+                </button>
+                <button
+                  type="button"
+                  onclick="deleteOrder('${o.id}')"
+                  title="Kaydı Sil"
+                  class="p-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 text-xs font-bold transition cursor-pointer"
+                >
+                  🗑
+                </button>
+              </div>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      // 2. Okul Sipariş Fişi (Okul Bazlı Toplamlar)
+      const schoolMap = {};
+      pendingOrders.forEach(o => {
+        if (!schoolMap[o.school]) {
+          schoolMap[o.school] = {
+            school: o.school,
+            dates: new Set(),
+            classCount: 0,
+            singleCount: 0,
+            setCount: 0,
+            totalCount: 0,
+            totalPrice: 0
+          };
+        }
+        const entry = schoolMap[o.school];
+        if (o.eventDateFormatted) entry.dates.add(o.eventDateFormatted);
+        entry.classCount += 1;
+        entry.singleCount += o.singleCount;
+        entry.setCount += o.setCount;
+        entry.totalCount += o.totalCount;
+        entry.totalPrice += o.totalPrice;
+      });
+
+      const schoolList = Object.values(schoolMap).sort((a, b) => a.school.localeCompare(b.school, 'tr'));
+      const schoolTbody = document.getElementById('schoolSummaryTableBody');
+      if (schoolList.length === 0) {
+        schoolTbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-10 text-center text-stone-400 text-xs sm:text-sm">
+              Bekleyen okul siparişi bulunmuyor.
+            </td>
+          </tr>
+        `;
+      } else {
+        schoolTbody.innerHTML = schoolList.map(s => `
+          <tr class="hover:bg-[#F9F6EE]/60 transition">
+            <td class="py-3 px-4 font-extrabold text-[#6B4226] whitespace-nowrap">${s.school}</td>
+            <td class="py-3 px-3 text-xs font-semibold text-stone-600 whitespace-nowrap">${[...s.dates].join(', ') || '—'}</td>
+            <td class="py-3 px-3 text-center font-bold text-stone-800">${s.classCount}</td>
+            <td class="py-3 px-3 text-center text-xs text-stone-600">${s.singleCount} / ${s.setCount}</td>
+            <td class="py-3 px-3 text-center font-extrabold text-[#6B4226]">${s.totalCount} adet</td>
+            <td class="py-3 px-4 text-right font-extrabold text-[#6B4226] whitespace-nowrap">${formatCurrency(s.totalPrice)}</td>
+            <td class="py-3 px-3 text-center no-print">
+              <button
+                type="button"
+                onclick="copySchoolWhatsAppSummary('${s.school}')"
+                class="px-2.5 py-1 rounded-lg bg-[#8FD9FB]/50 hover:bg-[#8FD9FB] text-[#6B4226] text-xs font-bold transition cursor-pointer"
+              >
+                📋 Kopyala
+              </button>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      // 3. Dereköy Atölye Döküm & Hazırlık Listesi
+      document.getElementById('workshopGrandBadge').textContent = `${totalItems} Adet`;
+      const workshopList = document.getElementById('workshopBreakdownList');
+
+      // Sabit Yıldız Mumluk (Taş Biblo Döküm sınıfları için)
+      const dokumSingleCount = pendingOrders
+        .filter(o => o.activity === 'Taş Biblo Döküm')
+        .reduce((acc, o) => acc + (o.singleCount || 0), 0);
+
+      const workshopRows = [];
+      if (dokumSingleCount > 0) {
+        workshopRows.push(`
+          <div class="flex items-center justify-between p-2.5 rounded-xl bg-[#EBF8FE] border border-[#8FD9FB]">
+            <span class="text-xs font-extrabold text-[#6B4226]">★ Sabit Yıldız Mumluk (Döküm Etkinliği)</span>
+            <span class="px-2.5 py-0.5 rounded-lg bg-[#6B4226] text-[#F9F6EE] text-xs font-extrabold">${dokumSingleCount} adet</span>
+          </div>
+        `);
+      }
+
+      SINGLE_ITEMS.forEach(item => {
+        const sum = pendingOrders.reduce((acc, o) => acc + (o.singles?.[item.key] || 0), 0);
+        if (sum > 0) {
+          workshopRows.push(`
+            <div class="flex items-center justify-between py-1.5 px-3 rounded-xl bg-[#F9F6EE] border border-[#6B4226]/10">
+              <span class="text-xs font-bold text-[#6B4226]">${item.label}</span>
+              <span class="text-xs font-extrabold text-[#6B4226]">${sum} adet</span>
+            </div>
+          `);
+        }
+      });
+
+      SET_ITEMS.forEach(item => {
+        const sum = pendingOrders.reduce((acc, o) => acc + (o.sets?.[item.key] || 0), 0);
+        if (sum > 0) {
+          workshopRows.push(`
+            <div class="flex items-center justify-between py-1.5 px-3 rounded-xl bg-[#F3ECE7] border border-[#6B4226]/15">
+              <span class="text-xs font-bold text-[#6B4226]">${item.label}</span>
+              <span class="text-xs font-extrabold text-[#6B4226]">${sum} adet</span>
+            </div>
+          `);
+        }
+      });
+
+      workshopList.innerHTML = workshopRows.length
+        ? workshopRows.join('')
+        : `<p class="text-xs text-stone-400 text-center py-6">Döküm listesi için bekleyen aktif sipariş yok.</p>`;
+
+      // 4. Arşiv (Ödendi) Tablosu
+      const archiveRevenue = archivedOrders.reduce((s, o) => s + (o.totalPrice || 0), 0);
+      document.getElementById('archiveTotalBadge').textContent = `Tahsil Edilen: ${formatCurrency(archiveRevenue)}`;
+
+      const archiveTbody = document.getElementById('archiveOrdersTableBody');
+      if (archivedOrders.length === 0) {
+        archiveTbody.innerHTML = `
+          <tr>
+            <td colspan="8" class="py-10 text-center text-stone-400 text-xs sm:text-sm">
+              Arşivde henüz ödemesi tamamlanan sipariş bulunmuyor.
+            </td>
+          </tr>
+        `;
+      } else {
+        archiveTbody.innerHTML = archivedOrders.map(o => `
+          <tr class="hover:bg-[#F9F6EE]/60 transition">
+            <td class="py-3 px-4 font-extrabold text-[#6B4226] whitespace-nowrap">${o.school}</td>
+            <td class="py-3 px-3 text-xs font-semibold text-stone-600 whitespace-nowrap">${o.eventDateFormatted || formatEventDateTr(o.eventDate)}</td>
+            <td class="py-3 px-3 font-bold text-stone-800 whitespace-nowrap">${o.className}</td>
+            <td class="py-3 px-3 text-xs text-stone-600 whitespace-nowrap">${o.activity}</td>
+            <td class="py-3 px-4">${buildOrderDetailBadges(o)}</td>
+            <td class="py-3 px-3 text-center font-extrabold text-[#6B4226] whitespace-nowrap">${o.totalCount} adet</td>
+            <td class="py-3 px-4 text-right font-extrabold text-emerald-700 whitespace-nowrap">${formatCurrency(o.totalPrice)}</td>
+            <td class="py-3 px-4 text-center whitespace-nowrap no-print">
+              <div class="inline-flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onclick="restoreOrderPending('${o.id}')"
+                  class="px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold transition cursor-pointer"
+                >
+                  ↩ Geri Al
+                </button>
+                <button
+                  type="button"
+                  onclick="deleteOrder('${o.id}')"
+                  title="Kalıcı Sil"
+                  class="p-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 text-xs font-bold transition cursor-pointer"
+                >
+                  🗑
+                </button>
+              </div>
+            </td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    // Yönetim Paneli Yetkili Giriş & Rol Kontrolü
+    function applyRoleState() {
+      const loginBtn = document.getElementById('adminLoginBtn');
+      const adminControls = document.getElementById('adminHeaderControls');
+      const adminNav = document.getElementById('adminNavBar');
+      const adminKpis = document.getElementById('adminKpiSection');
+      const teacherBanner = document.getElementById('teacherWelcomeBanner');
+      const submitBtn = document.getElementById('submitOrderBtn');
+
+      if (isAdminAuthenticated) {
+        loginBtn.classList.add('hidden');
+        adminControls.classList.remove('hidden');
+        adminControls.classList.add('flex');
+        adminNav.classList.remove('hidden');
+        adminKpis.classList.remove('hidden');
+        adminKpis.classList.add('grid');
+        teacherBanner.classList.add('hidden');
+        submitBtn.innerHTML = '<span>✓ Siparişi Kaydet ve Listeye Ekle</span>';
+      } else {
+        loginBtn.classList.remove('hidden');
+        adminControls.classList.add('hidden');
+        adminControls.classList.remove('flex');
+        adminNav.classList.add('hidden');
+        adminKpis.classList.add('hidden');
+        adminKpis.classList.remove('grid');
+        teacherBanner.classList.remove('hidden');
+        submitBtn.innerHTML = "<span>✓ Siparişi Molde Atölye'ye Gönder</span>";
+        switchTab('entry');
+      }
+      renderAll();
     }
 
     function openAdminLoginModal() {
@@ -1162,17 +1592,14 @@ function rewriteSheet(sheet, orders) {
 
     function handleAdminLogin(e) {
       e.preventDefault();
-      const enteredUser = document.getElementById('adminUsernameInput').value.trim().toLocaleLowerCase('tr-TR');
-      const enteredPass = document.getElementById('adminPasswordInput').value;
+      const userVal = document.getElementById('adminUsernameInput').value.trim().toLocaleLowerCase('tr-TR');
+      const passVal = document.getElementById('adminPasswordInput').value;
 
-      if (enteredUser === ADMIN_AUTH_USER && enteredPass === ADMIN_AUTH_PASS) {
+      if (userVal === ADMIN_AUTH_USER && passVal === ADMIN_AUTH_PASS) {
         isAdminAuthenticated = true;
-        try {
-          sessionStorage.setItem(ADMIN_SESSION_KEY, '1');
-        } catch (err) {}
+        sessionStorage.setItem(ADMIN_SESSION_KEY, '1');
         closeAdminLoginModal();
-        applyRoleUI();
-        switchTab('classes');
+        applyRoleState();
         showToast('Hoş geldiniz Uğur Tunç — Yönetim Paneli açıldı.');
       } else {
         document.getElementById('adminLoginError').classList.remove('hidden');
@@ -1181,464 +1608,13 @@ function rewriteSheet(sheet, orders) {
 
     function logoutAdmin() {
       isAdminAuthenticated = false;
-      try {
-        sessionStorage.removeItem(ADMIN_SESSION_KEY);
-      } catch (err) {}
-      applyRoleUI();
+      sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      applyRoleState();
       showToast('Yönetim panelinden çıkış yapıldı.');
     }
 
-    function applyRoleUI() {
-      const loginBtn = document.getElementById('adminLoginBtn');
-      const headerControls = document.getElementById('adminHeaderControls');
-      const navBar = document.getElementById('adminNavBar');
-      const kpiSection = document.getElementById('adminKpiSection');
-      const teacherBanner = document.getElementById('teacherWelcomeBanner');
-      const submitBtn = document.getElementById('submitOrderBtn');
-      const schoolsDatalist = document.getElementById('existingSchoolsList');
-
-      if (isAdminAuthenticated) {
-        loginBtn.classList.add('hidden');
-        headerControls.classList.remove('hidden');
-        headerControls.classList.add('flex');
-        navBar.classList.remove('hidden');
-        kpiSection.classList.remove('hidden');
-        kpiSection.classList.add('grid');
-        teacherBanner.classList.add('hidden');
-        document.getElementById('teacherOrderSuccessBox').classList.add('hidden');
-        if (submitBtn) submitBtn.innerHTML = '<span>✓ Siparişi Kaydet ve Listeye Ekle</span>';
-      } else {
-        loginBtn.classList.remove('hidden');
-        headerControls.classList.add('hidden');
-        headerControls.classList.remove('flex');
-        navBar.classList.add('hidden');
-        kpiSection.classList.add('hidden');
-        kpiSection.classList.remove('grid');
-        teacherBanner.classList.remove('hidden');
-        if (submitBtn) submitBtn.innerHTML = "<span>✓ Siparişi Molde Atölye'ye Gönder</span>";
-        if (schoolsDatalist) schoolsDatalist.innerHTML = '';
-        switchTab('entry');
-      }
-      renderAll();
-    }
-
-    function openClearAllModal() {
-      if (!isAdminAuthenticated) return;
-      const modal = document.getElementById('clearAllModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeClearAllModal() {
-      const modal = document.getElementById('clearAllModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    async function confirmClearAllOrders() {
-      orders = [];
-      saveOrdersLocal();
-      renderAll();
-      closeClearAllModal();
-      await pushAllToGoogleSheets();
-      showToast('Tüm sipariş kayıtları temizlendi.');
-    }
-
-    function switchTab(tabName) {
-      if (!isAdminAuthenticated && tabName !== 'entry') {
-        openAdminLoginModal();
-        return;
-      }
-      ['entry', 'classes', 'schools', 'archive'].forEach(name => {
-        const view = document.getElementById(`view-${name}`);
-        const btn = document.getElementById(`tab-${name}`);
-        if (name === tabName) {
-          view.classList.remove('hidden');
-          btn.className = 'tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap flex items-center gap-2 bg-[#6B4226] text-[#F9F6EE] cursor-pointer';
-        } else {
-          view.classList.add('hidden');
-          btn.className = 'tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition whitespace-nowrap flex items-center gap-2 text-[#6B4226] hover:bg-[#F9F6EE] cursor-pointer';
-        }
-      });
-    }
-
-    function buildItemChipsHtml(order) {
-      const chips = [];
-      SINGLE_ITEMS.forEach(item => {
-        const qty = Number((order.singles && order.singles[item.key]) || 0);
-        if (qty > 0) {
-          chips.push(`<span class="inline-block px-2 py-0.5 rounded-md bg-[#F9F6EE] border border-[#6B4226]/20 text-[#6B4226] text-[11px] font-semibold">${item.label}: <strong>${qty}</strong></span>`);
-        }
-      });
-      if (order.activity === 'Taş Biblo Boyama') {
-        SET_ITEMS.forEach(item => {
-          const qty = Number((order.sets && order.sets[item.key]) || 0);
-          if (qty > 0) {
-            chips.push(`<span class="inline-block px-2 py-0.5 rounded-md bg-[#EBF8FE] border border-[#8FD9FB] text-[#6B4226] text-[11px] font-semibold">${item.label}: <strong>${qty}</strong></span>`);
-          }
-        });
-      }
-      return `<div class="flex flex-wrap gap-1">${chips.join('')}</div>`;
-    }
-
-    function copySchoolWhatsAppSummary(schoolName) {
-      const schoolOrders = orders.filter(o => o.status !== 'Ödendi' && o.school === schoolName);
-      if (!schoolOrders.length) return;
-      let totalItems = 0;
-      let totalFee = 0;
-      const dates = [...new Set(schoolOrders.map(o => o.eventDateFormatted || formatEventDateTr(o.eventDate)).filter(Boolean))];
-      const lines = [
-        `*MOLDE ATÖLYE — ${schoolName} SİPARİŞ ÖZETİ*`,
-        `📅 *Etkinlik Tarihi:* ${dates.join(', ')}`,
-        ''
-      ];
-      schoolOrders.forEach(o => {
-        const t = calculateOrderTotals(o);
-        totalItems += t.totalCount;
-        totalFee += t.totalPrice;
-        lines.push(`• *${o.className}* (${o.activity}): ${t.totalCount} adet — ${formatCurrency(t.totalPrice)}`);
-      });
-      lines.push('', `*Toplam Ürün:* ${totalItems} adet`, `*Toplam Tutar:* ${formatCurrency(totalFee)}`);
-      const text = lines.join('\n');
-
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      showToast(`${schoolName} WhatsApp özeti kopyalandı!`);
-    }
-
-    function renderAll() {
-      const pendingOrders = orders
-        .filter(o => o.status !== 'Ödendi')
-        .sort((a, b) => {
-          const cmp = a.school.localeCompare(b.school, 'tr');
-          if (cmp !== 0) return cmp;
-          return (b.timestamp || 0) - (a.timestamp || 0);
-        });
-
-      const archivedOrders = orders
-        .filter(o => o.status === 'Ödendi')
-      // Okul öneri listesini güncelle (Sadece yetkili oturumunda göster, öğretmenlere diğer okulları sızdırma)
-      const uniqueSchoolNames = isAdminAuthenticated
-        ? [...new Set(orders.map(o => o.school))].sort((a, b) => a.localeCompare(b, 'tr'))
-        : [];
-      document.getElementById('existingSchoolsList').innerHTML = uniqueSchoolNames
-        .map(s => `<option value="${s}">`)
-        .join('');
-
-      // Sekme rozetleri
-      document.getElementById('badge-classes').textContent = pendingOrders.length;
-      document.getElementById('badge-archive').textContent = archivedOrders.length;
-
-      // 1. Sınıf Sipariş Fişi Tablosu (Metin + Tarih Filtresi)
-      const searchQuery = normalizeSchoolName(document.getElementById('classSearchInput')?.value || '');
-      const dateFilter = document.getElementById('classDateFilterInput')?.value || '';
-      const clearDateBtn = document.getElementById('clearDateFilterBtn');
-      if (clearDateBtn) {
-        clearDateBtn.classList.toggle('hidden', !dateFilter);
-      }
-
-      const filteredPending = pendingOrders.filter(o => {
-        const matchesText = !searchQuery || o.school.includes(searchQuery) || normalizeSchoolName(o.className).includes(searchQuery);
-        const matchesDate = !dateFilter || o.eventDate === dateFilter;
-        return matchesText && matchesDate;
-      });
-
-      const classTbody = document.getElementById('classOrdersTableBody');
-      if (filteredPending.length === 0) {
-        classTbody.innerHTML = `
-          <tr>
-            <td colspan="9" class="py-10 px-4 text-center text-stone-400 text-xs sm:text-sm">
-              Seçili kriterlere uygun bekleyen sınıf siparişi bulunmuyor.
-            </td>
-          </tr>
-        `;
-      } else {
-        classTbody.innerHTML = filteredPending
-          .map(order => {
-            const totals = calculateOrderTotals(order);
-            const evDateLabel = order.eventDateFormatted || formatEventDateTr(order.eventDate);
-            return `
-              <tr class="hover:bg-[#F9F6EE]/80 transition">
-                <td class="py-3.5 px-4 font-bold text-[#6B4226]">
-                  <div>${order.school}</div>
-                  <div class="text-[10px] font-normal text-stone-400">Kayıt: ${order.dateFormatted || ''}</div>
-                </td>
-                <td class="py-3.5 px-3 whitespace-nowrap">
-                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#8FD9FB]/45 border border-[#8FD9FB] text-[#6B4226] text-xs font-bold">
-                    📅 ${evDateLabel}
-                  </span>
-                </td>
-                <td class="py-3.5 px-3 font-bold text-stone-800">${order.className}</td>
-                <td class="py-3.5 px-3">
-                  <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold ${
-                    order.activity === 'Taş Biblo Boyama'
-                      ? 'bg-[#EBF8FE] border border-[#8FD9FB] text-[#6B4226]'
-                      : 'bg-[#F3ECE7] text-[#6B4226]'
-                  }">${order.activity}</span>
-                </td>
-                <td class="py-3.5 px-4 max-w-xs">${buildItemChipsHtml(order)}</td>
-                <td class="py-3.5 px-3 text-center text-xs text-stone-600">${totals.singleCount} / ${totals.setCount}</td>
-                <td class="py-3.5 px-3 text-center font-bold text-stone-800">${totals.totalCount}</td>
-                <td class="py-3.5 px-4 text-right font-extrabold text-[#6B4226] whitespace-nowrap">${formatCurrency(totals.totalPrice)}</td>
-                <td class="py-3.5 px-4 text-center no-print">
-                  <div class="inline-flex items-center gap-1.5">
-                    <button
-                      type="button"
-                      onclick="toggleOrderStatus('${order.id}', 'Ödendi')"
-                      title="Ödendi olarak işaretle ve Arşive gönder"
-                      class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#8FD9FB]/50 hover:bg-[#6B4226] text-[#6B4226] hover:text-[#F9F6EE] border border-[#8FD9FB] hover:border-[#6B4226] text-xs font-bold transition cursor-pointer whitespace-nowrap"
-                    >
-                      <span>Ödendi Yap</span>
-                    </button>
-                    <button
-                      type="button"
-                      onclick="deleteSingleOrder('${order.id}')"
-                      title="Bu kaydı sil"
-                      class="p-1.5 rounded-xl bg-stone-100 hover:bg-red-100 text-stone-500 hover:text-red-600 transition cursor-pointer"
-                    >
-                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                      </svg>
-                    </button>
-                  </div>
-                </td>
-              </tr>
-            `;
-          })
-          .join('');
-      }
-
-      // 2. Okul Bazlı Özet & Atölye Üretim Hesaplamaları
-      const schoolMap = new Map();
-      const singleProdTotals = {};
-      const setProdTotals = {};
-      SINGLE_ITEMS.forEach(i => (singleProdTotals[i.key] = 0));
-      SET_ITEMS.forEach(i => (setProdTotals[i.key] = 0));
-
-      let grandSingle = 0;
-      let grandSet = 0;
-      let grandRevenue = 0;
-      let fixedStarCandleCount = 0;
-
-      pendingOrders.forEach(order => {
-        const totals = calculateOrderTotals(order);
-        grandSingle += totals.singleCount;
-        grandSet += totals.setCount;
-        grandRevenue += totals.totalPrice;
-
-        if (order.activity === 'Taş Biblo Döküm') {
-          fixedStarCandleCount += totals.singleCount;
-        }
-
-        SINGLE_ITEMS.forEach(item => {
-          singleProdTotals[item.key] += Number((order.singles && order.singles[item.key]) || 0);
-        });
-        if (order.activity === 'Taş Biblo Boyama') {
-          SET_ITEMS.forEach(item => {
-            setProdTotals[item.key] += Number((order.sets && order.sets[item.key]) || 0);
-          });
-        }
-
-        if (!schoolMap.has(order.school)) {
-          schoolMap.set(order.school, {
-            school: order.school,
-            eventDates: new Set(),
-            classCount: 0,
-            singleCount: 0,
-            setCount: 0,
-            totalCount: 0,
-            totalPrice: 0
-          });
-        }
-        const entry = schoolMap.get(order.school);
-        if (order.eventDate || order.eventDateFormatted) {
-          entry.eventDates.add(order.eventDateFormatted || formatEventDateTr(order.eventDate));
-        }
-        entry.classCount += 1;
-        entry.singleCount += totals.singleCount;
-        entry.setCount += totals.setCount;
-        entry.totalCount += totals.totalCount;
-        entry.totalPrice += totals.totalPrice;
-      });
-
-      const schoolList = Array.from(schoolMap.values()).sort((a, b) => a.school.localeCompare(b.school, 'tr'));
-
-      // KPI Güncelleme
-      document.getElementById('kpiSchools').textContent = schoolList.length;
-      document.getElementById('kpiClasses').textContent = pendingOrders.length;
-      document.getElementById('kpiTotalItems').textContent = grandSingle + grandSet;
-      document.getElementById('kpiBreakdown').textContent = `${grandSingle} tekli • ${grandSet} set`;
-      document.getElementById('kpiTotalRevenue').textContent = formatCurrency(grandRevenue);
-
-      const schoolTbody = document.getElementById('schoolSummaryTableBody');
-      if (schoolList.length === 0) {
-        schoolTbody.innerHTML = `
-          <tr>
-            <td colspan="7" class="py-10 px-4 text-center text-stone-400 text-xs sm:text-sm">
-              Bekleyen okul kaydı bulunmuyor.
-            </td>
-          </tr>
-        `;
-      } else {
-        schoolTbody.innerHTML = schoolList
-          .map(s => {
-            const dateBadges = s.eventDates.size
-              ? Array.from(s.eventDates)
-                  .map(d => `<span class="inline-block px-2 py-0.5 rounded-md bg-[#8FD9FB]/45 text-[#6B4226] text-[11px] font-bold">📅 ${d}</span>`)
-                  .join(' ')
-              : '<span class="text-stone-400 text-xs">—</span>';
-            return `
-              <tr class="hover:bg-[#F9F6EE]/80 transition">
-                <td class="py-3 px-4 font-bold text-[#6B4226]">${s.school}</td>
-                <td class="py-3 px-3 whitespace-nowrap">${dateBadges}</td>
-                <td class="py-3 px-3 text-center font-semibold">${s.classCount} şube</td>
-                <td class="py-3 px-3 text-center text-xs text-stone-600">${s.singleCount} / ${s.setCount}</td>
-                <td class="py-3 px-3 text-center font-bold">${s.totalCount}</td>
-                <td class="py-3 px-4 text-right font-extrabold text-[#6B4226]">${formatCurrency(s.totalPrice)}</td>
-                <td class="py-3 px-3 text-center no-print">
-                  <button
-                    type="button"
-                    onclick="copySchoolWhatsAppSummary('${s.school}')"
-                    title="WhatsApp özeti kopyala"
-                    class="px-2.5 py-1 rounded-lg bg-[#8FD9FB]/55 hover:bg-[#8FD9FB] text-[#6B4226] text-[11px] font-bold transition cursor-pointer"
-                  >
-                    Kopyala
-                  </button>
-                </td>
-              </tr>
-            `;
-          })
-          .join('');
-      }
-
-      // Atölye Döküm Üretim Özeti Listesi
-      document.getElementById('workshopGrandBadge').textContent = `${grandSingle + grandSet} Ürün`;
-      const workshopEl = document.getElementById('workshopBreakdownList');
-      const activeSingles = SINGLE_ITEMS.filter(i => singleProdTotals[i.key] > 0);
-      const activeSets = SET_ITEMS.filter(i => setProdTotals[i.key] > 0);
-
-      if (activeSingles.length === 0 && activeSets.length === 0) {
-        workshopEl.innerHTML = `<p class="text-xs text-stone-400 text-center py-8">Bekleyen sipariş olmadığı için döküm listesi boş.</p>`;
-      } else {
-        let html = '';
-        if (fixedStarCandleCount > 0) {
-          html += `
-            <div class="p-3 rounded-xl bg-[#EBF8FE] border border-[#8FD9FB] flex items-center justify-between text-xs">
-              <span class="font-bold text-[#6B4226]">★ Sabit Yıldız Mumluk (Döküm Etkinliği)</span>
-              <span class="font-extrabold text-[#6B4226] text-sm">${fixedStarCandleCount} adet</span>
-            </div>
-          `;
-        }
-        if (activeSingles.length > 0) {
-          html += `
-            <div class="space-y-1.5">
-              <p class="text-[11px] font-bold uppercase tracking-wider text-stone-400">Tekli Objeler (${grandSingle} adet)</p>
-              <div class="grid grid-cols-2 gap-1.5">
-                ${activeSingles
-                  .map(
-                    i => `
-                  <div class="flex justify-between items-center px-3 py-2 rounded-xl bg-[#F9F6EE] border border-[#6B4226]/15 text-xs">
-                    <span class="font-medium text-stone-700">${i.label}</span>
-                    <span class="font-extrabold text-[#6B4226]">${singleProdTotals[i.key]}</span>
-                  </div>
-                `
-                  )
-                  .join('')}
-              </div>
-            </div>
-          `;
-        }
-        if (activeSets.length > 0) {
-          html += `
-            <div class="space-y-1.5 pt-1">
-              <p class="text-[11px] font-bold uppercase tracking-wider text-stone-400">Dekoratif Setler (${grandSet} adet)</p>
-              <div class="grid grid-cols-2 gap-1.5">
-                ${activeSets
-                  .map(
-                    i => `
-                  <div class="flex justify-between items-center px-3 py-2 rounded-xl bg-[#EBF8FE]/70 border border-[#8FD9FB] text-xs">
-                    <span class="font-medium text-stone-700">${i.label}</span>
-                    <span class="font-extrabold text-[#6B4226]">${setProdTotals[i.key]}</span>
-                  </div>
-                `
-                  )
-                  .join('')}
-              </div>
-            </div>
-          `;
-        }
-        workshopEl.innerHTML = html;
-      }
-
-      // 3. Arşiv Tablosu (Ödendi)
-      let archiveRevenue = 0;
-      archivedOrders.forEach(o => (archiveRevenue += calculateOrderTotals(o).totalPrice));
-      document.getElementById('archiveTotalBadge').textContent = `Tahsil Edilen: ${formatCurrency(archiveRevenue)}`;
-
-      const archiveTbody = document.getElementById('archiveOrdersTableBody');
-      if (archivedOrders.length === 0) {
-        archiveTbody.innerHTML = `
-          <tr>
-            <td colspan="8" class="py-10 px-4 text-center text-stone-400 text-xs sm:text-sm">
-              Henüz arşivlenmiş (ödendi işaretlenmiş) sipariş yok.
-            </td>
-          </tr>
-        `;
-      } else {
-        archiveTbody.innerHTML = archivedOrders
-          .map(order => {
-            const totals = calculateOrderTotals(order);
-            const evDateLabel = order.eventDateFormatted || formatEventDateTr(order.eventDate);
-            return `
-              <tr class="hover:bg-[#F9F6EE]/80 transition">
-                <td class="py-3.5 px-4 font-bold text-[#6B4226]">
-                  <div>${order.school}</div>
-                  <div class="text-[10px] font-normal text-stone-400">Kayıt: ${order.dateFormatted || ''}</div>
-                </td>
-                <td class="py-3.5 px-3 whitespace-nowrap">
-                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#F3ECE7] text-[#6B4226] text-xs font-bold">
-                    📅 ${evDateLabel}
-                  </span>
-                </td>
-                <td class="py-3.5 px-3 font-bold text-stone-800">${order.className}</td>
-                <td class="py-3.5 px-3 text-xs font-medium text-stone-600">${order.activity}</td>
-                <td class="py-3.5 px-4 max-w-xs">${buildItemChipsHtml(order)}</td>
-                <td class="py-3.5 px-3 text-center font-bold text-stone-800">${totals.totalCount}</td>
-                <td class="py-3.5 px-4 text-right font-extrabold text-[#6B4226] whitespace-nowrap">${formatCurrency(totals.totalPrice)}</td>
-                <td class="py-3.5 px-4 text-center no-print">
-                  <div class="inline-flex items-center gap-1.5">
-                    <button
-                      type="button"
-                      onclick="toggleOrderStatus('${order.id}', 'Bekliyor')"
-                      class="px-2.5 py-1.5 rounded-xl bg-[#F3ECE7] hover:bg-[#8FD9FB]/60 text-[#6B4226] text-xs font-semibold transition cursor-pointer"
-                    >
-                      Geri Al
-                    </button>
-                    <button
-                      type="button"
-                      onclick="deleteSingleOrder('${order.id}')"
-                      title="Arşivden kalıcı sil"
-                      class="p-1.5 rounded-xl bg-stone-100 hover:bg-red-100 text-stone-500 hover:text-red-600 transition cursor-pointer"
-                    >
-                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                      </svg>
-                    </button>
-                  </div>
-                </td>
-              </tr>
-            `;
-          })
-          .join('');
-      }
-    }
-
-    // Yerel Depolama & Google Sheets Senkronizasyonu
-    function loadOrders() {
+    // Yerel Depolama & Google E-Tablo Senkronizasyonu
+    function loadOrdersFromStorage() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         orders = raw ? JSON.parse(raw) : [];
@@ -1647,16 +1623,22 @@ function rewriteSheet(sheet, orders) {
       }
     }
 
-    function saveOrdersLocal() {
+    function saveOrdersAndSync() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
       } catch (e) {}
+
+      const webhookUrl = localStorage.getItem(WEBHOOK_KEY);
+      if (webhookUrl) {
+        pushToGoogleSheets(webhookUrl);
+      }
     }
 
-    function updateConnectionUI() {
-      const url = localStorage.getItem(WEBHOOK_KEY) || '';
+    function updateSyncBadge() {
       const badge = document.getElementById('syncStatusBadge');
-      if (url) {
+      const webhookUrl = localStorage.getItem(WEBHOOK_KEY);
+      if (!badge) return;
+      if (webhookUrl) {
         badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>E-Tablo Bağlı</span>`;
       } else {
         badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-[#8FD9FB]"></span><span>Yerel Kayıt Aktif</span>`;
@@ -1680,87 +1662,101 @@ function rewriteSheet(sheet, orders) {
     function copyAppsScriptCode() {
       const box = document.getElementById('appsScriptCodeBox');
       box.select();
-      document.execCommand('copy');
-      showToast('Apps Script kodu panoya kopyalandı!');
+      navigator.clipboard?.writeText(box.value).then(() => {
+        showToast('Apps Script kodu panoya kopyalandı!');
+      });
     }
 
-    async function saveWebhookUrl() {
-      const val = document.getElementById('webhookUrlInput').value.trim();
-      if (val) {
-        localStorage.setItem(WEBHOOK_KEY, val);
-      } else {
-        localStorage.removeItem(WEBHOOK_KEY);
-      }
-      updateConnectionUI();
-      closeSheetsModal();
-      await pushAllToGoogleSheets();
-      showToast(val ? 'E-Tablo bağlantısı kaydedildi!' : 'E-Tablo bağlantısı kaldırıldı.');
-    }
-
-    async function pushAllToGoogleSheets() {
-      const url = localStorage.getItem(WEBHOOK_KEY);
-      if (!url) return;
-      try {
-        await fetch(url, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action: 'sync_all', orders })
-        });
-      } catch (err) {}
-    }
-
-    async function pullFromGoogleSheets() {
-      const url = document.getElementById('webhookUrlInput').value.trim() || localStorage.getItem(WEBHOOK_KEY);
+    function saveWebhookUrl() {
+      const url = document.getElementById('webhookUrlInput').value.trim();
       if (!url) {
-        showToast('Önce geçerli bir Web Uygulaması URL\'si girin.', 'error');
+        localStorage.removeItem(WEBHOOK_KEY);
+        updateSyncBadge();
+        closeSheetsModal();
+        showToast('E-Tablo bağlantısı kaldırıldı.');
         return;
       }
-      try {
-        const res = await fetch(url);
-        const data = await res.json();
-        if (data && Array.isArray(data.orders)) {
-          orders = data.orders;
-          saveOrdersLocal();
-          renderAll();
-          closeSheetsModal();
-          showToast(`${orders.length} kayıt Google E-Tablodan çekildi!`);
-        }
-      } catch (err) {
-        showToast('E-Tablodan veri çekilirken bağlantı hatası oluştu.', 'error');
-      }
+      localStorage.setItem(WEBHOOK_KEY, url);
+      updateSyncBadge();
+      pushToGoogleSheets(url);
+      closeSheetsModal();
+      showToast('Google E-Tablo bağlantısı kaydedildi ve eşitlendi!');
     }
 
-    function showToast(message, type = 'success') {
+    function pushToGoogleSheets(webhookUrl) {
+      fetch(webhookUrl, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'sync_all', orders })
+      }).catch(() => {});
+    }
+
+    function pullFromGoogleSheets() {
+      const url = document.getElementById('webhookUrlInput').value.trim() || localStorage.getItem(WEBHOOK_KEY);
+      if (!url) {
+        showToast('Önce geçerli bir Web Uygulaması URL girin.', 'error');
+        return;
+      }
+      fetch(url)
+        .then(res => res.json())
+        .then(data => {
+          if (data && Array.isArray(data.orders)) {
+            orders = data.orders;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
+            renderAll();
+            closeSheetsModal();
+            showToast(`Google E-Tablodan ${orders.length} kayıt başarıyla çekildi!`);
+          }
+        })
+        .catch(() => {
+          showToast('E-Tablodan veri çekilirken bağlantı hatası oluştu.', 'error');
+        });
+    }
+
+    function openClearAllModal() {
+      const modal = document.getElementById('clearAllModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeClearAllModal() {
+      const modal = document.getElementById('clearAllModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmClearAllOrders() {
+      orders = [];
+      saveOrdersAndSync();
+      renderAll();
+      closeClearAllModal();
+      showToast('Tüm sipariş kayıtları temizlendi.');
+    }
+
+    function showToast(msg, type = 'success') {
       const container = document.getElementById('toastContainer');
-      const toast = document.createElement('div');
-      toast.className = `px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-bold transition transform ${
-        type === 'error'
-          ? 'bg-red-600 text-white'
-          : 'bg-[#6B4226] text-[#F9F6EE] border border-[#8FD9FB]/40'
-      }`;
-      toast.textContent = message;
-      container.innerHTML = '';
-      container.appendChild(toast);
+      const el = document.createElement('div');
+      const bg = type === 'error' ? 'bg-red-600 text-white' : 'bg-[#6B4226] text-[#F9F6EE]';
+      el.className = `${bg} px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-bold mb-2 transition opacity-100`;
+      el.textContent = msg;
+      container.appendChild(el);
       setTimeout(() => {
-        if (container.contains(toast)) toast.remove();
-      }, 3200);
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 2800);
     }
 
-    // Sayfa Yüklendiğinde Başlat
-    window.onload = function () {
-      try {
-        isAdminAuthenticated = sessionStorage.getItem(ADMIN_SESSION_KEY) === '1';
-      } catch (e) {
-        isAdminAuthenticated = false;
-      }
+    // Başlangıç Kurulumu
+    window.addEventListener('DOMContentLoaded', () => {
       buildProductInputs();
-      loadOrders();
-      updateConnectionUI();
+      loadOrdersFromStorage();
       document.getElementById('eventDateInput').value = getTodayIsoDate();
+      isAdminAuthenticated = sessionStorage.getItem(ADMIN_SESSION_KEY) === '1';
+      updateSyncBadge();
       selectActivity('Taş Biblo Boyama');
-      applyRoleUI();
-    };
+      applyRoleState();
+    });
   </script>
 </body>
 </html>
