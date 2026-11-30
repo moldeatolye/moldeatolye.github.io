@@ -426,16 +426,32 @@
     </section>
 
     <!-- 3. SEKME: OKUL SİPARİŞ FİŞİ & ATÖLYE DÖKÜMÜ (Sadece Yönetici Görür) -->
-    <section id="view-schools" class="hidden space-y-4">
-      <div class="flex items-center justify-between">
+    <section id="view-schools" class="hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-base font-extrabold text-[#6B4226]">Okul Bazlı Toplam Üretim &amp; Tahsilat Özeti</h2>
-          <p class="text-xs text-[#6B4226]/70">Atölye kalıp dökümü için okul bazında tüm şubelerin birleştirilmiş ürün adetleri</p>
+          <p class="text-xs text-[#6B4226]/70">Atölye kalıp dökümü için genel üretim özeti ve okul bazlı birleştirilmiş fişler</p>
         </div>
         <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-[#6B4226] text-[#F9F6EE] text-xs font-bold hover:bg-[#56341D] transition no-print">
           🖨 Döküm Listesini Yazdır
         </button>
       </div>
+
+      <!-- Genel Atölye Kalıp Döküm Kartı (Tüm Aktif Okulların Birleşik Üretim Toplamı) -->
+      <div id="workshopMasterCard" class="hidden bg-white rounded-2xl border-2 border-[#6B4226]/25 p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#6B4226]/10">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-md bg-[#EBF8FE] text-[#6B4226] text-[11px] font-extrabold uppercase tracking-wide">Atölye Kalıp Döküm Kartı</span>
+            <h3 class="text-base font-extrabold text-[#6B4226] mt-1">Tüm Aktif Okullar — Genel Üretim &amp; Kalıp Toplamı</h3>
+          </div>
+          <div class="text-right">
+            <div class="text-[11px] font-bold uppercase text-[#6B4226]/65">Genel Üretim</div>
+            <div id="workshopMasterTotalBadge" class="text-lg font-extrabold text-[#6B4226]">0 Adet</div>
+          </div>
+        </div>
+        <div id="workshopMasterBody" class="space-y-3"></div>
+      </div>
+
       <div id="schoolSummaryContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       <div id="emptySchoolSummary" class="hidden bg-white rounded-2xl p-10 border border-[#6B4226]/15 text-center text-xs text-[#6B4226]/65">
         Aktif okul siparişi bulunmuyor.
@@ -973,6 +989,23 @@
       showToast('Sipariş "Ödendi" olarak işaretlendi ve Arşive taşındı.');
     }
 
+    function markSchoolPaid(encodedSchoolName) {
+      const schoolName = decodeURIComponent(encodedSchoolName);
+      let count = 0;
+      orders.forEach(o => {
+        if (o.schoolName === schoolName && o.status !== 'Ödendi') {
+          o.status = 'Ödendi';
+          o.paidAt = Date.now();
+          saveOrdersAndSync(o);
+          count++;
+        }
+      });
+      if (count > 0) {
+        renderAll();
+        showToast(`${schoolName} (${count} şube) "Ödendi" olarak arşive taşındı.`);
+      }
+    }
+
     function restoreOrderPending(id) {
       const idx = orders.findIndex(o => o.id === id);
       if (idx === -1) return;
@@ -1354,12 +1387,71 @@
 
       const schoolContainer = document.getElementById('schoolSummaryContainer');
       const schoolEmpty = document.getElementById('emptySchoolSummary');
+      const workshopCard = document.getElementById('workshopMasterCard');
+      const workshopBody = document.getElementById('workshopMasterBody');
+      const workshopTotalBadge = document.getElementById('workshopMasterTotalBadge');
+
       if (schoolContainer) {
         if (activeOrders.length === 0) {
           schoolContainer.innerHTML = '';
+          if (workshopCard) workshopCard.classList.add('hidden');
           if (schoolEmpty) schoolEmpty.classList.remove('hidden');
         } else {
           if (schoolEmpty) schoolEmpty.classList.add('hidden');
+
+          // Genel Atölye Kalıp Döküm Özeti (Tüm Aktif Okullar Birleşik)
+          if (workshopCard && workshopBody && workshopTotalBadge) {
+            workshopCard.classList.remove('hidden');
+            const globalSingle = {};
+            const globalSet = {};
+            let dokumStarCount = 0;
+
+            activeOrders.forEach(o => {
+              if (o.activityType === 'Taş Biblo Döküm') {
+                dokumStarCount += Number(o.singleQty || 0);
+              }
+              SINGLE_ITEMS.forEach(it => {
+                const q = o.singleCounts?.[it.key] || 0;
+                if (q > 0) globalSingle[it.label] = (globalSingle[it.label] || 0) + q;
+              });
+              SET_ITEMS.forEach(it => {
+                const q = o.setCounts?.[it.key] || 0;
+                if (q > 0) globalSet[it.label] = (globalSet[it.label] || 0) + q;
+              });
+            });
+
+            workshopTotalBadge.textContent = `${totalSingle + totalSet} Ürün (${totalSingle} Tekli, ${totalSet} Set)`;
+
+            const globalSingleHtml = Object.entries(globalSingle)
+              .map(([lbl, cnt]) => `<span class="px-3 py-1.5 rounded-xl bg-[#EBF8FE] border border-[#8FD9FB]/60 text-[#6B4226] text-xs font-extrabold">${lbl}: ${cnt} adet</span>`)
+              .join('');
+
+            const globalSetHtml = Object.entries(globalSet)
+              .map(([lbl, cnt]) => `<span class="px-3 py-1.5 rounded-xl bg-[#F3ECE7] border border-[#6B4226]/20 text-[#6B4226] text-xs font-extrabold">${lbl}: ${cnt} adet</span>`)
+              .join('');
+
+            workshopBody.innerHTML = `
+              ${dokumStarCount > 0 ? `
+                <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-950 flex items-center justify-between">
+                  <span>⭐ Taş Biblo Döküm Etkinliği Sabit Ürünü (Yıldız Mumluk):</span>
+                  <span class="text-sm font-extrabold">${dokumStarCount} adet</span>
+                </div>
+              ` : ''}
+              ${globalSingleHtml ? `
+                <div>
+                  <div class="text-[11px] font-bold uppercase text-[#6B4226]/70 mb-2">Tekli Modeller Toplam Döküm Adetleri (${totalSingle} adet)</div>
+                  <div class="flex flex-wrap gap-2">${globalSingleHtml}</div>
+                </div>
+              ` : ''}
+              ${globalSetHtml ? `
+                <div>
+                  <div class="text-[11px] font-bold uppercase text-[#6B4226]/70 mb-2">Dekoratif Setler Toplam Döküm Adetleri (${totalSet} adet)</div>
+                  <div class="flex flex-wrap gap-2">${globalSetHtml}</div>
+                </div>
+              ` : ''}
+            `;
+          }
+
           const grouped = {};
           activeOrders.forEach(o => {
             if (!grouped[o.schoolName]) grouped[o.schoolName] = [];
@@ -1367,37 +1459,82 @@
           });
 
           schoolContainer.innerHTML = Object.entries(grouped).map(([school, list]) => {
-            const sumQty = list.reduce((acc, x) => acc + Number(x.totalQty || 0), 0);
+            const sumSingle = list.reduce((acc, x) => acc + Number(x.singleQty || 0), 0);
+            const sumSet = list.reduce((acc, x) => acc + Number(x.setQty || 0), 0);
+            const sumQty = sumSingle + sumSet;
             const sumAmt = list.reduce((acc, x) => acc + Number(x.totalAmount || 0), 0);
-            const itemTotals = {};
+
+            const dates = Array.from(new Set(list.map(x => formatDisplayDate(x.eventDate)))).join(', ');
+            const activities = Array.from(new Set(list.map(x => x.activityType))).join(' / ');
+            const classesList = list.map(x => `${x.className} (${x.totalQty} ad. - ${formatCurrency(x.totalAmount)})`).join(' • ');
+
+            const singleTotals = {};
+            const setTotals = {};
             list.forEach(o => {
               SINGLE_ITEMS.forEach(it => {
                 const q = o.singleCounts?.[it.key] || 0;
-                if (q > 0) itemTotals[it.label] = (itemTotals[it.label] || 0) + q;
+                if (q > 0) singleTotals[it.label] = (singleTotals[it.label] || 0) + q;
               });
               SET_ITEMS.forEach(it => {
                 const q = o.setCounts?.[it.key] || 0;
-                if (q > 0) itemTotals[it.label] = (itemTotals[it.label] || 0) + q;
+                if (q > 0) setTotals[it.label] = (setTotals[it.label] || 0) + q;
               });
             });
 
-            const breakdownBadges = Object.entries(itemTotals)
+            const singleBadges = Object.entries(singleTotals)
               .map(([lbl, cnt]) => `<span class="px-2.5 py-1 rounded-lg bg-[#EBF8FE] text-[#6B4226] text-xs font-bold">${lbl}: ${cnt}</span>`)
               .join('');
 
+            const setBadges = Object.entries(setTotals)
+              .map(([lbl, cnt]) => `<span class="px-2.5 py-1 rounded-lg bg-[#F3ECE7] text-[#6B4226] text-xs font-bold">${lbl}: ${cnt}</span>`)
+              .join('');
+
+            const encodedSchool = encodeURIComponent(school);
+
             return `
-              <div class="bg-white rounded-2xl border border-[#6B4226]/15 p-5 shadow-sm">
-                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#6B4226]/10 mb-3">
-                  <div>
-                    <h3 class="text-base font-extrabold text-[#6B4226]">${school}</h3>
-                    <p class="text-xs text-[#6B4226]/70">${list.length} Şube • Toplam ${sumQty} Ürün</p>
+              <div class="bg-white rounded-2xl border border-[#6B4226]/15 p-5 shadow-sm flex flex-col justify-between space-y-4">
+                <div>
+                  <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-[#6B4226]/10">
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <h3 class="text-base font-extrabold text-[#6B4226]">${school}</h3>
+                        <span class="px-2 py-0.5 rounded-md bg-[#FAF8F5] border border-[#6B4226]/15 text-[11px] font-bold text-[#6B4226]">📅 ${dates}</span>
+                      </div>
+                      <p class="text-xs text-[#6B4226]/70 mt-1">${activities} • <strong>${list.length} Şube</strong> (${sumSingle} tekli, ${sumSet} set • Toplam ${sumQty} ürün)</p>
+                    </div>
+                    <div class="text-right">
+                      <div class="text-[11px] font-bold uppercase text-[#6B4226]/65">Okul Toplam Tahsilat</div>
+                      <div class="text-xl font-extrabold text-[#6B4226]">${formatCurrency(sumAmt)}</div>
+                    </div>
                   </div>
-                  <div class="text-right">
-                    <div class="text-xs text-[#6B4226]/70">Okul Toplam Tahsilat</div>
-                    <div class="text-lg font-extrabold text-[#6B4226]">${formatCurrency(sumAmt)}</div>
+
+                  <div class="mt-3 p-2.5 rounded-xl bg-[#FAF8F5] border border-[#6B4226]/10 text-xs text-[#6B4226]/85">
+                    <span class="font-bold text-[#6B4226]">Şubeler:</span> ${classesList}
                   </div>
+
+                  ${singleBadges ? `
+                    <div class="mt-3">
+                      <div class="text-[11px] font-bold uppercase text-[#6B4226]/65 mb-1.5">Tekli Obje Dökümü (${sumSingle} adet)</div>
+                      <div class="flex flex-wrap gap-1.5">${singleBadges}</div>
+                    </div>
+                  ` : ''}
+
+                  ${setBadges ? `
+                    <div class="mt-3">
+                      <div class="text-[11px] font-bold uppercase text-[#6B4226]/65 mb-1.5">Dekoratif Set Dökümü (${sumSet} adet)</div>
+                      <div class="flex flex-wrap gap-1.5">${setBadges}</div>
+                    </div>
+                  ` : ''}
                 </div>
-                <div class="flex flex-wrap gap-1.5">${breakdownBadges}</div>
+
+                <div class="pt-3 border-t border-[#6B4226]/10 flex items-center justify-between gap-2 no-print">
+                  <button type="button" onclick="window.print()" class="px-3 py-2 rounded-xl bg-[#FAF8F5] text-[#6B4226] border border-[#6B4226]/20 text-xs font-bold hover:bg-[#F3ECE7] transition">
+                    🖨 Okul Fişini Yazdır
+                  </button>
+                  <button type="button" onclick="markSchoolPaid('${encodedSchool}')" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 shadow-xs transition">
+                    ✓ Tüm Okulu Ödendi Yap
+                  </button>
+                </div>
               </div>
             `;
           }).join('');
