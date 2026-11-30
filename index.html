@@ -490,7 +490,192 @@
       </div>
     </section>
 
+    <!-- MOLDE HATIRA GALERİSİ (Sipariş Formu ile Misyon & Vizyon Tam Arasında) -->
+    <section id="moldeMemoryGallerySection" class="bg-white rounded-2xl p-6 border border-[#6B4226]/15 shadow-sm space-y-5 no-print">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#6B4226]/10 pb-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-xl bg-[#EBF8FE] text-[#6B4226] flex items-center justify-center text-lg font-extrabold shrink-0">📸</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-[#6B4226] uppercase tracking-wide">Molde Hatıra Galerisi</h2>
+            <p class="text-xs text-[#6B4226]/70">Okullarımızda gerçekleştirdiğimiz renkli taş biblo boyama ve döküm etkinliklerinden kareler</p>
+          </div>
+        </div>
+
+        <!-- Sadece Yönetim Paneli Girişinde Görünen Fotoğraf Ekleme Butonu -->
+        <button
+          id="btnOpenAddGalleryModal"
+          type="button"
+          onclick="openAddGalleryModal()"
+          class="hidden items-center gap-1.5 px-4 py-2 rounded-xl bg-[#6B4226] text-[#F9F6EE] text-xs font-bold hover:bg-[#56341D] shadow-xs transition"
+        >
+          <span>+ Hatıra Fotoğrafı Ekle</span>
+        </button>
+      </div>
+
+      <!-- Okul İsimlerine Göre Dinamik Sekme Çubuğu -->
+      <div id="gallerySchoolTabs" class="flex flex-wrap items-center gap-2"></div>
+
+      <!-- Seçili Okulun Hatıra Fotoğrafları Grid Alanı -->
+      <div id="galleryPhotosGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5"></div>
+    </section>
+
   </main>
+
+  <!-- Kurumsal Alt Bilgi: Misyonumuz & Vizyonumuz -->
+  <footer class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-10 space-y-5 no-print">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <!-- Misyonumuz Kartı -->
+      <div class="bg-white rounded-2xl p-6 border border-[#6B4226]/15 shadow-sm relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-1.5 h-full bg-[#8FD9FB]"></div>
+        <div class="flex items-center gap-2.5 mb-2.5">
+          <span class="w-8 h-8 rounded-xl bg-[#EBF8FE] text-[#6B4226] flex items-center justify-center text-sm font-extrabold">✦</span>
+          <h3 class="text-base font-extrabold text-[#6B4226] tracking-wide uppercase">Misyonumuz</h3>
+        </div>
+        <p class="text-xs sm:text-sm text-[#3E2716]/85 leading-relaxed">
+          Çocukların ve gençlerin hayal dünyalarını sanat ve üretimle buluşturarak; okullarda güvenli, eğitici ve ilham verici taş biblo boyama ve döküm atölyeleri düzenlemek. Her öğrencinin kendi emeğiyle ortaya çıkardığı özgün eserlerle el becerilerini, özgüvenini ve estetik bakış açısını geliştirmesine katkı sunmaktır.
+        </p>
+      </div>
+
+      <!-- Vizyonumuz Kartı -->
+      <div class="bg-white rounded-2xl p-6 border border-[#6B4226]/15 shadow-sm relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-1.5 h-full bg-[#6B4226]"></div>
+        <div class="flex items-center gap-2.5 mb-2.5">
+          <span class="w-8 h-8 rounded-xl bg-[#FAF8F5] border border-[#6B4226]/15 text-[#6B4226] flex items-center justify-center text-sm font-extrabold">❖</span>
+          <h3 class="text-base font-extrabold text-[#6B4226] tracking-wide uppercase">Vizyonumuz</h3>
+        </div>
+        <p class="text-xs sm:text-sm text-[#3E2716]/85 leading-relaxed">
+          Özgün kalıp tasarımlarımız, yüksek kaliteli doğal taş tozu üretimimiz ve kusursuz okul etkinlik organizasyonumuzla Türkiye'nin dört bir yanındaki eğitim kurumlarının ilk tercihi olan öncü sanat atölyesi markası olmak; "Hayatını Boya" mottosuyla her sınıfa sanatın neşesini taşımaktır.
+        </p>
+      </div>
+    </div>
+
+    <!-- Atölye & Mağaza Konumu (Google Haritalar Eklentisi) -->
+    <div class="bg-white rounded-2xl p-6 border border-[#6B4226]/15 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-xl bg-[#EBF8FE] text-[#6B4226] flex items-center justify-center text-lg font-extrabold shrink-0">📍</span>
+          <div>
+            <h3 class="text-base font-extrabold text-[#6B4226] uppercase tracking-wide">Atölye &amp; Mağaza Konumumuz</h3>
+            <p class="text-xs sm:text-sm text-[#3E2716]/80 mt-0.5">
+              <strong>Molde Atölye - Tuhafiye</strong> • Kasımpaşa, Dikilitaş Cd. 23/A, 11300 Bozüyük/Bilecik
+            </p>
+          </div>
+        </div>
+        <a
+          href="https://www.google.com/maps/place//data=!4m2!3m1!19sChIJba3BJxHxyxQR5vyLK15jlwc"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#6B4226] text-[#F9F6EE] text-xs font-bold hover:bg-[#56341D] shadow-xs transition"
+        >
+          <span>🗺 Google Haritalar'da Aç</span>
+        </a>
+      </div>
+
+      <div class="w-full h-64 sm:h-72 rounded-xl overflow-hidden border border-[#6B4226]/15 bg-[#FAF8F5]">
+        <iframe
+          title="Molde Atölye - Tuhafiye Konumu"
+          src="https://maps.google.com/maps?q=Molde%20At%C3%B6lye%20-%20Tuhafiye%2C%20Kas%C4%B1mpa%C5%9Fa%2C%20Dikilita%C5%9F%20Cd.%2023%2FA%2C%2011300%20Boz%C3%BCy%C3%BCk%2FBilecik&t=&z=16&ie=UTF8&iwloc=&output=embed"
+          class="w-full h-full border-0"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </div>
+
+    <!-- Hızlı İletişim & Sosyal Medya Yönlendirme Kartları (Instagram, WhatsApp, Gmail) -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <!-- Instagram Kartı -->
+      <a
+        href="https://www.instagram.com/moldeatolye"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group bg-white rounded-2xl p-4 border border-[#6B4226]/15 shadow-sm hover:border-pink-400 hover:shadow-md transition flex items-center gap-3.5"
+      >
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 text-white flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition">
+          <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-pink-600">Instagram</div>
+          <div class="text-sm font-extrabold text-[#6B4226] truncate">@moldeatolye</div>
+          <div class="text-[11px] text-[#6B4226]/65">Etkinlik &amp; model paylaşımları →</div>
+        </div>
+      </a>
+
+      <!-- WhatsApp Kartı -->
+      <a
+        href="https://wa.me/905076481080?text=Merhaba%20Molde%20At%C3%B6lye%2C%20okul%20etkinli%C4%9Fi%20ve%20sipari%C5%9F%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group bg-white rounded-2xl p-4 border border-[#6B4226]/15 shadow-sm hover:border-emerald-500 hover:shadow-md transition flex items-center gap-3.5"
+      >
+        <div class="w-11 h-11 rounded-xl bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition">
+          <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+          </svg>
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-600">WhatsApp Hattı</div>
+          <div class="text-sm font-extrabold text-[#6B4226] truncate">+90 507 648 10 80</div>
+          <div class="text-[11px] text-[#6B4226]/65">Doğrudan sohbet başlat →</div>
+        </div>
+      </a>
+
+      <!-- Gmail / E-Posta Kartı (Doğrudan Gmail Web İleti Oluşturma Ekranını Açar) -->
+      <a
+        href="https://mail.google.com/mail/?view=cm&fs=1&to=moldeatolye@gmail.com&su=Molde%20At%C3%B6lye%20Okul%20Etkinli%C4%9Fi%20Bilgi&body=Merhaba%20Molde%20At%C3%B6lye%2C%20okul%20etkinli%C4%9Fi%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group bg-white rounded-2xl p-4 border border-[#6B4226]/15 shadow-sm hover:border-red-400 hover:shadow-md transition flex items-center gap-3.5"
+      >
+        <div class="w-11 h-11 rounded-xl bg-red-500 text-white flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition">
+          <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+          </svg>
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-red-600">Gmail / E-Posta</div>
+          <div class="text-sm font-extrabold text-[#6B4226] truncate">moldeatolye@gmail.com</div>
+          <div class="text-[11px] text-[#6B4226]/65">Gmail ile mesaj yaz →</div>
+        </div>
+      </a>
+    </div>
+
+    <div class="text-center text-xs text-[#6B4226]/65 pt-2 border-t border-[#6B4226]/10">
+      © 2026 <strong>Molde Atölye</strong> — Hayatını Boya • Okul Etkinlik &amp; Sipariş Sistemi
+    </div>
+  </footer>
+
+  <!-- Hatıra Galerisine Fotoğraf Ekleme Modalı (Sadece Yönetici İçin) -->
+  <div id="addGalleryModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 border border-[#6B4226]/20 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-[#6B4226]">📸 Hatıra Galerisine Fotoğraf Ekle</h3>
+        <button type="button" onclick="closeAddGalleryModal()" class="text-[#6B4226]/60 hover:text-[#6B4226] font-bold">✕</button>
+      </div>
+      <form onsubmit="handleAddGalleryPhoto(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-[#6B4226] mb-1">Okul Adı (Sekme Başlığı) *</label>
+          <input type="text" id="gallerySchoolInput" list="gallerySchoolDatalist" placeholder="Örn: Hoca Ahmet Yesevi İlkokulu" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#6B4226]/25 bg-[#FAF8F5] text-sm" />
+          <datalist id="gallerySchoolDatalist"></datalist>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-[#6B4226] mb-1">Kısa Açıklama / Sınıf Notu</label>
+          <input type="text" id="galleryCaptionInput" placeholder="Örn: 3/C Sınıfı Taş Biblo Boyama Etkinliği" class="w-full px-3.5 py-2.5 rounded-xl border border-[#6B4226]/25 bg-[#FAF8F5] text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-[#6B4226] mb-1">Fotoğraf Dosyası Seç veya URL Gir *</label>
+          <input type="file" id="galleryFileInput" accept="image/*" onchange="handleGalleryFileSelect(event)" class="w-full text-xs text-[#6B4226] file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#EBF8FE] file:text-[#6B4226] hover:file:bg-[#d8f1fd]" />
+          <input type="text" id="galleryUrlInput" placeholder="veya img/hatira1.jpeg / https://... yapıştırın" class="mt-2 w-full px-3.5 py-2 rounded-xl border border-[#6B4226]/25 bg-[#FAF8F5] text-xs" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeAddGalleryModal()" class="px-4 py-2 rounded-xl border border-[#6B4226]/20 text-xs font-bold">Vazgeç</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-[#6B4226] text-[#F9F6EE] text-xs font-bold hover:bg-[#56341D]">Galeriye Kaydet</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <!-- Yönetici Giriş Modalı -->
   <div id="adminLoginModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
@@ -586,6 +771,36 @@
     let db = null;
     let isCloudConnected = false;
     const FIRESTORE_COLLECTION = 'molde_orders';
+    const GALLERY_COLLECTION = 'molde_gallery';
+    const GALLERY_STORAGE_KEY = 'molde_atolye_gallery_v1';
+
+    // Varsayılan Örnek Hatıra Galerisi Kayıtları (Yönetici yeni ekledikçe güncellenir)
+    const DEFAULT_GALLERY_ITEMS = [
+      {
+        id: 'GAL-1',
+        schoolName: 'Hoca Ahmet Yesevi İlkokulu',
+        caption: 'Taş Biblo Boyama & Döküm Atölyesi Hatırası',
+        img: 'img/takilik.jpeg',
+        fallback: 'https://placehold.co/600x450/EBF8FE/6B4226?text=Hoca+Ahmet+Yesevi+%C4%B0lkokulu'
+      },
+      {
+        id: 'GAL-2',
+        schoolName: 'Aşık Veysel İlkokulu',
+        caption: 'Minik Eller Renkli Dünyalar Boyama Etkinliği',
+        img: 'img/vos_vos.jpeg',
+        fallback: 'https://placehold.co/600x450/F3ECE7/6B4226?text=A%C5%9F%C4%B1k+Veysel+%C4%B0lkokulu'
+      },
+      {
+        id: 'GAL-3',
+        schoolName: 'Cumhuriyet İlkokulu',
+        caption: 'Dekoratif Set & Hayal Dünyası Atölyesi',
+        img: 'img/unicorn_set.jpeg',
+        fallback: 'https://placehold.co/600x450/EBF8FE/6B4226?text=Cumhuriyet+%C4%B0lkokulu'
+      }
+    ];
+
+    let galleryItems = [];
+    let selectedGallerySchool = 'ALL';
 
     try {
       if (typeof firebase !== 'undefined') {
@@ -1146,6 +1361,7 @@
       const navTabs = document.getElementById('adminNavTabs');
       const tabEntryBtn = document.getElementById('tabBtn-entry');
       const schoolHint = document.getElementById('schoolMemoryHint');
+      const addGalleryBtn = document.getElementById('btnOpenAddGalleryModal');
 
       if (isAdminAuthenticated) {
         if (loginBtn) loginBtn.classList.add('hidden');
@@ -1160,6 +1376,10 @@
         }
         if (tabEntryBtn) tabEntryBtn.textContent = '+ Hızlı Sipariş Girişi';
         if (schoolHint) schoolHint.classList.remove('hidden');
+        if (addGalleryBtn) {
+          addGalleryBtn.classList.remove('hidden');
+          addGalleryBtn.classList.add('inline-flex');
+        }
       } else {
         if (loginBtn) loginBtn.classList.remove('hidden');
         if (adminHeader) {
@@ -1173,8 +1393,236 @@
         }
         if (tabEntryBtn) tabEntryBtn.textContent = 'Sipariş Formu';
         if (schoolHint) schoolHint.classList.add('hidden');
+        if (addGalleryBtn) {
+          addGalleryBtn.classList.add('hidden');
+          addGalleryBtn.classList.remove('inline-flex');
+        }
         switchTab('entry');
       }
+      renderGallery();
+    }
+
+    // --- MOLDE HATIRA GALERİSİ FONKSİYONLARI ---
+    function loadGalleryFromStorage() {
+      try {
+        const raw = localStorage.getItem(GALLERY_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          galleryItems = Array.isArray(parsed) && parsed.length > 0 ? parsed : [...DEFAULT_GALLERY_ITEMS];
+        } else {
+          galleryItems = [...DEFAULT_GALLERY_ITEMS];
+        }
+      } catch (e) {
+        galleryItems = [...DEFAULT_GALLERY_ITEMS];
+      }
+    }
+
+    function initGalleryRealtimeListener() {
+      if (!db) return;
+      db.collection(GALLERY_COLLECTION)
+        .orderBy('timestamp', 'desc')
+        .onSnapshot(
+          snapshot => {
+            if (!snapshot.empty) {
+              const items = [];
+              snapshot.forEach(doc => {
+                const d = doc.data();
+                if (d && d.id) items.push(d);
+              });
+              galleryItems = items;
+              try { localStorage.setItem(GALLERY_STORAGE_KEY, JSON.stringify(galleryItems)); } catch (e) {}
+              renderGallery();
+            }
+          },
+          () => {}
+        );
+    }
+
+    function selectGallerySchool(encodedSchool) {
+      selectedGallerySchool = decodeURIComponent(encodedSchool);
+      renderGallery();
+    }
+
+    function renderGallery() {
+      const tabsEl = document.getElementById('gallerySchoolTabs');
+      const gridEl = document.getElementById('galleryPhotosGrid');
+      if (!tabsEl || !gridEl) return;
+
+      const schools = Array.from(new Set(galleryItems.map(item => item.schoolName).filter(Boolean)));
+      if (selectedGallerySchool !== 'ALL' && !schools.includes(selectedGallerySchool)) {
+        selectedGallerySchool = 'ALL';
+      }
+
+      const allCount = galleryItems.length;
+      const allBtnClass = selectedGallerySchool === 'ALL'
+        ? 'bg-[#6B4226] text-[#F9F6EE] border-[#6B4226] shadow-xs'
+        : 'bg-[#FAF8F5] text-[#6B4226] border-[#6B4226]/20 hover:bg-[#EBF8FE]';
+
+      let tabsHtml = `
+        <button
+          type="button"
+          onclick="selectGallerySchool('ALL')"
+          class="px-3.5 py-2 rounded-xl border text-xs font-extrabold transition ${allBtnClass}"
+        >
+          Tüm Okullar (${allCount})
+        </button>
+      `;
+
+      tabsHtml += schools.map(school => {
+        const count = galleryItems.filter(x => x.schoolName === school).length;
+        const isSelected = selectedGallerySchool === school;
+        const btnClass = isSelected
+          ? 'bg-[#6B4226] text-[#F9F6EE] border-[#6B4226] shadow-xs'
+          : 'bg-white text-[#6B4226] border-[#6B4226]/20 hover:bg-[#EBF8FE]';
+        return `
+          <button
+            type="button"
+            onclick="selectGallerySchool('${encodeURIComponent(school)}')"
+            class="px-3.5 py-2 rounded-xl border text-xs font-bold transition ${btnClass}"
+          >
+            🏫 ${school} (${count})
+          </button>
+        `;
+      }).join('');
+
+      tabsEl.innerHTML = tabsHtml;
+
+      const visiblePhotos = selectedGallerySchool === 'ALL'
+        ? galleryItems
+        : galleryItems.filter(x => x.schoolName === selectedGallerySchool);
+
+      if (visiblePhotos.length === 0) {
+        gridEl.innerHTML = `<div class="col-span-full py-8 text-center text-xs text-[#6B4226]/65">Bu okul için henüz hatıra fotoğrafı eklenmemiş.</div>`;
+        return;
+      }
+
+      gridEl.innerHTML = visiblePhotos.map(item => {
+        const safeFallback = item.fallback || 'https://placehold.co/600x450/EBF8FE/6B4226?text=Molde+At%C3%B6lye+Hat%C4%B1ras%C4%B1';
+        const safeCaption = (item.caption || 'Molde Atölye Etkinlik Hatırası').replace(/'/g, "\\'");
+        const safeSchool = (item.schoolName || '').replace(/'/g, "\\'");
+        return `
+          <div class="group relative bg-[#FAF8F5] rounded-2xl overflow-hidden border border-[#6B4226]/15 shadow-xs hover:border-[#8FD9FB] hover:shadow-md transition flex flex-col">
+            <div
+              onclick="openImageLightbox('${item.img}', '${safeSchool} — ${safeCaption}', '${safeFallback}')"
+              class="relative aspect-[4/3] w-full overflow-hidden cursor-pointer bg-[#EBF8FE]/40"
+            >
+              <img
+                src="${item.img}"
+                alt="${item.schoolName}"
+                onerror="this.onerror=null; this.src='${safeFallback}';"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+              />
+              <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-[#6B4226]/85 text-[#F9F6EE] text-[10px] font-bold shadow">
+                🏫 ${item.schoolName}
+              </span>
+              <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-white/90 text-[#6B4226] text-[10px] font-bold opacity-0 group-hover:opacity-100 transition shadow">
+                Büyüt
+              </span>
+            </div>
+            <div class="p-3 flex items-center justify-between gap-2">
+              <p class="text-xs font-semibold text-[#6B4226] line-clamp-1" title="${item.caption || ''}">${item.caption || 'Etkinlik Hatırası'}</p>
+              ${isAdminAuthenticated ? `
+                <button
+                  type="button"
+                  onclick="deleteGalleryPhoto('${item.id}')"
+                  title="Fotoğrafı Sil"
+                  class="px-2 py-1 rounded-lg bg-red-50 text-red-600 border border-red-200 text-[10px] font-bold hover:bg-red-100 shrink-0"
+                >Sil</button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openAddGalleryModal() {
+      const modal = document.getElementById('addGalleryModal');
+      const datalist = document.getElementById('gallerySchoolDatalist');
+      if (datalist) {
+        const combinedSchools = Array.from(new Set([
+          ...orders.map(o => o.schoolName),
+          ...galleryItems.map(g => g.schoolName)
+        ].filter(Boolean)));
+        datalist.innerHTML = combinedSchools.map(s => `<option value="${s}">`).join('');
+      }
+      const fileInp = document.getElementById('galleryFileInput');
+      const urlInp = document.getElementById('galleryUrlInput');
+      const capInp = document.getElementById('galleryCaptionInput');
+      if (fileInp) fileInp.value = '';
+      if (urlInp) urlInp.value = '';
+      if (capInp) capInp.value = '';
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeAddGalleryModal() {
+      const modal = document.getElementById('addGalleryModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function handleGalleryFileSelect(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxW = 900;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.8);
+          const urlInp = document.getElementById('galleryUrlInput');
+          if (urlInp) urlInp.value = compressedDataUrl;
+        };
+        img.src = evt.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleAddGalleryPhoto(e) {
+      e.preventDefault();
+      const rawSchool = document.getElementById('gallerySchoolInput')?.value || '';
+      const normSchool = normalizeSchoolName(rawSchool);
+      const caption = (document.getElementById('galleryCaptionInput')?.value || '').trim();
+      const imgUrl = (document.getElementById('galleryUrlInput')?.value || '').trim();
+
+      if (!normSchool || !imgUrl) {
+        showToast('Lütfen Okul Adı ve Fotoğraf alanlarını doldurun.', 'error');
+        return;
+      }
+
+      const newPhoto = {
+        id: 'GAL-' + Date.now(),
+        timestamp: Date.now(),
+        schoolName: normSchool,
+        caption: caption || `${normSchool} Etkinlik Hatırası`,
+        img: imgUrl
+      };
+
+      galleryItems.unshift(newPhoto);
+      selectedGallerySchool = normSchool;
+      try { localStorage.setItem(GALLERY_STORAGE_KEY, JSON.stringify(galleryItems)); } catch (err) {}
+
+      if (db) {
+        db.collection(GALLERY_COLLECTION).doc(newPhoto.id).set(newPhoto).catch(() => {});
+      }
+
+      renderGallery();
+      closeAddGalleryModal();
+      showToast(`${normSchool} galerisine fotoğraf eklendi!`);
+    }
+
+    function deleteGalleryPhoto(id) {
+      galleryItems = galleryItems.filter(item => item.id !== id);
+      try { localStorage.setItem(GALLERY_STORAGE_KEY, JSON.stringify(galleryItems)); } catch (err) {}
+      if (db) {
+        db.collection(GALLERY_COLLECTION).doc(id).delete().catch(() => {});
+      }
+      renderGallery();
+      showToast('Hatıra fotoğrafı silindi.');
     }
 
     function openAdminLoginModal() {
@@ -1576,6 +2024,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       buildProductInputs();
       loadOrdersFromStorage();
+      loadGalleryFromStorage();
       const dateInput = document.getElementById('eventDateInput');
       if (dateInput) dateInput.value = getTodayIsoDate();
       isAdminAuthenticated = sessionStorage.getItem(ADMIN_SESSION_KEY) === '1';
@@ -1584,6 +2033,7 @@
       applyRoleState();
       renderAll();
       initCloudRealtimeListener();
+      initGalleryRealtimeListener();
     });
   </script>
 </body>
