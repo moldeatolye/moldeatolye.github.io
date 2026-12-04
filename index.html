@@ -745,6 +745,83 @@
     </div>
   </div>
 
+  <!-- Sınıf Siparişi Düzenleme Modalı -->
+  <div id="editOrderModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col border border-[#6B4226]/20 shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-[#6B4226]/15 flex items-center justify-between bg-[#FAF8F5]">
+        <div>
+          <h3 class="text-base font-extrabold text-[#6B4226]">✏️ Sınıf Siparişini Düzenle</h3>
+          <p class="text-xs text-[#6B4226]/70">Ürün adetlerini veya sınıf bilgilerini güncelleyin; toplam tutar ve atölye dökümü otomatik yenilenir</p>
+        </div>
+        <button type="button" onclick="closeEditOrderModal()" class="w-8 h-8 rounded-lg bg-white border border-[#6B4226]/20 text-[#6B4226] font-bold hover:bg-[#F3ECE7]">✕</button>
+      </div>
+
+      <form onsubmit="handleSaveEditedOrder(event)" class="flex-1 overflow-y-auto p-6 space-y-5">
+        <input type="hidden" id="editOrderIdInput" />
+
+        <!-- Temel Bilgiler -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-[#6B4226] mb-1">Etkinlik Türü *</label>
+            <select id="editActivitySelect" onchange="handleEditActivityChange()" class="w-full px-3 py-2 rounded-xl border border-[#6B4226]/25 bg-[#FAF8F5] text-xs font-bold text-[#6B4226]">
+              <option value="Taş Biblo Boyama">Taş Biblo Boyama</option>
+              <option value="Taş Biblo Döküm">Taş Biblo Döküm</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#6B4226] mb-1">Okul Adı *</label>
+            <input type="text" id="editSchoolInput" required class="w-full px-3 py-2 rounded-xl border border-[#6B4226]/25 bg-[#FAF8F5] text-xs font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#6B4226] mb-1">Sınıf / Şube *</label>
+            <input type="text" id="editClassInput" required class="w-full px-3 py-2 rounded-xl border border-[#6B4226]/25 bg-[#FAF8F5] text-xs font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#6B4226] mb-1">Etkinlik Tarihi *</label>
+            <input type="date" id="editDateInput" required class="w-full px-3 py-2 rounded-xl border border-[#6B4226]/25 bg-[#FAF8F5] text-xs font-semibold" />
+          </div>
+        </div>
+
+        <!-- Tekli Objeler Adet Düzenleme -->
+        <div class="bg-[#FAF8F5] rounded-xl p-4 border border-[#6B4226]/15 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-extrabold uppercase text-[#6B4226]">Tekli Objeler (12 Model)</h4>
+            <span id="editSingleUnitBadge" class="text-[11px] font-bold text-[#6B4226]/75">Birim: 80 ₺</span>
+          </div>
+          <div id="editSingleProductsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5"></div>
+        </div>
+
+        <!-- Dekoratif Setler Adet Düzenleme -->
+        <div id="editSetSectionBox" class="bg-[#FAF8F5] rounded-xl p-4 border border-[#6B4226]/15 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-extrabold uppercase text-[#6B4226]">Dekoratif Set Ürünleri (6 Model)</h4>
+            <span id="editSetUnitBadge" class="text-[11px] font-bold text-[#6B4226]/75">Birim: 100 ₺</span>
+          </div>
+          <div id="editSetProductsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+        </div>
+
+        <!-- Alt Özet ve Kaydet Çubuğu -->
+        <div class="pt-3 border-t border-[#6B4226]/15 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-4">
+            <div>
+              <div class="text-[11px] font-bold text-[#6B4226]/70">Yeni Toplam Adet</div>
+              <div id="editSummaryTotalQty" class="text-sm font-extrabold text-[#6B4226]">0 adet</div>
+            </div>
+            <div class="border-l border-[#6B4226]/20 pl-4">
+              <div class="text-[11px] font-bold text-[#6B4226]/70">Yeni Sınıf Tutarı</div>
+              <div id="editSummaryTotalAmount" class="text-lg font-extrabold text-[#6B4226]">0 ₺</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="closeEditOrderModal()" class="px-4 py-2.5 rounded-xl border border-[#6B4226]/20 text-xs font-bold text-[#6B4226] hover:bg-[#FAF8F5]">Vazgeç</button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#6B4226] text-[#F9F6EE] text-xs font-extrabold hover:bg-[#56341D] shadow-sm transition">✓ Değişiklikleri Kaydet</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Bildirim Toast Mesajı -->
   <div id="toastContainer" class="fixed bottom-4 right-4 z-50 pointer-events-none"></div>
 
@@ -1241,6 +1318,197 @@
       saveOrdersAndSync();
       renderAll();
       showToast('Kayıt silindi.');
+    }
+
+    // --- SINIF SİPARİŞİ DÜZENLEME FONKSİYONLARI ---
+    function openEditOrderModal(id) {
+      const order = orders.find(o => o.id === id);
+      if (!order) return;
+
+      document.getElementById('editOrderIdInput').value = order.id;
+      document.getElementById('editActivitySelect').value = order.activityType || 'Taş Biblo Boyama';
+      document.getElementById('editSchoolInput').value = order.schoolName || '';
+      document.getElementById('editClassInput').value = order.className || '';
+      document.getElementById('editDateInput').value = order.eventDate || getTodayIsoDate();
+
+      const singleGrid = document.getElementById('editSingleProductsGrid');
+      const setGrid = document.getElementById('editSetProductsGrid');
+
+      singleGrid.innerHTML = SINGLE_ITEMS.map((item, idx) => {
+        const val = order.singleCounts?.[item.key] || 0;
+        return `
+          <div class="bg-white border border-[#6B4226]/15 rounded-xl p-2.5 flex flex-col justify-between">
+            <div class="text-[11px] font-bold text-[#6B4226] mb-1.5 truncate" title="${idx + 1}. ${item.label}">${idx + 1}. ${item.label}</div>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="stepEditInput('edit_qty_${item.key}', -1)" class="w-7 h-7 rounded-lg bg-[#FAF8F5] border border-[#6B4226]/20 text-[#6B4226] font-bold hover:bg-[#EBF8FE] flex items-center justify-center">-</button>
+              <input
+                type="number"
+                id="edit_qty_${item.key}"
+                min="0"
+                value="${val}"
+                oninput="recalculateEditModalSummary()"
+                class="w-full h-7 text-center font-bold text-xs rounded-lg border border-[#6B4226]/20 bg-white focus:outline-none focus:border-[#8FD9FB]"
+              />
+              <button type="button" onclick="stepEditInput('edit_qty_${item.key}', 1)" class="w-7 h-7 rounded-lg bg-[#FAF8F5] border border-[#6B4226]/20 text-[#6B4226] font-bold hover:bg-[#EBF8FE] flex items-center justify-center">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      setGrid.innerHTML = SET_ITEMS.map((item, idx) => {
+        const val = order.setCounts?.[item.key] || 0;
+        return `
+          <div class="bg-white border border-[#6B4226]/15 rounded-xl p-2.5 flex flex-col justify-between">
+            <div class="text-[11px] font-bold text-[#6B4226] mb-1.5 truncate" title="${idx + 1}. ${item.label}">${idx + 1}. ${item.label}</div>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="stepEditInput('edit_qty_${item.key}', -1)" class="w-7 h-7 rounded-lg bg-[#FAF8F5] border border-[#6B4226]/20 text-[#6B4226] font-bold hover:bg-[#EBF8FE] flex items-center justify-center">-</button>
+              <input
+                type="number"
+                id="edit_qty_${item.key}"
+                min="0"
+                value="${val}"
+                oninput="recalculateEditModalSummary()"
+                class="w-full h-7 text-center font-bold text-xs rounded-lg border border-[#6B4226]/20 bg-white focus:outline-none focus:border-[#8FD9FB]"
+              />
+              <button type="button" onclick="stepEditInput('edit_qty_${item.key}', 1)" class="w-7 h-7 rounded-lg bg-[#FAF8F5] border border-[#6B4226]/20 text-[#6B4226] font-bold hover:bg-[#EBF8FE] flex items-center justify-center">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      handleEditActivityChange();
+      document.getElementById('editOrderModal').classList.remove('hidden');
+    }
+
+    function closeEditOrderModal() {
+      const modal = document.getElementById('editOrderModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function stepEditInput(inputId, delta) {
+      const el = document.getElementById(inputId);
+      if (!el || el.disabled) return;
+      const current = parseInt(el.value, 10) || 0;
+      el.value = Math.max(0, current + delta);
+      recalculateEditModalSummary();
+    }
+
+    function handleEditActivityChange() {
+      const activity = document.getElementById('editActivitySelect').value;
+      const isBoyama = activity === 'Taş Biblo Boyama';
+      const singleBadge = document.getElementById('editSingleUnitBadge');
+      const setBadge = document.getElementById('editSetUnitBadge');
+      const setBox = document.getElementById('editSetSectionBox');
+      const setInputs = document.querySelectorAll('#editSetProductsGrid input');
+
+      if (singleBadge) singleBadge.textContent = `Birim: ${PRICES[activity].single} ₺`;
+      if (isBoyama) {
+        if (setBox) setBox.classList.remove('opacity-60');
+        if (setBadge) setBadge.textContent = 'Birim: 100 ₺';
+        setInputs.forEach(inp => { inp.disabled = false; });
+      } else {
+        if (setBox) setBox.classList.add('opacity-60');
+        if (setBadge) setBadge.textContent = 'Bu etkinlikte pasif';
+        setInputs.forEach(inp => {
+          inp.value = 0;
+          inp.disabled = true;
+        });
+      }
+      recalculateEditModalSummary();
+    }
+
+    function recalculateEditModalSummary() {
+      const activity = document.getElementById('editActivitySelect').value;
+      const tariff = PRICES[activity];
+      let singleQty = 0;
+      let setQty = 0;
+
+      SINGLE_ITEMS.forEach(item => {
+        const val = parseInt(document.getElementById(`edit_qty_${item.key}`)?.value, 10) || 0;
+        singleQty += Math.max(0, val);
+      });
+
+      if (activity === 'Taş Biblo Boyama') {
+        SET_ITEMS.forEach(item => {
+          const val = parseInt(document.getElementById(`edit_qty_${item.key}`)?.value, 10) || 0;
+          setQty += Math.max(0, val);
+        });
+      }
+
+      const totalQty = singleQty + setQty;
+      const totalAmount = (singleQty * tariff.single) + (setQty * tariff.set);
+
+      document.getElementById('editSummaryTotalQty').textContent = `${totalQty} adet (${singleQty} tekli, ${setQty} set)`;
+      document.getElementById('editSummaryTotalAmount').textContent = formatCurrency(totalAmount);
+    }
+
+    function handleSaveEditedOrder(e) {
+      e.preventDefault();
+      const id = document.getElementById('editOrderIdInput').value;
+      const idx = orders.findIndex(o => o.id === id);
+      if (idx === -1) return;
+
+      const activityType = document.getElementById('editActivitySelect').value;
+      const schoolName = normalizeSchoolName(document.getElementById('editSchoolInput').value);
+      const className = normalizeClassName(document.getElementById('editClassInput').value);
+      const eventDate = document.getElementById('editDateInput').value;
+
+      if (!schoolName || !className || !eventDate) {
+        showToast('Okul Adı, Sınıf/Şube ve Tarih alanları boş bırakılamaz.', 'error');
+        return;
+      }
+
+      const singleCounts = {};
+      let singleQty = 0;
+      SINGLE_ITEMS.forEach(item => {
+        const val = Math.max(0, parseInt(document.getElementById(`edit_qty_${item.key}`)?.value, 10) || 0);
+        singleCounts[item.key] = val;
+        singleQty += val;
+      });
+
+      const setCounts = {};
+      let setQty = 0;
+      if (activityType === 'Taş Biblo Boyama') {
+        SET_ITEMS.forEach(item => {
+          const val = Math.max(0, parseInt(document.getElementById(`edit_qty_${item.key}`)?.value, 10) || 0);
+          setCounts[item.key] = val;
+          setQty += val;
+        });
+      } else {
+        SET_ITEMS.forEach(item => { setCounts[item.key] = 0; });
+      }
+
+      if (singleQty + setQty === 0) {
+        showToast('Siparişte en az 1 adet ürün bulunmalıdır.', 'error');
+        return;
+      }
+
+      const tariff = PRICES[activityType];
+      const singleAmount = singleQty * tariff.single;
+      const setAmount = setQty * tariff.set;
+      const totalAmount = singleAmount + setAmount;
+
+      orders[idx] = {
+        ...orders[idx],
+        activityType,
+        schoolName,
+        className,
+        eventDate,
+        singleCounts,
+        setCounts,
+        singleQty,
+        setQty,
+        totalQty: singleQty + setQty,
+        singleAmount,
+        setAmount,
+        totalAmount,
+        updatedAt: Date.now()
+      };
+
+      saveOrdersAndSync(orders[idx]);
+      renderAll();
+      closeEditOrderModal();
+      showToast(`${schoolName} (${className}) siparişi güncellendi!`);
     }
 
     // Yerel Depolama, Firebase Firestore Bulut & Google E-Tablo Senkronizasyonu
@@ -1826,6 +2094,7 @@
                 <td class="px-4 py-3 text-right font-extrabold text-[#6B4226]">${formatCurrency(o.totalAmount)}</td>
                 <td class="px-4 py-3 text-center no-print">
                   <div class="inline-flex items-center gap-1.5">
+                    <button type="button" onclick="openEditOrderModal('${o.id}')" class="px-2.5 py-1 rounded-lg bg-[#EBF8FE] text-[#6B4226] border border-[#8FD9FB] text-xs font-bold hover:bg-[#d8f1fd] transition">✏️ Düzenle</button>
                     <button type="button" onclick="markOrderPaid('${o.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition">Ödendi</button>
                     <button type="button" onclick="deleteOrder('${o.id}')" class="px-2 py-1 rounded-lg bg-red-50 text-red-600 border border-red-200 text-xs font-bold hover:bg-red-100 transition">Sil</button>
                   </div>
