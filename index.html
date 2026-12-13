@@ -82,8 +82,22 @@
           onclick="openAdminLoginModal()"
           class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#6B4226] text-[#F9F6EE] hover:bg-[#56341D] shadow-sm transition"
         >
-          <span>🔒 Yönetim Paneli</span>
+          <span>🔒 Yönetim / Ekip Girişi</span>
         </button>
+
+        <!-- Sadece Pazarlama Ekibi Girişinde Açılan Üst Bilgi Çubuğu -->
+        <div id="marketerHeaderControls" class="hidden flex-wrap items-center gap-2">
+          <span id="marketerBadgeName" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-[#EBF8FE] border border-[#8FD9FB] text-[#6B4226]">
+            <span>🤝 Pazarlama Ekibi</span>
+          </span>
+          <button
+            type="button"
+            onclick="logoutAdmin()"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#6B4226]/10 text-[#6B4226] hover:bg-[#6B4226]/20 transition"
+          >
+            <span>Çıkış Yap</span>
+          </button>
+        </div>
 
         <!-- Sadece Yetkili Girişi Yapıldığında Açılan Admin Araçları -->
         <div id="adminHeaderControls" class="hidden flex-wrap items-center gap-2">
@@ -151,6 +165,14 @@
       </button>
       <button
         type="button"
+        id="tabBtn-marketers"
+        onclick="switchTab('marketers')"
+        class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-[#6B4226] border border-[#6B4226]/20 hover:bg-[#FAF8F5] transition"
+      >
+        🤝 Pazarlama Ekipleri <span id="badgeMarketersCount" class="ml-1 px-2 py-0.5 rounded-full text-xs bg-[#EBF8FE] text-[#6B4226]">0</span>
+      </button>
+      <button
+        type="button"
         id="tabBtn-archive"
         onclick="switchTab('archive')"
         class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-[#6B4226] border border-[#6B4226]/20 hover:bg-[#FAF8F5] transition"
@@ -158,6 +180,74 @@
         Arşiv (Ödendi) <span id="badgeArchiveClasses" class="ml-1 px-2 py-0.5 rounded-full text-xs bg-emerald-100 text-emerald-800">0</span>
       </button>
     </nav>
+
+    <!-- PAZARLAMA EKİBİ ÖZEL PANELİ (Sadece Pazarlamacı Kendi Şifresiyle Girdiğinde Görünür) -->
+    <section id="marketerDashboardSection" class="hidden space-y-5 no-print">
+      <div class="bg-white rounded-2xl p-5 border-2 border-[#8FD9FB] shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#6B4226]/10 pb-4">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-md bg-[#EBF8FE] text-[#6B4226] text-[11px] font-extrabold uppercase">Pazarlama Ekibi Takip Paneli</span>
+            <h2 id="mktDashTitle" class="text-lg font-extrabold text-[#6B4226] mt-1">Ekip Özeti</h2>
+            <p class="text-xs text-[#6B4226]/70">Öğretmenlere referans kodunuzu iletin; kodunuzla girilen tüm siparişler ve komisyonunuz otomatik hesaplanır.</p>
+          </div>
+
+          <div class="flex items-center gap-2 bg-[#FAF8F5] px-4 py-2.5 rounded-xl border border-[#6B4226]/20">
+            <div>
+              <div class="text-[10px] font-bold uppercase text-[#6B4226]/65">Öğretmen Referans Kodunuz</div>
+              <div id="mktDashCodeText" class="text-base font-extrabold text-[#6B4226] tracking-wider">-</div>
+            </div>
+            <button type="button" onclick="copyMarketerCode()" class="ml-2 px-3 py-1.5 rounded-lg bg-[#6B4226] text-[#F9F6EE] text-xs font-bold hover:bg-[#56341D] transition">
+              📋 Kodu Kopyala
+            </button>
+          </div>
+        </div>
+
+        <!-- Pazarlamacı KPI Kartları -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="bg-[#FAF8F5] rounded-xl p-4 border border-[#6B4226]/15">
+            <div class="text-[11px] font-bold uppercase text-[#6B4226]/70">Getirilen Okul / Sınıf</div>
+            <div id="mktKpiSchools" class="text-2xl font-extrabold text-[#6B4226] mt-1">0 / 0</div>
+            <div class="text-[11px] text-[#6B4226]/65 mt-0.5">Okul ve şube sayısı</div>
+          </div>
+          <div class="bg-[#FAF8F5] rounded-xl p-4 border border-[#6B4226]/15">
+            <div class="text-[11px] font-bold uppercase text-[#6B4226]/70">Toplam Ürün Adedi</div>
+            <div id="mktKpiItems" class="text-2xl font-extrabold text-[#6B4226] mt-1">0 adet</div>
+            <div id="mktKpiRateNote" class="text-[11px] text-[#6B4226]/65 mt-0.5">Ürün başı: 20 ₺</div>
+          </div>
+          <div class="bg-emerald-600 rounded-xl p-4 text-white shadow-xs">
+            <div class="text-[11px] font-bold uppercase text-emerald-100">Güncel Komisyon Alacağı</div>
+            <div id="mktKpiPendingComm" class="text-2xl font-extrabold mt-1">0 ₺</div>
+            <div class="text-[11px] text-emerald-100 mt-0.5">Ödeme bekleyen hak ediş</div>
+          </div>
+          <div class="bg-[#6B4226] rounded-xl p-4 text-[#F9F6EE] shadow-xs">
+            <div class="text-[11px] font-bold uppercase text-[#8FD9FB]">Ödenen Toplam Komisyon</div>
+            <div id="mktKpiPaidComm" class="text-2xl font-extrabold mt-1">0 ₺</div>
+            <div class="text-[11px] text-[#F9F6EE]/80 mt-0.5">Bugüne kadar tahsil edilen</div>
+          </div>
+        </div>
+
+        <!-- Pazarlamacıya Ait Siparişler Tablosu -->
+        <div class="overflow-x-auto pt-2">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[#6B4226]/15 text-[11px] uppercase text-[#6B4226]/70">
+                <th class="px-3 py-2.5">Tarih</th>
+                <th class="px-3 py-2.5">Okul Adı</th>
+                <th class="px-3 py-2.5">Sınıf</th>
+                <th class="px-3 py-2.5">Etkinlik</th>
+                <th class="px-3 py-2.5 text-right">Ürün Adedi</th>
+                <th class="px-3 py-2.5 text-right">Komisyonunuz</th>
+                <th class="px-3 py-2.5 text-center">Durum</th>
+              </tr>
+            </thead>
+            <tbody id="marketerOrdersTableBody" class="divide-y divide-[#6B4226]/10 text-xs sm:text-sm"></tbody>
+          </table>
+          <div id="emptyMarketerOrders" class="hidden py-8 text-center text-xs text-[#6B4226]/65">
+            Henüz referans kodunuzla girilmiş bir okul siparişi bulunmuyor. Aşağıdaki sipariş formundan kodunuzla yeni sipariş girebilir veya kodunuzu öğretmenlerle paylaşabilirsiniz.
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- Üst Özet KPI Kartları (Sadece Yetkili Girişinde Görünür) -->
     <section id="adminKpiSection" class="hidden grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 no-print">
@@ -233,19 +323,7 @@
                 </div>
               </button>
             </div>
-          </div>
-
-          <!-- Adım 2: Okul, Sınıf ve Etkinlik Tarihi -->
-          <div class="bg-white rounded-2xl p-5 border border-[#6B4226]/15 shadow-sm">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-              <div class="flex items-center gap-2.5">
-                <span class="w-7 h-7 rounded-lg bg-[#6B4226] text-[#F9F6EE] font-extrabold text-xs flex items-center justify-center">2</span>
-                <h2 class="text-base font-extrabold text-[#6B4226]">Okul, Sınıf ve Etkinlik Tarihi</h2>
-              </div>
-              <span class="text-xs text-[#6B4226]/65">Boşluk &amp; noktalı harfler otomatik düzeltilir</span>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <div>
                 <label class="block text-xs font-bold text-[#6B4226] mb-1.5">Okul Adı *</label>
                 <input
@@ -285,6 +363,18 @@
                   class="w-full px-3.5 py-2.5 rounded-xl border border-[#6B4226]/25 bg-[#FAF8F5] text-sm font-medium focus:outline-none focus:border-[#8FD9FB] focus:bg-white transition"
                 />
                 <div class="mt-1.5 text-[11px] text-[#6B4226]/70">Okul etkinlik günü</div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-[#6B4226] mb-1.5">Ekip Referans Kodu <span class="font-normal text-[#6B4226]/60">(Varsa)</span></label>
+                <input
+                  type="text"
+                  id="referralCodeInput"
+                  oninput="handleReferralCodeInput()"
+                  placeholder="Örn: IST34"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-[#6B4226]/25 bg-[#FAF8F5] text-sm font-bold uppercase focus:outline-none focus:border-[#8FD9FB] focus:bg-white transition"
+                />
+                <div id="referralCodeFeedback" class="mt-1.5 text-[11px] text-[#6B4226]/70">Pazarlama ekibi verdiyse giriniz</div>
               </div>
             </div>
           </div>
@@ -412,6 +502,7 @@
                 <th class="px-4 py-3">Tarih</th>
                 <th class="px-4 py-3">Okul Adı</th>
                 <th class="px-4 py-3">Sınıf</th>
+                <th class="px-4 py-3">Ekip / Kaynak</th>
                 <th class="px-4 py-3">Etkinlik</th>
                 <th class="px-4 py-3">Model Dökümü</th>
                 <th class="px-4 py-3 text-right">Adet</th>
@@ -458,6 +549,26 @@
       <div id="schoolSummaryContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       <div id="emptySchoolSummary" class="hidden bg-white rounded-2xl p-10 border border-[#6B4226]/15 text-center text-xs text-[#6B4226]/65">
         Aktif okul siparişi bulunmuyor.
+      </div>
+    </section>
+
+    <!-- 3.5 SEKME: PAZARLAMA EKİPLERİ & KOMİSYON YÖNETİMİ (Sadece Yönetici Görür) -->
+    <section id="view-marketers" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl p-5 border border-[#6B4226]/15 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#6B4226]/10 pb-4">
+          <div>
+            <h2 class="text-base font-extrabold text-[#6B4226]">🤝 Pazarlama Ekipleri &amp; Komisyon Takibi</h2>
+            <p class="text-xs text-[#6B4226]/70">Şehir/pazarlama ekiplerine özel giriş şifresi ve öğretmen referans kodu tanımlayın; ürün başı komisyon hak edişlerini canlı takip edin.</p>
+          </div>
+          <button type="button" onclick="openMarketerFormModal()" class="px-4 py-2.5 rounded-xl bg-[#6B4226] text-[#F9F6EE] text-xs font-extrabold hover:bg-[#56341D] shadow-xs transition">
+            + Yeni Pazarlama Ekibi Ekle
+          </button>
+        </div>
+
+        <div id="marketersCardsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        <div id="emptyMarketersState" class="hidden py-10 text-center text-xs text-[#6B4226]/65">
+          Henüz tanımlanmış bir pazarlama ekibi bulunmuyor. Sağ üstteki "+ Yeni Pazarlama Ekibi Ekle" butonundan İstanbul veya diğer şehir ekiplerinizi ekleyebilirsiniz.
+        </div>
       </div>
     </section>
 
@@ -681,13 +792,13 @@
   <div id="adminLoginModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-sm w-full p-6 border border-[#6B4226]/20 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="text-base font-extrabold text-[#6B4226]">🔒 Yönetim Paneli Girişi</h3>
+        <h3 class="text-base font-extrabold text-[#6B4226]">🔒 Yönetim / Pazarlama Ekibi Girişi</h3>
         <button type="button" onclick="closeAdminLoginModal()" class="text-[#6B4226]/60 hover:text-[#6B4226] font-bold">✕</button>
       </div>
-      <p class="text-xs text-[#6B4226]/75">Tüm okul siparişlerini, tahsilat ve arşiv tablolarını görüntülemek için yetkili bilgilerinizi girin.</p>
+      <p class="text-xs text-[#6B4226]/75">Yönetim paneli veya pazarlama ekibi sayfasını açmak için kayıtlı kullanıcı adınızı ve şifrenizi girin.</p>
       <form onsubmit="handleAdminLogin(event)" class="space-y-3">
         <div>
-          <label class="block text-xs font-bold text-[#6B4226] mb-1">Yetkili Adı</label>
+          <label class="block text-xs font-bold text-[#6B4226] mb-1">Kullanıcı / Yetkili Adı</label>
           <input type="text" id="adminUsernameInput" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#6B4226]/25 bg-[#FAF8F5] text-sm focus:outline-none focus:border-[#8FD9FB]" />
         </div>
         <div>
@@ -695,11 +806,52 @@
           <input type="password" id="adminPasswordInput" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#6B4226]/25 bg-[#FAF8F5] text-sm focus:outline-none focus:border-[#8FD9FB]" />
         </div>
         <div id="adminLoginError" class="hidden text-xs font-bold text-red-600 bg-red-50 p-2.5 rounded-xl border border-red-200">
-          Yetkili adı veya şifre hatalı!
+          Kullanıcı adı veya şifre hatalı!
         </div>
         <button type="submit" class="w-full py-3 rounded-xl bg-[#6B4226] text-[#F9F6EE] font-extrabold text-sm hover:bg-[#56341D] transition">
           Giriş Yap
         </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Yeni Pazarlama Ekibi Ekleme / Düzenleme Modalı -->
+  <div id="marketerFormModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 border border-[#6B4226]/20 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="marketerModalTitle" class="text-base font-extrabold text-[#6B4226]">🤝 Yeni Pazarlama Ekibi Tanımla</h3>
+        <button type="button" onclick="closeMarketerFormModal()" class="text-[#6B4226]/60 hover:text-[#6B4226] font-bold">✕</button>
+      </div>
+      <form onsubmit="handleSaveMarketer(event)" class="space-y-3">
+        <input type="hidden" id="mktEditIdInput" />
+        <div>
+          <label class="block text-xs font-bold text-[#6B4226] mb-1">Ekip / Şehir Adı *</label>
+          <input type="text" id="mktNameInput" placeholder="Örn: İstanbul Pazarlama Ekibi" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#6B4226]/25 bg-[#FAF8F5] text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-[#6B4226] mb-1">Referans Kodu *</label>
+            <input type="text" id="mktCodeInput" placeholder="Örn: IST34" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#6B4226]/25 bg-[#FAF8F5] text-sm font-bold uppercase" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#6B4226] mb-1">Ürün Başı Komisyon (₺) *</label>
+            <input type="number" id="mktRateInput" min="0" value="20" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#6B4226]/25 bg-[#FAF8F5] text-sm font-bold" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-[#6B4226] mb-1">Giriş Kullanıcı Adı *</label>
+            <input type="text" id="mktUserInput" placeholder="Örn: istanbul" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#6B4226]/25 bg-[#FAF8F5] text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#6B4226] mb-1">Giriş Şifresi *</label>
+            <input type="text" id="mktPassInput" placeholder="Örn: ist3434" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#6B4226]/25 bg-[#FAF8F5] text-sm" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeMarketerFormModal()" class="px-4 py-2 rounded-xl border border-[#6B4226]/20 text-xs font-bold">Vazgeç</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-[#6B4226] text-[#F9F6EE] text-xs font-bold hover:bg-[#56341D]">Ekibi Kaydet</button>
+        </div>
       </form>
     </div>
   </div>
@@ -760,7 +912,7 @@
         <input type="hidden" id="editOrderIdInput" />
 
         <!-- Temel Bilgiler -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           <div>
             <label class="block text-xs font-bold text-[#6B4226] mb-1">Etkinlik Türü *</label>
             <select id="editActivitySelect" onchange="handleEditActivityChange()" class="w-full px-3 py-2 rounded-xl border border-[#6B4226]/25 bg-[#FAF8F5] text-xs font-bold text-[#6B4226]">
@@ -779,6 +931,10 @@
           <div>
             <label class="block text-xs font-bold text-[#6B4226] mb-1">Etkinlik Tarihi *</label>
             <input type="date" id="editDateInput" required class="w-full px-3 py-2 rounded-xl border border-[#6B4226]/25 bg-[#FAF8F5] text-xs font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#6B4226] mb-1">Ekip Kodu</label>
+            <input type="text" id="editReferralCodeInput" placeholder="Örn: IST34" class="w-full px-3 py-2 rounded-xl border border-[#6B4226]/25 bg-[#FAF8F5] text-xs font-bold uppercase" />
           </div>
         </div>
 
@@ -833,7 +989,9 @@
     const ADMIN_AUTH_USER = 'uğur tunç';
     const ADMIN_AUTH_PASS = 'uurtunc3711';
     const ADMIN_SESSION_KEY = 'molde_atolye_admin_session_v1';
+    const MARKETER_SESSION_KEY = 'molde_atolye_marketer_session_v1';
     let isAdminAuthenticated = false;
+    let activeMarketerUser = null;
 
     // Firebase Bulut Veritabanı Yapılandırması (molde-atolye)
     const firebaseConfig = {
@@ -849,9 +1007,12 @@
     let isCloudConnected = false;
     const FIRESTORE_COLLECTION = 'molde_orders';
     const GALLERY_COLLECTION = 'molde_gallery';
+    const MARKETERS_COLLECTION = 'molde_marketers';
     const GALLERY_STORAGE_KEY = 'molde_atolye_gallery_v1';
+    const MARKETERS_STORAGE_KEY = 'molde_atolye_marketers_v1';
 
-    // Varsayılan Örnek Hatıra Galerisi Kayıtları (Yönetici yeni ekledikçe güncellenir)
+    let marketers = [];
+
     const DEFAULT_GALLERY_ITEMS = [
       {
         id: 'GAL-1',
@@ -1198,6 +1359,7 @@
       const rawSchool = document.getElementById('schoolNameInput')?.value || '';
       const rawClass = document.getElementById('classNameInput')?.value || '';
       const eventDate = document.getElementById('eventDateInput')?.value || '';
+      const rawRefCode = (document.getElementById('referralCodeInput')?.value || '').trim().toLocaleUpperCase('tr-TR');
 
       const normSchool = normalizeSchoolName(rawSchool);
       const className = normalizeClassName(rawClass);
@@ -1209,6 +1371,10 @@
 
       document.getElementById('schoolNameInput').value = normSchool;
       document.getElementById('classNameInput').value = className;
+
+      const matchedMarketer = rawRefCode
+        ? marketers.find(m => (m.code || '').toLocaleUpperCase('tr-TR') === rawRefCode)
+        : null;
 
       const singleCounts = {};
       let singleQty = 0;
@@ -1230,7 +1396,8 @@
         SET_ITEMS.forEach(item => { setCounts[item.key] = 0; });
       }
 
-      if (singleQty + setQty === 0) {
+      const totalQty = singleQty + setQty;
+      if (totalQty === 0) {
         showToast('En az 1 adet ürün veya set seçmelisiniz.', 'error');
         return;
       }
@@ -1240,6 +1407,9 @@
       const setAmount = setQty * tariff.set;
       const totalAmount = singleAmount + setAmount;
 
+      const commissionRate = matchedMarketer ? Number(matchedMarketer.commissionPerItem || 20) : 0;
+      const commissionAmount = matchedMarketer ? totalQty * commissionRate : 0;
+
       const newOrder = {
         id: 'ORD-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
         timestamp: Date.now(),
@@ -1247,11 +1417,17 @@
         schoolName: normSchool,
         className: className,
         eventDate: eventDate,
+        referralCode: rawRefCode || '',
+        marketerId: matchedMarketer ? matchedMarketer.id : '',
+        marketerName: matchedMarketer ? matchedMarketer.name : '',
+        commissionRate,
+        commissionAmount,
+        commissionPaid: false,
         singleCounts,
         setCounts,
         singleQty,
         setQty,
-        totalQty: singleQty + setQty,
+        totalQty,
         singleAmount,
         setAmount,
         totalAmount,
@@ -1267,7 +1443,8 @@
         const banner = document.getElementById('teacherSubmitBanner');
         const detail = document.getElementById('teacherSubmitDetail');
         if (banner && detail) {
-          detail.textContent = `${normSchool} (${className}) için ${newOrder.totalQty} adet ürün (${formatCurrency(totalAmount)}) siparişi kaydedildi. Aynı okulun başka şubesi varsa aşağıdan devam edebilirsiniz.`;
+          const teamNote = matchedMarketer ? ` (${matchedMarketer.name} referansıyla)` : '';
+          detail.textContent = `${normSchool} (${className}) için ${newOrder.totalQty} adet ürün (${formatCurrency(totalAmount)}) siparişi kaydedildi${teamNote}. Aynı okulun başka şubesi varsa aşağıdan devam edebilirsiniz.`;
           banner.classList.remove('hidden');
         }
       }
@@ -1330,6 +1507,7 @@
       document.getElementById('editSchoolInput').value = order.schoolName || '';
       document.getElementById('editClassInput').value = order.className || '';
       document.getElementById('editDateInput').value = order.eventDate || getTodayIsoDate();
+      document.getElementById('editReferralCodeInput').value = order.referralCode || '';
 
       const singleGrid = document.getElementById('editSingleProductsGrid');
       const setGrid = document.getElementById('editSetProductsGrid');
@@ -1452,11 +1630,16 @@
       const schoolName = normalizeSchoolName(document.getElementById('editSchoolInput').value);
       const className = normalizeClassName(document.getElementById('editClassInput').value);
       const eventDate = document.getElementById('editDateInput').value;
+      const rawRefCode = (document.getElementById('editReferralCodeInput').value || '').trim().toLocaleUpperCase('tr-TR');
 
       if (!schoolName || !className || !eventDate) {
         showToast('Okul Adı, Sınıf/Şube ve Tarih alanları boş bırakılamaz.', 'error');
         return;
       }
+
+      const matchedMarketer = rawRefCode
+        ? marketers.find(m => (m.code || '').toLocaleUpperCase('tr-TR') === rawRefCode)
+        : null;
 
       const singleCounts = {};
       let singleQty = 0;
@@ -1478,7 +1661,8 @@
         SET_ITEMS.forEach(item => { setCounts[item.key] = 0; });
       }
 
-      if (singleQty + setQty === 0) {
+      const totalQty = singleQty + setQty;
+      if (totalQty === 0) {
         showToast('Siparişte en az 1 adet ürün bulunmalıdır.', 'error');
         return;
       }
@@ -1488,17 +1672,25 @@
       const setAmount = setQty * tariff.set;
       const totalAmount = singleAmount + setAmount;
 
+      const commissionRate = matchedMarketer ? Number(matchedMarketer.commissionPerItem || 20) : 0;
+      const commissionAmount = matchedMarketer ? totalQty * commissionRate : 0;
+
       orders[idx] = {
         ...orders[idx],
         activityType,
         schoolName,
         className,
         eventDate,
+        referralCode: rawRefCode || '',
+        marketerId: matchedMarketer ? matchedMarketer.id : '',
+        marketerName: matchedMarketer ? matchedMarketer.name : '',
+        commissionRate,
+        commissionAmount,
         singleCounts,
         setCounts,
         singleQty,
         setQty,
-        totalQty: singleQty + setQty,
+        totalQty,
         singleAmount,
         setAmount,
         totalAmount,
@@ -1625,14 +1817,20 @@
     function applyRoleState() {
       const loginBtn = document.getElementById('btnOpenAdminLogin');
       const adminHeader = document.getElementById('adminHeaderControls');
+      const marketerHeader = document.getElementById('marketerHeaderControls');
+      const marketerBadge = document.getElementById('marketerBadgeName');
+      const marketerDash = document.getElementById('marketerDashboardSection');
       const kpiSection = document.getElementById('adminKpiSection');
       const navTabs = document.getElementById('adminNavTabs');
       const tabEntryBtn = document.getElementById('tabBtn-entry');
       const schoolHint = document.getElementById('schoolMemoryHint');
       const addGalleryBtn = document.getElementById('btnOpenAddGalleryModal');
+      const refInput = document.getElementById('referralCodeInput');
 
       if (isAdminAuthenticated) {
         if (loginBtn) loginBtn.classList.add('hidden');
+        if (marketerHeader) marketerHeader.classList.add('hidden');
+        if (marketerDash) marketerDash.classList.add('hidden');
         if (adminHeader) {
           adminHeader.classList.remove('hidden');
           adminHeader.classList.add('flex');
@@ -1648,12 +1846,36 @@
           addGalleryBtn.classList.remove('hidden');
           addGalleryBtn.classList.add('inline-flex');
         }
+      } else if (activeMarketerUser) {
+        if (loginBtn) loginBtn.classList.add('hidden');
+        if (adminHeader) adminHeader.classList.add('hidden');
+        if (kpiSection) kpiSection.classList.add('hidden');
+        if (navTabs) navTabs.classList.add('hidden');
+        if (addGalleryBtn) addGalleryBtn.classList.add('hidden');
+
+        if (marketerHeader) {
+          marketerHeader.classList.remove('hidden');
+          marketerHeader.classList.add('flex');
+        }
+        if (marketerBadge) marketerBadge.textContent = `🤝 ${activeMarketerUser.name} (${activeMarketerUser.code})`;
+        if (marketerDash) marketerDash.classList.remove('hidden');
+        if (refInput) {
+          refInput.value = activeMarketerUser.code;
+          handleReferralCodeInput();
+        }
+        switchTab('entry');
+        renderMarketerDashboard();
       } else {
         if (loginBtn) loginBtn.classList.remove('hidden');
         if (adminHeader) {
           adminHeader.classList.add('hidden');
           adminHeader.classList.remove('flex');
         }
+        if (marketerHeader) {
+          marketerHeader.classList.add('hidden');
+          marketerHeader.classList.remove('flex');
+        }
+        if (marketerDash) marketerDash.classList.add('hidden');
         if (kpiSection) kpiSection.classList.add('hidden');
         if (navTabs) {
           navTabs.classList.add('hidden');
@@ -1918,25 +2140,302 @@
 
       if (userVal === ADMIN_AUTH_USER.toLocaleLowerCase('tr-TR') && passVal === ADMIN_AUTH_PASS) {
         isAdminAuthenticated = true;
-        try { sessionStorage.setItem(ADMIN_SESSION_KEY, '1'); } catch (err) {}
+        activeMarketerUser = null;
+        try {
+          sessionStorage.setItem(ADMIN_SESSION_KEY, '1');
+          sessionStorage.removeItem(MARKETER_SESSION_KEY);
+        } catch (err) {}
         closeAdminLoginModal();
         applyRoleState();
         renderAll();
         showToast('Hoş geldiniz, Yönetim Paneli açıldı.');
-      } else {
-        if (errBox) errBox.classList.remove('hidden');
+        return;
       }
+
+      const foundMarketer = marketers.find(
+        m => (m.username || '').trim().toLocaleLowerCase('tr-TR') === userVal && (m.password || '').trim() === passVal
+      );
+
+      if (foundMarketer) {
+        isAdminAuthenticated = false;
+        activeMarketerUser = foundMarketer;
+        try {
+          sessionStorage.setItem(MARKETER_SESSION_KEY, foundMarketer.id);
+          sessionStorage.removeItem(ADMIN_SESSION_KEY);
+        } catch (err) {}
+        closeAdminLoginModal();
+        applyRoleState();
+        showToast(`Hoş geldiniz, ${foundMarketer.name} paneli açıldı.`);
+        return;
+      }
+
+      if (errBox) errBox.classList.remove('hidden');
     }
 
     function logoutAdmin() {
       isAdminAuthenticated = false;
-      try { sessionStorage.removeItem(ADMIN_SESSION_KEY); } catch (err) {}
+      activeMarketerUser = null;
+      try {
+        sessionStorage.removeItem(ADMIN_SESSION_KEY);
+        sessionStorage.removeItem(MARKETER_SESSION_KEY);
+      } catch (err) {}
+      const refInput = document.getElementById('referralCodeInput');
+      if (refInput) {
+        refInput.value = '';
+        handleReferralCodeInput();
+      }
       applyRoleState();
-      showToast('Yönetim panelinden çıkış yapıldı.');
+      showToast('Oturum kapatıldı.');
+    }
+
+    // --- PAZARLAMA EKİPLERİ & KOMİSYON YÖNETİMİ FONKSİYONLARI ---
+    function loadMarketersFromStorage() {
+      try {
+        const raw = localStorage.getItem(MARKETERS_STORAGE_KEY);
+        marketers = raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        marketers = [];
+      }
+    }
+
+    function initMarketersRealtimeListener() {
+      if (!db) return;
+      db.collection(MARKETERS_COLLECTION).onSnapshot(
+        snapshot => {
+          const list = [];
+          snapshot.forEach(doc => {
+            const d = doc.data();
+            if (d && d.id) list.push(d);
+          });
+          marketers = list;
+          try { localStorage.setItem(MARKETERS_STORAGE_KEY, JSON.stringify(marketers)); } catch (e) {}
+
+          if (activeMarketerUser) {
+            const refreshed = marketers.find(m => m.id === activeMarketerUser.id);
+            if (refreshed) activeMarketerUser = refreshed;
+          }
+          handleReferralCodeInput();
+          renderAll();
+        },
+        () => {}
+      );
+    }
+
+    function handleReferralCodeInput() {
+      const inp = document.getElementById('referralCodeInput');
+      const feedback = document.getElementById('referralCodeFeedback');
+      if (!inp || !feedback) return;
+      const code = (inp.value || '').trim().toLocaleUpperCase('tr-TR');
+      if (!code) {
+        feedback.className = 'mt-1.5 text-[11px] text-[#6B4226]/70';
+        feedback.textContent = 'Pazarlama ekibi verdiyse giriniz';
+        return;
+      }
+      const match = marketers.find(m => (m.code || '').toLocaleUpperCase('tr-TR') === code);
+      if (match) {
+        feedback.className = 'mt-1.5 text-[11px] font-bold text-emerald-700';
+        feedback.textContent = `✓ ${match.name} tanımlandı`;
+      } else {
+        feedback.className = 'mt-1.5 text-[11px] font-semibold text-amber-700';
+        feedback.textContent = 'Kod kontrol ediliyor (kayıtlı değilse bireysel yazılır)';
+      }
+    }
+
+    function openMarketerFormModal(editId = '') {
+      const modal = document.getElementById('marketerFormModal');
+      const title = document.getElementById('marketerModalTitle');
+      document.getElementById('mktEditIdInput').value = '';
+      document.getElementById('mktNameInput').value = '';
+      document.getElementById('mktCodeInput').value = '';
+      document.getElementById('mktRateInput').value = 20;
+      document.getElementById('mktUserInput').value = '';
+      document.getElementById('mktPassInput').value = '';
+
+      if (editId) {
+        const m = marketers.find(x => x.id === editId);
+        if (m) {
+          title.textContent = '✏️ Pazarlama Ekibini Düzenle';
+          document.getElementById('mktEditIdInput').value = m.id;
+          document.getElementById('mktNameInput').value = m.name || '';
+          document.getElementById('mktCodeInput').value = m.code || '';
+          document.getElementById('mktRateInput').value = m.commissionPerItem ?? 20;
+          document.getElementById('mktUserInput').value = m.username || '';
+          document.getElementById('mktPassInput').value = m.password || '';
+        }
+      } else {
+        title.textContent = '🤝 Yeni Pazarlama Ekibi Tanımla';
+      }
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeMarketerFormModal() {
+      const modal = document.getElementById('marketerFormModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function handleSaveMarketer(e) {
+      e.preventDefault();
+      const editId = document.getElementById('mktEditIdInput').value;
+      const name = document.getElementById('mktNameInput').value.trim();
+      const code = document.getElementById('mktCodeInput').value.trim().toLocaleUpperCase('tr-TR');
+      const rate = Math.max(0, Number(document.getElementById('mktRateInput').value) || 0);
+      const username = document.getElementById('mktUserInput').value.trim();
+      const password = document.getElementById('mktPassInput').value.trim();
+
+      if (!name || !code || !username || !password) {
+        showToast('Lütfen tüm ekip alanlarını doldurun.', 'error');
+        return;
+      }
+
+      const duplicateCode = marketers.find(m => m.code === code && m.id !== editId);
+      if (duplicateCode) {
+        showToast(`"${code}" referans kodu zaten başka bir ekipte kullanılıyor!`, 'error');
+        return;
+      }
+
+      const duplicateUser = marketers.find(m => m.username.toLocaleLowerCase('tr-TR') === username.toLocaleLowerCase('tr-TR') && m.id !== editId);
+      if (duplicateUser) {
+        showToast(`"${username}" kullanıcı adı zaten kayıtlı!`, 'error');
+        return;
+      }
+
+      const record = {
+        id: editId || ('MKT-' + Date.now()),
+        name,
+        code,
+        commissionPerItem: rate,
+        username,
+        password,
+        updatedAt: Date.now()
+      };
+
+      if (editId) {
+        const idx = marketers.findIndex(m => m.id === editId);
+        if (idx !== -1) marketers[idx] = record;
+      } else {
+        marketers.push(record);
+      }
+
+      // Bu ekibin koduyla girilmiş mevcut siparişlerin isim/komisyon bilgilerini de senkronize et
+      orders.forEach(o => {
+        if ((o.referralCode || '').toLocaleUpperCase('tr-TR') === code) {
+          o.marketerId = record.id;
+          o.marketerName = record.name;
+          o.commissionRate = rate;
+          o.commissionAmount = Number(o.totalQty || 0) * rate;
+          saveOrdersAndSync(o);
+        }
+      });
+
+      try { localStorage.setItem(MARKETERS_STORAGE_KEY, JSON.stringify(marketers)); } catch (err) {}
+      if (db) {
+        db.collection(MARKETERS_COLLECTION).doc(record.id).set(record).catch(() => {});
+      }
+
+      closeMarketerFormModal();
+      renderAll();
+      showToast(`${name} (${code}) kaydedildi!`);
+    }
+
+    function markMarketerCommissionsPaid(marketerId) {
+      let count = 0;
+      orders.forEach(o => {
+        const belongs = o.marketerId === marketerId || (o.referralCode && marketers.find(m => m.id === marketerId)?.code === o.referralCode);
+        if (belongs && !o.commissionPaid && Number(o.commissionAmount || 0) > 0) {
+          o.commissionPaid = true;
+          o.commissionPaidAt = Date.now();
+          saveOrdersAndSync(o);
+          count++;
+        }
+      });
+      if (count > 0) {
+        renderAll();
+        showToast(`${count} siparişin komisyon ödemesi tamamlandı olarak işaretlendi.`);
+      } else {
+        showToast('Ödeme bekleyen komisyon bulunmuyor.');
+      }
+    }
+
+    function deleteMarketer(id) {
+      marketers = marketers.filter(m => m.id !== id);
+      try { localStorage.setItem(MARKETERS_STORAGE_KEY, JSON.stringify(marketers)); } catch (err) {}
+      if (db) {
+        db.collection(MARKETERS_COLLECTION).doc(id).delete().catch(() => {});
+      }
+      renderAll();
+      showToast('Pazarlama ekibi silindi.');
+    }
+
+    function copyMarketerCode() {
+      if (!activeMarketerUser?.code) return;
+      const temp = document.createElement('textarea');
+      temp.value = activeMarketerUser.code;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast(`Referans kodunuz (${activeMarketerUser.code}) kopyalandı!`);
+    }
+
+    function renderMarketerDashboard() {
+      if (!activeMarketerUser) return;
+      const code = (activeMarketerUser.code || '').toLocaleUpperCase('tr-TR');
+      const rate = Number(activeMarketerUser.commissionPerItem || 20);
+
+      document.getElementById('mktDashTitle').textContent = `${activeMarketerUser.name} — Sipariş ve Komisyon Özeti`;
+      document.getElementById('mktDashCodeText').textContent = code;
+      document.getElementById('mktKpiRateNote').textContent = `Ürün başı: ${formatCurrency(rate)}`;
+
+      const myOrders = orders.filter(o => o.marketerId === activeMarketerUser.id || (o.referralCode || '').toLocaleUpperCase('tr-TR') === code);
+      const uniqueSchools = new Set(myOrders.map(o => o.schoolName));
+      let totalItems = 0;
+      let pendingComm = 0;
+      let paidComm = 0;
+
+      myOrders.forEach(o => {
+        const qty = Number(o.totalQty || 0);
+        const comm = Number(o.commissionAmount || (qty * rate));
+        totalItems += qty;
+        if (o.commissionPaid) paidComm += comm;
+        else pendingComm += comm;
+      });
+
+      document.getElementById('mktKpiSchools').textContent = `${uniqueSchools.size} Okul / ${myOrders.length} Sınıf`;
+      document.getElementById('mktKpiItems').textContent = `${totalItems} adet`;
+      document.getElementById('mktKpiPendingComm').textContent = formatCurrency(pendingComm);
+      document.getElementById('mktKpiPaidComm').textContent = formatCurrency(paidComm);
+
+      const tbody = document.getElementById('marketerOrdersTableBody');
+      const emptyEl = document.getElementById('emptyMarketerOrders');
+
+      if (myOrders.length === 0) {
+        tbody.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+      } else {
+        emptyEl.classList.add('hidden');
+        tbody.innerHTML = myOrders.map(o => {
+          const qty = Number(o.totalQty || 0);
+          const comm = Number(o.commissionAmount || (qty * rate));
+          const statusBadge = o.commissionPaid
+            ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">✓ Komisyon Ödendi</span>'
+            : '<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">⏳ Ödeme Bekliyor</span>';
+          return `
+            <tr class="hover:bg-[#FAF8F5]">
+              <td class="px-3 py-2.5 text-xs">${formatDisplayDate(o.eventDate)}</td>
+              <td class="px-3 py-2.5 font-bold text-[#6B4226]">${o.schoolName}</td>
+              <td class="px-3 py-2.5 font-semibold">${o.className}</td>
+              <td class="px-3 py-2.5 text-xs">${o.activityType}</td>
+              <td class="px-3 py-2.5 text-right font-bold">${qty} adet</td>
+              <td class="px-3 py-2.5 text-right font-extrabold text-emerald-700">${formatCurrency(comm)}</td>
+              <td class="px-3 py-2.5 text-center">${statusBadge}</td>
+            </tr>
+          `;
+        }).join('');
+      }
     }
 
     function switchTab(tabName) {
-      const views = ['entry', 'classes', 'schools', 'archive'];
+      const views = ['entry', 'classes', 'schools', 'marketers', 'archive'];
       views.forEach(v => {
         const viewEl = document.getElementById(`view-${v}`);
         const btnEl = document.getElementById(`tabBtn-${v}`);
@@ -2019,8 +2518,14 @@
 
       const activeBadge = document.getElementById('badgeActiveClasses');
       const archiveBadge = document.getElementById('badgeArchiveClasses');
+      const marketersBadge = document.getElementById('badgeMarketersCount');
       if (activeBadge) activeBadge.textContent = activeOrders.length;
       if (archiveBadge) archiveBadge.textContent = archivedOrders.length;
+      if (marketersBadge) marketersBadge.textContent = marketers.length;
+
+      if (activeMarketerUser) {
+        renderMarketerDashboard();
+      }
 
       const uniqueSchools = new Set(activeOrders.map(o => o.schoolName));
       let totalSingle = 0;
@@ -2083,11 +2588,18 @@
               const q = o.setCounts?.[it.key] || 0;
               if (q > 0) parts.push(`${it.label}: <b>${q}</b>`);
             });
+            const teamBadge = o.marketerName
+              ? `<span class="inline-block px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold">🤝 ${o.marketerName} (${o.referralCode})</span><div class="text-[10px] font-bold text-emerald-700 mt-0.5">Komisyon: ${formatCurrency(o.commissionAmount)}</div>`
+              : (o.referralCode
+                ? `<span class="inline-block px-2 py-0.5 rounded-md bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-bold">Kod: ${o.referralCode}</span>`
+                : `<span class="text-xs text-gray-400">Doğrudan / Bireysel</span>`);
+
             return `
               <tr class="hover:bg-[#FAF8F5] transition">
                 <td class="px-4 py-3 font-medium text-xs">${formatDisplayDate(o.eventDate)}</td>
                 <td class="px-4 py-3 font-bold">${o.schoolName}</td>
                 <td class="px-4 py-3 font-bold text-[#6B4226]">${o.className}</td>
+                <td class="px-4 py-3">${teamBadge}</td>
                 <td class="px-4 py-3 text-xs">${o.activityType}</td>
                 <td class="px-4 py-3 text-xs text-gray-600 max-w-xs">${parts.join(', ') || '-'}</td>
                 <td class="px-4 py-3 text-right font-bold">${o.totalQty} adet</td>
@@ -2187,6 +2699,8 @@
             const dates = Array.from(new Set(list.map(x => formatDisplayDate(x.eventDate)))).join(', ');
             const activities = Array.from(new Set(list.map(x => x.activityType))).join(' / ');
             const classesList = list.map(x => `${x.className} (${x.totalQty} ad. - ${formatCurrency(x.totalAmount)})`).join(' • ');
+            const schoolMarketers = Array.from(new Set(list.map(x => x.marketerName).filter(Boolean))).join(', ');
+            const schoolCommTotal = list.reduce((acc, x) => acc + Number(x.commissionAmount || 0), 0);
 
             const singleTotals = {};
             const setTotals = {};
@@ -2216,9 +2730,10 @@
                 <div>
                   <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-[#6B4226]/10">
                     <div>
-                      <div class="flex items-center gap-2">
+                      <div class="flex flex-wrap items-center gap-2">
                         <h3 class="text-base font-extrabold text-[#6B4226]">${school}</h3>
                         <span class="px-2 py-0.5 rounded-md bg-[#FAF8F5] border border-[#6B4226]/15 text-[11px] font-bold text-[#6B4226]">📅 ${dates}</span>
+                        ${schoolMarketers ? `<span class="px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-[11px] font-bold text-emerald-800">🤝 ${schoolMarketers} (${formatCurrency(schoolCommTotal)})</span>` : ''}
                       </div>
                       <p class="text-xs text-[#6B4226]/70 mt-1">${activities} • <strong>${list.length} Şube</strong> (${sumSingle} tekli, ${sumSet} set • Toplam ${sumQty} ürün)</p>
                     </div>
@@ -2261,6 +2776,86 @@
         }
       }
 
+      // Pazarlama Ekipleri Yönetim Kartlarını Render Et
+      const mktContainer = document.getElementById('marketersCardsContainer');
+      const mktEmpty = document.getElementById('emptyMarketersState');
+      if (mktContainer && mktEmpty) {
+        if (marketers.length === 0) {
+          mktContainer.innerHTML = '';
+          mktEmpty.classList.remove('hidden');
+        } else {
+          mktEmpty.classList.add('hidden');
+          mktContainer.innerHTML = marketers.map(m => {
+            const code = (m.code || '').toLocaleUpperCase('tr-TR');
+            const rate = Number(m.commissionPerItem || 20);
+            const teamOrders = orders.filter(o => o.marketerId === m.id || (o.referralCode || '').toLocaleUpperCase('tr-TR') === code);
+            const uniqueSchools = Array.from(new Set(teamOrders.map(o => o.schoolName)));
+            let totalQty = 0;
+            let pendingComm = 0;
+            let paidComm = 0;
+
+            teamOrders.forEach(o => {
+              const q = Number(o.totalQty || 0);
+              const c = Number(o.commissionAmount || (q * rate));
+              totalQty += q;
+              if (o.commissionPaid) paidComm += c;
+              else pendingComm += c;
+            });
+
+            return `
+              <div class="bg-[#FAF8F5] rounded-2xl border border-[#6B4226]/20 p-5 flex flex-col justify-between space-y-4">
+                <div>
+                  <div class="flex items-start justify-between gap-2 pb-3 border-b border-[#6B4226]/10">
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <h3 class="text-base font-extrabold text-[#6B4226]">${m.name}</h3>
+                        <span class="px-2.5 py-0.5 rounded-md bg-[#EBF8FE] border border-[#8FD9FB] text-xs font-extrabold text-[#6B4226]">Kod: ${code}</span>
+                      </div>
+                      <p class="text-xs text-[#6B4226]/70 mt-1">Giriş: <strong>${m.username}</strong> • Şifre: <strong>${m.password}</strong> • Oran: <strong>${formatCurrency(rate)} / ürün</strong></p>
+                    </div>
+                    <div class="text-right">
+                      <div class="text-[10px] font-bold uppercase text-emerald-700">Ödenecek Komisyon</div>
+                      <div class="text-xl font-extrabold text-emerald-700">${formatCurrency(pendingComm)}</div>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-3 gap-2 mt-3 text-center">
+                    <div class="bg-white rounded-xl p-2.5 border border-[#6B4226]/10">
+                      <div class="text-[10px] font-bold text-[#6B4226]/65">Okul / Sınıf</div>
+                      <div class="text-sm font-extrabold text-[#6B4226]">${uniqueSchools.length} / ${teamOrders.length}</div>
+                    </div>
+                    <div class="bg-white rounded-xl p-2.5 border border-[#6B4226]/10">
+                      <div class="text-[10px] font-bold text-[#6B4226]/65">Toplam Ürün</div>
+                      <div class="text-sm font-extrabold text-[#6B4226]">${totalQty} ad.</div>
+                    </div>
+                    <div class="bg-white rounded-xl p-2.5 border border-[#6B4226]/10">
+                      <div class="text-[10px] font-bold text-[#6B4226]/65">Ödenen Komisyon</div>
+                      <div class="text-sm font-extrabold text-[#6B4226]">${formatCurrency(paidComm)}</div>
+                    </div>
+                  </div>
+
+                  ${uniqueSchools.length > 0 ? `
+                    <div class="mt-3 text-xs text-[#6B4226]/80 bg-white p-2.5 rounded-xl border border-[#6B4226]/10">
+                      <strong>Getirdiği Okullar:</strong> ${uniqueSchools.join(', ')}
+                    </div>
+                  ` : ''}
+                </div>
+
+                <div class="pt-3 border-t border-[#6B4226]/10 flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="openMarketerFormModal('${m.id}')" class="px-3 py-1.5 rounded-xl bg-white border border-[#6B4226]/20 text-xs font-bold text-[#6B4226] hover:bg-[#EBF8FE]">✏️ Düzenle</button>
+                    <button type="button" onclick="deleteMarketer('${m.id}')" class="px-2.5 py-1.5 rounded-xl bg-red-50 border border-red-200 text-xs font-bold text-red-600 hover:bg-red-100">Sil</button>
+                  </div>
+                  <button type="button" onclick="markMarketerCommissionsPaid('${m.id}')" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 shadow-xs transition">
+                    ✓ Komisyonu Ödendi Yap
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
       const archiveBody = document.getElementById('archiveTableBody');
       const archiveEmpty = document.getElementById('emptyArchive');
       if (archiveBody) {
@@ -2294,15 +2889,21 @@
       buildProductInputs();
       loadOrdersFromStorage();
       loadGalleryFromStorage();
+      loadMarketersFromStorage();
       const dateInput = document.getElementById('eventDateInput');
       if (dateInput) dateInput.value = getTodayIsoDate();
       isAdminAuthenticated = sessionStorage.getItem(ADMIN_SESSION_KEY) === '1';
+      const savedMktId = sessionStorage.getItem(MARKETER_SESSION_KEY);
+      if (!isAdminAuthenticated && savedMktId) {
+        activeMarketerUser = marketers.find(m => m.id === savedMktId) || null;
+      }
       updateSyncBadge();
       selectActivity('Taş Biblo Boyama');
       applyRoleState();
       renderAll();
       initCloudRealtimeListener();
       initGalleryRealtimeListener();
+      initMarketersRealtimeListener();
     });
   </script>
 </body>
