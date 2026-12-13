@@ -1,0 +1,19 @@
+{
+  "name": "Molde Atölye – Okul Etkinlik & Sipariş",
+  "short_name": "Molde Atölye",
+  "description": "Molde Atölye okul etkinlikleri taş biblo boyama, döküm sipariş ve komisyon takip sistemi.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F9F6EE",
+  "theme_color": "#6B4226",
+  "icons": [
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
