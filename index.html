@@ -6,6 +6,7 @@
   <title>Molde Atölye – Okul Etkinlik ve Sipariş Yönetim Paneli</title>
   <link rel="icon" type="image/png" href="logo.png" />
   <link rel="apple-touch-icon" href="logo.png" />
+  <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#F9F6EE" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -2904,6 +2905,10 @@
       initCloudRealtimeListener();
       initGalleryRealtimeListener();
       initMarketersRealtimeListener();
+
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      }
     });
   </script>
 </body>
