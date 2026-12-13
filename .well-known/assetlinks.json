@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.moldeatolye.twa",
+        "sha256_cert_fingerprints": ["0F:2C:AC:52:5A:E5:72:2A:51:1E:9E:E4:41:07:15:C6:85:02:9E:AC:BC:51:1A:DF:D5:D7:8F:9C:72:0F:A4:FB"]
+      }
+    }]
