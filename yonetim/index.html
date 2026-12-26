@@ -1,0 +1,3235 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><base href="/">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Molde Atölye – Okul Etkinlik ve Sipariş Yönetim Paneli</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#F9F6EE" />
+  <link rel="stylesheet" href="/yonetim/panel.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F9F6EE;
+      color: #3E2716;
+    }
+    .font-serif-brand {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    .font-script-brand {
+      font-family: 'Alex Brush', cursive;
+    }
+    input[type='number']::-webkit-inner-spin-button,
+    input[type='number']::-webkit-outer-spin-button {
+      opacity: 1;
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background-color: #FFFFFF !important;
+      }
+    }
+  </style>
+<style id="molde-design">
+/* Molde Atölye — yalnızca ekran görünümü */
+@media screen {
+:root {
+  --ink:#162e45; --quiet:#50677c; --line:#dae4ec;
+  --sea:#086e76; --wash:#e6f6f5; --paper:#fff;
+  --lift:0 4px 16px #19365006,0 1px 2px #19365005;
+}
+body.min-h-screen {background:#f2f6f9;color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+body :is(h1,h2,h3)[class*="6B4226"],body [class~="text-[#6B4226]"] {color:var(--ink)}
+body [class*="text-[#6B4226]/"] {color:var(--quiet)}
+body [class*="border-[#6B4226]/"]{border-color:var(--line)}
+body [class~="bg-[#FAF8F5]"]{background:#f5f8fb}
+body [class~="bg-[#EBF8FE]"]{background:var(--wash);color:var(--sea)}
+body [class~="bg-[#6B4226]"]{background:var(--sea);color:white}
+body button[class~="bg-[#6B4226]"]:hover{background:#085860}
+body :is(button,input,select,textarea,a):focus-visible{outline:3px solid #38a7b978;outline-offset:2px}
+body button {touch-action:manipulation}
+body :is(header>div,main,footer).max-w-7xl{max-width:1376px}
+body>header.sticky {background:white;border-bottom:1px solid var(--line);box-shadow:0 2px 10px #27405d04}
+body>header>div{padding-block:12px}
+body>header h1.uppercase{font-size:18px;letter-spacing:-.45px;text-transform:none;line-height:1.45}
+body>header h1+p{margin-top:2px;line-height:1.55}
+body>header [aria-label="Molde Atölye Logo"]{width:160px}
+body>header .border-l{padding-left:22px}
+#btnOpenAdminLogin {background:#17354c;border-radius:10px;padding:12px 17px;font-size:13px;box-shadow:none}
+#btnOpenAdminLogin:hover{background:#22526b}
+body>main.max-w-7xl{padding-top:26px}
+body>main>section#view-entry{margin-top:0}
+body>main:has(#adminNavTabs:not(.hidden),#marketerDashboardSection:not(.hidden))>section#view-entry{margin-top:22px}
+body :is(main,footer) .bg-white.rounded-2xl{box-shadow:var(--lift);border:1px solid var(--line);border-radius:18px}
+body :is(main,footer) :is(h2,h3){letter-spacing:-.42px;font-weight:750;line-height:1.4}
+body main h2.text-base, #orderForm h3{font-size:18px}
+#orderForm{gap:24px}
+#teacherSubmitBanner.hidden + #orderForm{margin-top:0}
+#adminKpiSection>div:last-child{background:#17364d;color:white}
+#orderForm .grid.gap-4:before{content:"2";display:flex;width:30px;height:30px;align-items:center;justify-content:center;border-radius:10px;background:var(--wash);color:var(--sea);font-size:14px;font-weight:750;position:absolute;top:18px}
+#orderForm .grid.gap-4{position:relative;border-top:1px solid var(--line);padding-top:64px}
+#orderForm .grid.gap-4:after{content:"Okul ve Sınıf Bilgileri";position:absolute;top:20px;left:40px;color:var(--ink);font-size:18px;line-height:26px;letter-spacing:-.42px;font-weight:750}
+#orderForm :is(.grid>div,.grid>button),#orderForm>div{min-width:0}
+#orderForm .rounded-2xl.p-5{padding:23px}
+#orderForm .w-7.h-7{width:30px;height:30px;border-radius:10px;background:var(--wash);color:var(--sea);font-size:14px;flex:none}
+#orderForm .mb-4{margin-bottom:18px;gap:10px}
+#orderForm .mb-4 p{margin-top:3px}
+#orderForm .mb-4>span:not([id]){text-align:right}
+#orderForm [id$="PriceBadge"],#summaryActivityBadge{padding:6px 11px;white-space:nowrap;font-size:12px;font-weight:650}
+#orderForm button[id^="btnActivity"]{border:1px solid #d2dfe7;border-radius:14px;padding:15px 17px;background:#fff;box-shadow:0 1px 2px #14283604}
+#orderForm button[id^="btnActivity"]:hover{border-color:#69b2b8}
+#orderForm button[id^="btnActivity"]:has([id^="check"]:not(:empty)){background:#f0faf9;border-color:#12838a;box-shadow:0 0 0 1px #12838a}
+#orderForm button[id^="btnActivity"]>div:first-child{justify-content:start;gap:10px;margin-bottom:12px}
+#orderForm button[id^="btnActivity"]>div:first-child:before{
+  content:"";width:36px;height:36px;flex:none;border-radius:11px;background:#ceefeb center/23px no-repeat;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23056d74' stroke-width='1.7' stroke-linecap='round'%3E%3Cpath d='M12 3a9 9 0 0 0 0 18c4 0-1-6 4-6 8 0 5-12-4-12Z'/%3E%3Cpath stroke-width='2.8' d='M7 13h.1M8.5 8.7h.1M13 7h.1M17 10h.1'/%3E%3C/svg%3E")
+}
+#orderForm #btnActivityDokum>div:first-child:before{background-color:#fff0de;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%23ae5b1e' fill='none' stroke-width='1.7' stroke-linejoin='round'%3E%3Cpath d='M12 2l3 6.2 7 1-5 5 1.2 7L12 18l-6.2 3.2L7 14.2l-5-5 7-1Z'/%3E%3Ccircle cx='12' cy='12' r='2.5'/%3E%3C/svg%3E")}
+#orderForm [id^="check"]{margin-left:auto;flex:none;border-color:#b8cbd6}
+#orderForm button[id^="btnActivity"] .text-sm{font-size:15px;font-weight:700;letter-spacing:-.24px}
+#orderForm button[id^="btnActivity"] .space-y-1>div{gap:6px;align-items:baseline;font-size:12.5px;line-height:1.5}
+#orderForm button[id^="btnActivity"] strong{white-space:nowrap;font-size:14px}
+#orderForm .grid.gap-4{margin-top:21px;gap:14px}
+#orderForm label{font-size:12.5px;font-weight:650;margin-bottom:7px}
+body :is(main,[id$="Modal"]) :is(input:not([type="checkbox"],[type="radio"],[type="file"]),select,textarea) {
+  border:1px solid #cfdae4;background:white;border-radius:10px;color:var(--ink);min-width:0;max-width:100%;box-shadow:0 1px 2px #20364e04
+}
+body #orderForm input:not([type="number"]){padding:10px 11px;height:44px}
+body input::placeholder{color:#8293a3}
+body #orderForm input:focus{border-color:#10898d;box-shadow:0 0 0 3px #10898d1e;outline:0}
+#orderForm .grid.gap-4 .mt-1\.5{line-height:1.5}
+#singleProductsGrid,#setProductsGrid{gap:14px}
+:is(#singleProductsGrid,#setProductsGrid)>div{background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 6px #28426806}
+:is(#singleProductsGrid,#setProductsGrid)>div:is(:hover,:focus-within){border-color:#70b7bd;box-shadow:0 5px 13px #26466512}
+:is(#singleProductsGrid,#setProductsGrid) .group>span:first-of-type{background:#14334bda;color:white;border-radius:7px;padding:4px 8px;font-size:11px;backdrop-filter:blur(5px)}
+:is(#singleProductsGrid,#setProductsGrid) .p-3>div[title]{font-size:14px;letter-spacing:-.2px;margin-bottom:10px;white-space:normal;line-height:1.35}
+:is(#singleProductsGrid,#setProductsGrid) .p-3 .flex{gap:5px}
+:is(#singleProductsGrid,#setProductsGrid,#editOrderModal) button[onclick^="step"]{width:34px;height:36px;border:1px solid #d8e3e9;background:#f5f8fa;flex:none;color:var(--ink);font-size:17px}
+:is(#singleProductsGrid,#setProductsGrid,#editOrderModal) button[onclick^="step"]:last-child{background:var(--wash);color:var(--sea);border-color:#bde0de}
+:is(#singleProductsGrid,#setProductsGrid,#editOrderModal) button[onclick^="step"]:hover{background:var(--sea);color:white}
+#orderForm input[type="number"]{height:36px;min-width:0;padding:0 2px;border-radius:8px;font-size:14px}
+#orderForm>div:last-child{border-top:4px solid var(--sea);box-shadow:0 7px 25px #1c354b0b}
+#orderForm>div:last-child>div:first-child{flex-wrap:wrap;gap:8px;padding-bottom:17px}
+#orderForm>div:last-child>div:nth-child(2)>div{gap:10px;font-size:13.5px;line-height:1.7}
+#orderForm>div:last-child>div:nth-child(2) strong{white-space:nowrap}
+#orderForm>div:last-child>div:nth-child(2)>div:nth-child(3){border-top:1px dashed var(--line);margin-top:13px;padding-top:13px}
+#orderForm>div:last-child>div:nth-child(3){border:0;border-radius:13px;background:radial-gradient(circle at 104% -65%,#2c6277 0 37%,transparent 37.4%),radial-gradient(circle at 104% -65%,#214b63 0 50%,transparent 50.4%),#17364d;padding:17px}
+#orderForm>div:last-child>div:nth-child(3) :is(div,span,strong){color:#fff;gap:10px;flex-wrap:wrap}
+#orderForm>div:last-child>div:nth-child(3)>div:first-child{font-size:13px}
+#orderForm #summaryTotalAmount{font-size:28px;letter-spacing:-1px;line-height:1.2}
+#orderForm>div:last-child>button{border-radius:11px;font-weight:650;min-height:44px}
+#orderForm>div:last-child>button[type="submit"]{font-size:15px;box-shadow:0 4px 10px #086e7624}
+#orderForm>div:last-child>button[type="button"]{background:white;font-size:13px;margin-top:10px}
+#orderForm>div:last-child>button[type="button"]:hover{background:#f3f8fa}
+#orderForm>div:last-child>p{font-size:12px;line-height:1.65}
+#adminKpiSection>div{padding:20px}
+#adminKpiSection>div.bg-white>:nth-child(2){color:var(--sea);letter-spacing:-1px;margin:7px 0}
+#adminNavTabs{padding:7px;border-radius:14px;background:#e4ecf2;border:1px solid #dce5ec;gap:5px}
+#adminNavTabs button{border:0;border-radius:10px;min-height:40px;padding:9px 15px}
+#adminNavTabs button.bg-white{background:transparent;color:#425b70}
+#adminNavTabs button.bg-white:hover{background:white}
+body main table{color:var(--ink);font-variant-numeric:tabular-nums}
+body main table thead tr, body main table thead th{background:#eaf2f7;color:#324d65}
+body main table th{font-size:12px;padding:14px;letter-spacing:.15px}
+body main table td{padding:14px;border-color:var(--line)}
+body main table tbody tr:hover{background:#f1faf9}
+body main table tbody tr{border-color:var(--line)}
+body main .overflow-x-auto{border-radius:12px}
+body div[id$="Modal"]:not(#imageLightboxModal){background:#0c213b80;backdrop-filter:blur(5px)}
+body div[id$="Modal"]>.bg-white{border-radius:20px;border-color:#d6e2ed;box-shadow:0 20px 80px #0d243839}
+body div[id$="Modal"] h3{font-size:17px;letter-spacing:-.3px}
+body #moldeMemoryGallerySection,body>footer .rounded-2xl{border-color:var(--line)}
+body>footer .rounded-2xl{box-shadow:var(--lift)}
+body>footer a:hover{border-color:#83c8c6}
+@media(min-width:1024px) {
+ #orderForm{grid-template-columns:minmax(0,1fr) clamp(340px,30%,395px)}
+ #orderForm>div:first-child{grid-column:auto}
+ #orderForm>div:last-child{top:100px}
+ #orderForm .grid.gap-4{grid-template-columns:minmax(0,1.6fr) minmax(0,.82fr) minmax(150px,1fr) minmax(0,1.1fr)}
+}
+@media(min-width:1024px) and (max-width:1199px) {
+ #orderForm .grid.gap-4{grid-template-columns:1fr 1fr}
+ #singleProductsGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #orderForm .rounded-2xl.p-5{padding:17px}
+ #orderForm button[id^="btnActivity"]{padding:12px}
+}
+@media(max-width:1199px) {
+ body>header:has(#adminHeaderControls:not(.hidden)){position:static}
+}
+@media(max-width:767px) {
+ body>header>div{padding-block:9px;gap:6px}
+ body>header [aria-label="Molde Atölye Logo"]{width:clamp(98px,36vw,145px)}
+ body>main.max-w-7xl{padding-top:15px}
+ #btnOpenAdminLogin{padding:10px;font-size:11.5px}
+ #orderForm .rounded-2xl.p-5{padding:15px;border-radius:15px}
+ #orderForm .mb-4{margin-bottom:14px;flex-wrap:wrap}
+ #orderForm .mb-4>div:first-child{gap:8px}
+ #orderForm h2.text-base{font-size:16px}
+ #orderForm button[id^="btnActivity"]{padding:12px}
+ #orderForm .grid.gap-4{grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:13px 10px}
+ #orderForm .grid.gap-4>div:is(:first-child,:last-child){grid-column:1/-1}
+ #orderForm input:not([type=number]){font-size:16px;padding-inline:8px}
+ #orderForm .grid.gap-4 input[type=date]{font-size:14px}
+ #singleProductsGrid,#setProductsGrid{gap:10px}
+ :is(#singleProductsGrid,#setProductsGrid) .p-3{padding:9px}
+ :is(#singleProductsGrid,#setProductsGrid) .p-3>div[title]{font-size:13px}
+ :is(#singleProductsGrid,#setProductsGrid) .p-3 .flex{gap:3px}
+ :is(#singleProductsGrid,#setProductsGrid) button[onclick^="step"]{width:32px;height:38px}
+ #orderForm input[type=number]{font-size:16px;height:38px}
+ #orderForm>div:first-child>div+div{margin-top:15px}
+ #orderForm{gap:15px}
+}
+@media(max-width:370px){
+ #singleProductsGrid,#setProductsGrid{grid-template-columns:minmax(0,1fr)}
+ #orderForm .grid.gap-4{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){body *{transition-duration:0s!important}}
+}
+</style>
+<style>
+#orderForm :is(#singleProductsGrid,#setProductsGrid){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:8px 12px}
+.quick-row,.quick-row label,.quick-row>div{display:flex;align-items:center;gap:6px}
+.quick-row{justify-content:space-between;padding:7px 9px}
+.quick-row label{font-size:14px;font-weight:700;line-height:1.25;cursor:pointer}
+.quick-row label span{color:var(--sea);background:var(--wash);border-radius:6px;text-align:center;min-width:24px;padding:4px 0;font-size:12px}
+.quick-row>div{gap:4px;flex:none}
+.quick-row button{border-radius:8px;font-size:18px;font-weight:700}
+.quick-row input{border:1px solid #d7e1e7;width:51px;text-align:center;font-weight:700;appearance:textfield}
+.quick-row input::-webkit-inner-spin-button,.quick-row input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+@media(max-width:390px){.quick-row{padding:6px 4px}.quick-row label{font-size:13px;gap:4px}.quick-row input{width:40px}.quick-row label span{min-width:17px}}
+</style>
+<style>
+.archiveFilters,.placeFields{display:grid;gap:12px;grid-template-columns:1fr 1fr;align-items:end;margin:14px 0}
+.archiveFilters{grid-template-columns:1fr 1fr 2fr auto}
+.archiveFilters label,.placeFields label{font-weight:700;font-size:13px;min-width:0}
+.archiveFilters select,.archiveFilters input,.placeFields select{display:block;width:100%;margin-top:5px;border:1px solid #cedce5;background:#fff;border-radius:10px;height:42px;font-size:14px;padding:6px 10px}
+.archiveFilters button,.arcTool{color:#076965;background:#e7f6f3;padding:10px 13px;border-radius:10px;font-size:13px;font-weight:700}
+#archiveStats{padding:12px 16px;background:#edf5f8;border-radius:12px;color:#24485f;font-size:14px;font-weight:700}
+#archiveCards details{border:1px solid #dbe5ec;border-radius:14px;margin-top:12px;overflow:hidden}
+#archiveCards summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto auto auto auto;gap:24px;align-items:center;padding:16px;font-size:14px;font-weight:700}
+#archiveCards summary::-webkit-details-marker{display:none}
+#archiveCards summary:after{content:'＋';color:#096963}
+#archiveCards details[open] summary:after{content:'−'}
+#archiveCards summary:hover,#archiveCards details[open] summary{background:#f6fafb}
+#archiveCards summary small{display:block;color:#577083;font-size:12px;font-weight:500;margin-top:4px}
+#archiveCards summary b{color:#047565;font-size:16px}
+#archiveCards summary strong{overflow-wrap:anywhere;font-size:16px}
+#archiveCards table{width:100%;font-size:13px;text-align:left;white-space:nowrap}
+#archiveCards :is(td,th){padding:10px 12px;border-top:1px solid #e0e9ee}
+#archiveCards td button{font-weight:700;color:#965000;padding:7px}
+#archiveCards td button+button{color:#b52d37}
+.arcTool{margin:10px 12px}
+#assignLocation{margin:auto;width:min(490px,95vw);max-height:90dvh;border:0;border-radius:18px;color:#16344b;padding:22px}
+#assignLocation::backdrop{background:#11293d88}
+#assignRows{max-height:38dvh;overflow:auto;margin:10px 0}
+#assignRows label{display:flex;gap:9px;padding:10px 0;border-top:1px solid #dbe5ec;font-size:14px}
+#assignForm input{accent-color:#096963;width:18px;height:18px}
+@media(max-width:800px){.archiveFilters{grid-template-columns:1fr 1fr}#archiveCards summary{grid-template-columns:1fr auto auto;gap:8px;padding:12px;font-size:12px}#archiveCards summary strong{grid-column:1/3}#archiveCards summary:after{grid-area:1/3}#archiveCards summary b{font-size:14px}}
+</style>
+<style>
+body.locked> :not(#adminLoginModal):not(script):not(style){display:none!important}
+body.locked #adminLoginModal{display:flex!important;background:#eaf2f6}
+body.teamOnly main>section:not(#marketerDashboardSection){display:none!important}
+body.teamOnly #adminNavTabs,body.teamOnly #adminKpiSection{display:none!important}
+</style></head>
+<body class="locked min-h-screen flex flex-col">
+
+  <!-- Üst Kurumsal Başlık Çubuğu -->
+  <a href="/" style="display:block;text-align:center;background:#165c5d;color:white;padding:7px">← Tanıtım sayfasına dön</a><header class="bg-[#F9F6EE] border-b border-[#6B4226]/15 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
+      
+      <!-- Marka Logosu (Kanatlı Molde Atölye) -->
+      <div class="flex items-center gap-3.5">
+        <div class="w-40 sm:w-44 shrink-0 select-none" aria-label="Molde Atölye Logo">
+          <svg viewBox="0 0 360 120" class="w-full h-auto overflow-visible">
+            <!-- Sol Kanat Katmanları -->
+            <g fill="#8FD9FB" opacity="0.95">
+              <path d="M128,44 C98,24 54,18 14,22 C36,34 68,42 115,50 Z" />
+              <path d="M124,52 C92,38 56,36 22,42 C44,50 74,54 114,57 Z" opacity="0.88" />
+              <path d="M122,60 C94,52 64,53 34,60 C54,65 80,66 115,64 Z" opacity="0.8" />
+              <path d="M124,68 C100,65 76,68 50,76 C68,78 90,76 118,71 Z" opacity="0.72" />
+            </g>
+            <!-- Sağ Kanat Katmanları -->
+            <g fill="#8FD9FB" opacity="0.95">
+              <path d="M232,44 C262,24 306,18 346,22 C324,34 292,42 245,50 Z" />
+              <path d="M236,52 C268,38 304,36 338,42 C316,50 286,54 246,57 Z" opacity="0.88" />
+              <path d="M238,60 C266,52 296,53 326,60 C306,65 280,66 245,64 Z" opacity="0.8" />
+              <path d="M236,68 C260,65 284,68 310,76 C292,78 270,76 242,71 Z" opacity="0.72" />
+            </g>
+            <!-- Merkez Marka Metni -->
+            <text x="180" y="66" text-anchor="middle" fill="#6B4226" class="font-serif-brand" font-size="45" font-weight="700" font-style="italic" letter-spacing="-0.5">Molde</text>
+            <text x="218" y="83" text-anchor="middle" fill="#6B4226" font-size="13" font-weight="700" letter-spacing="1.2">Atölye</text>
+            <text x="180" y="106" text-anchor="middle" fill="#6B4226" class="font-script-brand" font-size="25">Hayatını Boya</text>
+          </svg>
+        </div>
+        <div class="hidden md:block border-l border-[#6B4226]/20 pl-3.5">
+          <h1 class="text-sm font-extrabold tracking-wide text-[#6B4226] uppercase">Okul Etkinlik &amp; Sipariş Sistemi</h1>
+          <p class="text-xs text-[#6B4226]/75">Hızlı Sınıf Girişi • Otomatik Tahsilat • Atölye Döküm Özeti</p>
+        </div>
+      </div>
+
+      <!-- Sağ Üst Kontrol ve Yönetim Paneli Giriş Alanı -->
+      <div class="flex flex-wrap items-center gap-2 no-print">
+        <!-- Varsayılan (Öğretmen Görünümü) Giriş Butonu -->
+        <button
+          id="btnOpenAdminLogin"
+          type="button"
+          onclick="openAdminLoginModal()"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#6B4226] text-[#F9F6EE] hover:bg-[#56341D] shadow-sm transition"
+        >
+          <span>🔒 Yönetim / Ekip Girişi</span>
+        </button>
+
+        <!-- Sadece Pazarlama Ekibi Girişinde Açılan Üst Bilgi Çubuğu -->
+        <div id="marketerHeaderControls" class="hidden flex-wrap items-center gap-2">
+          <span id="marketerBadgeName" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-[#EBF8FE] border border-[#8FD9FB] text-[#6B4226]">
+            <span>🤝 Pazarlama Ekibi</span>
+          </span>
+          <button
+            type="button"
+            onclick="logoutAdmin()"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#6B4226]/10 text-[#6B4226] hover:bg-[#6B4226]/20 transition"
+          >
+            <span>Çıkış Yap</span>
+          </button>
+        </div>
+
+        <!-- Sadece Yetkili Girişi Yapıldığında Açılan Admin Araçları -->
+        <div id="adminHeaderControls" class="hidden flex-wrap items-center gap-2">
+          <span id="syncStatusBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-[#6B4226]/20 text-[#6B4226]">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            <span>Buluta Bağlanıyor...</span>
+          </span>
+
+          <button
+            type="button"
+            onclick="openSheetsModal()"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#EBF8FE] text-[#6B4226] border border-[#8FD9FB] hover:bg-[#d8f1fd] transition"
+          >
+            <span>🔗 E-Tablo Bağlantısı</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="openClearAllModal()"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-red-700 border border-red-200 hover:bg-red-50 transition"
+          >
+            <span>🗑 Tümünü Temizle</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="logoutAdmin()"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#6B4226]/10 text-[#6B4226] hover:bg-[#6B4226]/20 transition"
+          >
+            <span>Çıkış Yap</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Ana İçerik Alanı -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Yönetici Navigasyon Sekmeleri (Sadece Yetkili Girişinde Görünür) -->
+    <nav id="adminNavTabs" class="hidden flex-wrap items-center gap-2 border-b border-[#6B4226]/15 pb-3 no-print">
+      <button
+        type="button"
+        id="tabBtn-entry"
+        onclick="switchTab('entry')"
+        class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#6B4226] text-[#F9F6EE] shadow-sm transition"
+      >
+        + Hızlı Sipariş Girişi
+      </button>
+      <button
+        type="button"
+        id="tabBtn-classes"
+        onclick="switchTab('classes')"
+        class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-[#6B4226] border border-[#6B4226]/20 hover:bg-[#FAF8F5] transition"
+      >
+        Sınıf Sipariş Fişi <span id="badgeActiveClasses" class="ml-1 px-2 py-0.5 rounded-full text-xs bg-[#EBF8FE] text-[#6B4226]">0</span>
+      </button>
+      <button
+        type="button"
+        id="tabBtn-schools"
+        onclick="switchTab('schools')"
+        class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-[#6B4226] border border-[#6B4226]/20 hover:bg-[#FAF8F5] transition"
+      >
+        Okul Sipariş Fişi &amp; Döküm
+      </button>
+      <button
+        type="button"
+        id="tabBtn-marketers"
+        onclick="switchTab('marketers')"
+        class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-[#6B4226] border border-[#6B4226]/20 hover:bg-[#FAF8F5] transition"
+      >
+        🤝 Pazarlama Ekipleri <span id="badgeMarketersCount" class="ml-1 px-2 py-0.5 rounded-full text-xs bg-[#EBF8FE] text-[#6B4226]">0</span>
+      </button>
+      <button
+        type="button"
+        id="tabBtn-archive"
+        onclick="switchTab('archive')"
+        class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-[#6B4226] border border-[#6B4226]/20 hover:bg-[#FAF8F5] transition"
+      >
+        Okul Arşivi <span id="badgeArchiveClasses" class="ml-1 px-2 py-0.5 rounded-full text-xs bg-emerald-100 text-emerald-800">0</span>
+      </button>
+    <button id="tabBtn-requests" class="bg-white font-bold text-sm" onclick="switchTab('requests');loadRequests()">Öğretmen Talepleri</button></nav>
+
+    <!-- PAZARLAMA EKİBİ ÖZEL PANELİ (Sadece Pazarlamacı Kendi Şifresiyle Girdiğinde Görünür) -->
+    <section id="marketerDashboardSection" class="hidden space-y-5 no-print"><a id="teamRequest" href="/" class="inline-flex bg-teal-700 text-white px-4 py-2 rounded-xl">Ekip kodumla talep oluştur</a>
+      <div class="bg-white rounded-2xl p-5 border-2 border-[#8FD9FB] shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#6B4226]/10 pb-4">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-md bg-[#EBF8FE] text-[#6B4226] text-[11px] font-extrabold uppercase">Pazarlama Ekibi Takip Paneli</span>
+            <h2 id="mktDashTitle" class="text-lg font-extrabold text-[#6B4226] mt-1">Ekip Özeti</h2>
+            <p class="text-xs text-[#6B4226]/70">Öğretmenlere referans kodunuzu iletin; kodunuzla girilen tüm siparişler ve komisyonunuz otomatik hesaplanır.</p>
+          </div>
+
+          <div class="flex items-center gap-2 bg-[#FAF8F5] px-4 py-2.5 rounded-xl border border-[#6B4226]/20">
+            <div>
+              <div class="text-[10px] font-bold uppercase text-[#6B4226]/65">Öğretmen Referans Kodunuz</div>
+              <div id="mktDashCodeText" class="text-base font-extrabold text-[#6B4226] tracking-wider">-</div>
+            </div>
+            <button type="button" onclick="copyMarketerCode()" class="ml-2 px-3 py-1.5 rounded-lg bg-[#6B4226] text-[#F9F6EE] text-xs font-bold hover:bg-[#56341D] transition">
+              📋 Kodu Kopyala
+            </button>
+          </div>
+        </div>
+
+        <!-- Pazarlamacı KPI Kartları -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="bg-[#FAF8F5] rounded-xl p-4 border border-[#6B4226]/15">
+            <div class="text-[11px] font-bold uppercase text-[#6B4226]/70">Getirilen Okul / Sınıf</div>
+            <div id="mktKpiSchools" class="text-2xl font-extrabold text-[#6B4226] mt-1">0 / 0</div>
+            <div class="text-[11px] text-[#6B4226]/65 mt-0.5">Okul ve şube sayısı</div>
+          </div>
+          <div class="bg-[#FAF8F5] rounded-xl p-4 border border-[#6B4226]/15">
+            <div class="text-[11px] font-bold uppercase text-[#6B4226]/70">Toplam Ürün Adedi</div>
+            <div id="mktKpiItems" class="text-2xl font-extrabold text-[#6B4226] mt-1">0 adet</div>
+            <div id="mktKpiRateNote" class="text-[11px] text-[#6B4226]/65 mt-0.5">Ürün başı: 20 ₺</div>
+          </div>
+          <div class="bg-emerald-600 rounded-xl p-4 text-white shadow-xs">
+            <div class="text-[11px] font-bold uppercase text-emerald-100">Güncel Komisyon Alacağı</div>
+            <div id="mktKpiPendingComm" class="text-2xl font-extrabold mt-1">0 ₺</div>
+            <div class="text-[11px] text-emerald-100 mt-0.5">Ödeme bekleyen hak ediş</div>
+          </div>
+          <div class="bg-[#6B4226] rounded-xl p-4 text-[#F9F6EE] shadow-xs">
+            <div class="text-[11px] font-bold uppercase text-[#8FD9FB]">Ödenen Toplam Komisyon</div>
+            <div id="mktKpiPaidComm" class="text-2xl font-extrabold mt-1">0 ₺</div>
+            <div class="text-[11px] text-[#F9F6EE]/80 mt-0.5">Bugüne kadar tahsil edilen</div>
+          </div>
+        </div>
+
+        <!-- Pazarlamacıya Ait Siparişler Tablosu -->
+        <div class="overflow-x-auto pt-2">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[#6B4226]/15 text-[11px] uppercase text-[#6B4226]/70">
+                <th class="px-3 py-2.5">Tarih</th>
+                <th class="px-3 py-2.5">Okul Adı</th>
+                <th class="px-3 py-2.5">Sınıf</th>
+                <th class="px-3 py-2.5">Etkinlik</th>
+                <th class="px-3 py-2.5 text-right">Ürün Adedi</th>
+                <th class="px-3 py-2.5 text-right">Komisyonunuz</th>
+                <th class="px-3 py-2.5 text-center">Durum</th>
+              </tr>
+            </thead>
+            <tbody id="marketerOrdersTableBody" class="divide-y divide-[#6B4226]/10 text-xs sm:text-sm"></tbody>
+          </table>
+          <div id="emptyMarketerOrders" class="hidden py-8 text-center text-xs text-[#6B4226]/65">
+            Henüz referans kodunuzla girilmiş bir okul siparişi bulunmuyor. Aşağıdaki sipariş formundan kodunuzla yeni sipariş girebilir veya kodunuzu öğretmenlerle paylaşabilirsiniz.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Üst Özet KPI Kartları (Sadece Yetkili Girişinde Görünür) -->
+    <section id="adminKpiSection" class="hidden grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 no-print">
+      <div class="bg-white rounded-2xl p-4 border border-[#6B4226]/15 shadow-sm">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-[#6B4226]/70">Aktif Okul Sayısı</div>
+        <div id="kpiActiveSchools" class="text-2xl sm:text-3xl font-extrabold text-[#6B4226] mt-1">0</div>
+        <div class="text-xs text-[#6B4226]/65 mt-0.5">Ödemesi bekleyen okullar</div>
+      </div>
+      <div class="bg-white rounded-2xl p-4 border border-[#6B4226]/15 shadow-sm">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-[#6B4226]/70">Bekleyen Sınıf / Şube</div>
+        <div id="kpiActiveClasses" class="text-2xl sm:text-3xl font-extrabold text-[#6B4226] mt-1">0</div>
+        <div class="text-xs text-[#6B4226]/65 mt-0.5">Aktif şube siparişleri</div>
+      </div>
+      <div class="bg-white rounded-2xl p-4 border border-[#6B4226]/15 shadow-sm">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-[#6B4226]/70">Toplam Üretim Adedi</div>
+        <div id="kpiTotalItems" class="text-2xl sm:text-3xl font-extrabold text-[#6B4226] mt-1">0</div>
+        <div id="kpiItemBreakdown" class="text-xs text-[#6B4226]/65 mt-0.5">0 tekli • 0 set</div>
+      </div>
+      <div class="bg-[#6B4226] rounded-2xl p-4 text-[#F9F6EE] shadow-sm">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-[#8FD9FB]">Tahsil Edilecek Tutar</div>
+        <div id="kpiTotalRevenue" class="text-2xl sm:text-3xl font-extrabold mt-1">0 ₺</div>
+        <div class="text-xs text-[#F9F6EE]/80 mt-0.5">Aktif sınıflar genel toplamı</div>
+      </div>
+    </section>
+
+    <!-- 1. SEKME: SİPARİŞ GİRİŞ FORMU (Hem Öğretmen Hem Yönetici Görür) -->
+    <section id="view-requests" class="hidden mt-6"><button onclick="loadRequests()" class="float-right font-bold">↻ Yenile</button><h2 class="font-bold text-xl">Öğretmen Talepleri</h2><p>Onaylanan siparişler Sınıf Sipariş Fişi listesine eklenir.</p><div id="requestsList"></div>
+<details class="mt-5 text-sm"><summary class="cursor-pointer">Eski talep kayıtlarını içe aktar</summary>
+<p class="my-2">Önceki panelin özel JSON yedeğini seçin. Mevcut kayıtlar korunur ve yeni sipariş oluşturulmaz.</p>
+<input type="file" accept=".json" onchange="restoreContacts(this)"><p id="importResult" role="status"></p></details></section>
+<section id="view-entry" class="space-y-6">
+      
+      <!-- Öğretmen Sipariş Gönderim Onay Banner'ı -->
+      <div id="teacherSubmitBanner" class="hidden bg-emerald-50 border-2 border-emerald-500/40 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="text-sm font-extrabold text-emerald-900">✓ Siparişiniz Molde Atölye Sistemine Başarıyla İletildi!</div>
+          <p id="teacherSubmitDetail" class="text-xs text-emerald-800 mt-0.5"></p>
+        </div>
+        <button type="button" onclick="document.getElementById('teacherSubmitBanner').classList.add('hidden')" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition">Tamam</button>
+      </div>
+
+      <form id="orderForm" onsubmit="handleOrderSubmit(event)" class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+        
+        <!-- Sol 2 Sütun: Adım 1, 2, 3, 4 -->
+        <div class="lg:col-span-2 space-y-6">
+          
+          <!-- Adım 1: Etkinlik Seçeneği -->
+          <div class="bg-white rounded-2xl p-5 border border-[#6B4226]/15 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-lg bg-[#6B4226] text-[#F9F6EE] font-extrabold text-xs flex items-center justify-center">1</span>
+                <h2 class="text-base font-extrabold text-[#6B4226]">Etkinlik Seçeneği</h2>
+              </div>
+              <span class="text-xs text-[#6B4226]/65">Fiyat tarifesini belirler</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button type="button" id="btnActivityBoyama" onclick="selectActivity('Taş Biblo Boyama')" class="text-left p-4 rounded-xl border-2 border-[#6B4226] bg-[#FAF8F5] transition relative">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-extrabold text-sm text-[#6B4226]">Taş Biblo Boyama</span>
+                  <span id="checkBoyama" class="w-5 h-5 rounded-full bg-[#6B4226] text-white flex items-center justify-center text-xs font-bold">✓</span>
+                </div>
+                <div class="space-y-1 text-xs text-[#6B4226]/80">
+                  <div class="flex justify-between"><span>Tekli Objeler (12 çeşit):</span><strong class="text-[#6B4226]">80 ₺</strong></div>
+                  <div class="flex justify-between"><span>Dekoratif Setler (6 çeşit):</span><strong class="text-[#6B4226]">100 ₺</strong></div>
+                </div>
+              </button>
+
+              <button type="button" id="btnActivityDokum" onclick="selectActivity('Taş Biblo Döküm')" class="text-left p-4 rounded-xl border-2 border-[#6B4226]/20 bg-white hover:border-[#6B4226]/40 transition relative">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-extrabold text-sm text-[#6B4226]">Taş Biblo Döküm</span>
+                  <span id="checkDokum" class="w-5 h-5 rounded-full border border-[#6B4226]/30 flex items-center justify-center text-xs"></span>
+                </div>
+                <div class="space-y-1 text-xs text-[#6B4226]/80">
+                  <div class="flex justify-between"><span>Sabit Yıldız Mumluk + Seçili Obje:</span><strong class="text-[#6B4226]">150 ₺</strong></div>
+                  <div class="flex justify-between"><span>Dekoratif Setler:</span><span class="text-gray-500">Kapalı</span></div>
+                </div>
+              </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="placeFields col-span-full"><label>İl *<select id="quickProvince" required></select></label><label>İlçe *<select id="quickDistrict" required></select></label></div>
+          <div>
+                <label class="block text-xs font-bold text-[#6B4226] mb-1.5">Okul Adı *</label>
+                <input
+                  type="text"
+                  id="schoolNameInput"
+                  list="schoolDatalist"
+                  oninput="handleSchoolNameInput()"
+                  placeholder="Örn: Aşık Veysel İlkokulu"
+                  required
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-[#6B4226]/25 bg-[#FAF8F5] text-sm font-medium focus:outline-none focus:border-[#8FD9FB] focus:bg-white transition"
+                />
+                <datalist id="schoolDatalist"></datalist>
+                <div id="schoolMemoryHint" class="hidden mt-1.5 flex items-center gap-1.5 text-[11px] text-[#6B4226]/70">
+                  <span>Kayıt:</span>
+                  <span id="schoolQuickStatus" class="px-2 py-0.5 rounded bg-[#EBF8FE] text-[#6B4226] font-bold">Yeni Okul</span>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-[#6B4226] mb-1.5">Sınıf / Şube *</label>
+                <input
+                  type="text"
+                  id="classNameInput"
+                  placeholder="Örn: 3A, 1E"
+                  required
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-[#6B4226]/25 bg-[#FAF8F5] text-sm font-medium focus:outline-none focus:border-[#8FD9FB] focus:bg-white transition"
+                />
+                <div class="mt-1.5 text-[11px] text-[#6B4226]/70">Şube / Öğretmen</div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-[#6B4226] mb-1.5">Etkinlik Tarihi *</label>
+                <input
+                  type="date"
+                  id="eventDateInput"
+                  required
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-[#6B4226]/25 bg-[#FAF8F5] text-sm font-medium focus:outline-none focus:border-[#8FD9FB] focus:bg-white transition"
+                />
+                <div class="mt-1.5 text-[11px] text-[#6B4226]/70">Okul etkinlik günü</div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-[#6B4226] mb-1.5">Ekip Referans Kodu <span class="font-normal text-[#6B4226]/60">(Varsa)</span></label>
+                <input
+                  type="text"
+                  id="referralCodeInput"
+                  oninput="handleReferralCodeInput()"
+                  placeholder="Örn: IST34"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-[#6B4226]/25 bg-[#FAF8F5] text-sm font-bold uppercase focus:outline-none focus:border-[#8FD9FB] focus:bg-white transition"
+                />
+                <div id="referralCodeFeedback" class="mt-1.5 text-[11px] text-[#6B4226]/70">Pazarlama ekibi verdiyse giriniz</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Adım 3: Tekli Objeler (12 Model) -->
+          <div class="bg-white rounded-2xl p-5 border border-[#6B4226]/15 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-lg bg-[#6B4226] text-[#F9F6EE] font-extrabold text-xs flex items-center justify-center">3</span>
+                <div>
+                  <h2 class="text-base font-extrabold text-[#6B4226]">Tekli Objeler (12 Model)</h2>
+                  <p class="text-xs text-[#6B4226]/65">Adedi yazın veya − ve + düğmelerini kullanın.</p>
+                </div>
+              </div>
+              <span id="singleUnitPriceBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-[#EBF8FE] text-[#6B4226]">Birim: 80 ₺</span>
+            </div>
+
+            <div id="singleProductsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+          </div>
+
+          <!-- Adım 4: Dekoratif Set Ürünleri (6 Model) -->
+          <div id="setSectionCard" class="bg-white rounded-2xl p-5 border border-[#6B4226]/15 shadow-sm transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-lg bg-[#6B4226] text-[#F9F6EE] font-extrabold text-xs flex items-center justify-center">4</span>
+                <div>
+                  <h2 class="text-base font-extrabold text-[#6B4226]">Dekoratif Set Ürünleri (6 Model)</h2>
+                  <p class="text-xs text-[#6B4226]/65">Setler yalnızca boyama etkinliğinde seçilebilir.</p>
+                </div>
+              </div>
+              <span id="setUnitPriceBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-[#EBF8FE] text-[#6B4226]">Birim: 100 ₺</span>
+            </div>
+
+            <div id="dokumSetNote" class="hidden mb-3 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-900">
+              ℹ️ "Taş Biblo Döküm" etkinliğinde dekoratif set seçimi kapalıdır.
+            </div>
+
+            <div id="setProductsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+          </div>
+
+        </div>
+
+        <!-- Sağ Sütun: Canlı Sınıf Sipariş Özeti ve Gönderim -->
+        <div class="bg-white rounded-2xl p-5 border border-[#6B4226]/15 shadow-sm lg:sticky lg:top-24 space-y-4">
+          <div class="flex items-center justify-between border-b border-[#6B4226]/10 pb-3">
+            <h3 class="text-base font-extrabold text-[#6B4226]">Sınıf Sipariş Özeti</h3>
+            <span id="summaryActivityBadge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#EBF8FE] text-[#6B4226]">Taş Biblo Boyama</span>
+          </div>
+
+          <div class="space-y-2.5 text-sm">
+            <div class="flex justify-between text-[#6B4226]/80">
+              <span>Tekli Obje Adedi:</span>
+              <strong id="summarySingleQty" class="text-[#6B4226]">0 adet</strong>
+            </div>
+            <div class="flex justify-between text-[#6B4226]/80">
+              <span>Tekli Obje Tutarı:</span>
+              <strong id="summarySingleAmount" class="text-[#6B4226]">0 ₺</strong>
+            </div>
+            <div class="flex justify-between text-[#6B4226]/80">
+              <span>Dekoratif Set Adedi:</span>
+              <strong id="summarySetQty" class="text-[#6B4226]">0 adet</strong>
+            </div>
+            <div class="flex justify-between text-[#6B4226]/80">
+              <span>Dekoratif Set Tutarı:</span>
+              <strong id="summarySetAmount" class="text-[#6B4226]">0 ₺</strong>
+            </div>
+          </div>
+
+          <div class="bg-[#FAF8F5] rounded-xl p-4 border border-[#6B4226]/15 space-y-1.5">
+            <div class="flex justify-between text-xs text-[#6B4226]/75">
+              <span>Sınıf Toplam Ürün:</span>
+              <strong id="summaryTotalQty">0 adet</strong>
+            </div>
+            <div class="flex items-center justify-between pt-1">
+              <span class="text-xs font-extrabold uppercase text-[#6B4226]">Alınacak Sınıf Ücreti:</span>
+              <span id="summaryTotalAmount" class="text-2xl font-extrabold text-[#6B4226]">0 ₺</span>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            class="w-full py-3.5 px-4 rounded-xl bg-[#6B4226] text-[#F9F6EE] font-extrabold text-sm hover:bg-[#56341D] shadow-md transition flex items-center justify-center gap-2"
+          >
+            <span>✓ Siparişi Kaydet ve Gönder</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="resetFullForm()"
+            class="w-full py-2.5 px-4 rounded-xl bg-[#FAF8F5] text-[#6B4226] border border-[#6B4226]/20 font-bold text-xs hover:bg-[#F3ECE7] transition"
+          >
+            Formu Sıfırla
+          </button>
+
+          <p class="text-[11px] text-[#6B4226]/70 leading-relaxed">
+            💡 Kaydettiğinizde <strong>Okul Adı</strong> ve <strong>Etkinlik Tarihi</strong> korunur; aynı okulun diğer şubelerini hızlıca art arda girebilirsiniz.
+          </p>
+        </div>
+
+      </form>
+    </section>
+
+    <!-- 2. SEKME: SINIF SİPARİŞ FİŞİ (Sadece Yönetici Görür) -->
+    <section id="view-classes" class="hidden space-y-4">
+      <div class="bg-white rounded-2xl p-5 border border-[#6B4226]/15 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-base font-extrabold text-[#6B4226]">Aktif Sınıf Sipariş Fişleri</h2>
+            <p class="text-xs text-[#6B4226]/70">Tahsilatı tamamlanan sınıfları "Ödendi" yaparak arşive aktarabilirsiniz</p>
+          </div>
+          <div class="flex items-center gap-2 no-print">
+            <select id="schoolFilterSelect" onchange="renderAll()" class="px-3 py-2 rounded-xl border border-[#6B4226]/20 bg-[#FAF8F5] text-xs font-bold text-[#6B4226]">
+              <option value="ALL">Tüm Aktif Okullar</option>
+            </select>
+            <button type="button" onclick="window.print()" class="px-3 py-2 rounded-xl bg-[#EBF8FE] text-[#6B4226] border border-[#8FD9FB] text-xs font-bold hover:bg-[#d8f1fd] transition">
+              🖨 Yazdır
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-[#6B4226]/15 text-[11px] uppercase text-[#6B4226]/70">
+                <th class="px-4 py-3">Tarih</th>
+                <th class="px-4 py-3">Okul Adı</th>
+                <th class="px-4 py-3">Sınıf</th>
+                <th class="px-4 py-3">Ekip / Kaynak</th>
+                <th class="px-4 py-3">Etkinlik</th>
+                <th class="px-4 py-3">Model Dökümü</th>
+                <th class="px-4 py-3 text-right">Adet</th>
+                <th class="px-4 py-3 text-right">Tutar</th>
+                <th class="px-4 py-3 text-center no-print">İşlem</th>
+              </tr>
+            </thead>
+            <tbody id="activeClassesTableBody" class="divide-y divide-[#6B4226]/10 text-sm"></tbody>
+          </table>
+        </div>
+        <div id="emptyActiveClasses" class="hidden py-10 text-center text-xs text-[#6B4226]/65">
+          Henüz aktif sınıf siparişi bulunmuyor.
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SEKME: OKUL SİPARİŞ FİŞİ & ATÖLYE DÖKÜMÜ (Sadece Yönetici Görür) -->
+    <section id="view-schools" class="hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base font-extrabold text-[#6B4226]">Okul Bazlı Toplam Üretim &amp; Tahsilat Özeti</h2>
+          <p class="text-xs text-[#6B4226]/70">Atölye kalıp dökümü için genel üretim özeti ve okul bazlı birleştirilmiş fişler</p>
+        </div>
+        <button type="button" onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-[#6B4226] text-[#F9F6EE] text-xs font-bold hover:bg-[#56341D] transition no-print">
+          🖨 Döküm Listesini Yazdır
+        </button>
+      </div>
+
+      <!-- Genel Atölye Kalıp Döküm Kartı (Tüm Aktif Okulların Birleşik Üretim Toplamı) -->
+      <div id="workshopMasterCard" class="hidden bg-white rounded-2xl border-2 border-[#6B4226]/25 p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#6B4226]/10">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-md bg-[#EBF8FE] text-[#6B4226] text-[11px] font-extrabold uppercase tracking-wide">Atölye Kalıp Döküm Kartı</span>
+            <h3 class="text-base font-extrabold text-[#6B4226] mt-1">Tüm Aktif Okullar — Genel Üretim &amp; Kalıp Toplamı</h3>
+          </div>
+          <div class="text-right">
+            <div class="text-[11px] font-bold uppercase text-[#6B4226]/65">Genel Üretim</div>
+            <div id="workshopMasterTotalBadge" class="text-lg font-extrabold text-[#6B4226]">0 Adet</div>
+          </div>
+        </div>
+        <div id="workshopMasterBody" class="space-y-3"></div>
+      </div>
+
+      <div id="schoolSummaryContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      <div id="emptySchoolSummary" class="hidden bg-white rounded-2xl p-10 border border-[#6B4226]/15 text-center text-xs text-[#6B4226]/65">
+        Aktif okul siparişi bulunmuyor.
+      </div>
+    </section>
+
+    <!-- 3.5 SEKME: PAZARLAMA EKİPLERİ & KOMİSYON YÖNETİMİ (Sadece Yönetici Görür) -->
+    <section id="view-marketers" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl p-5 border border-[#6B4226]/15 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#6B4226]/10 pb-4">
+          <div>
+            <h2 class="text-base font-extrabold text-[#6B4226]">🤝 Pazarlama Ekipleri &amp; Komisyon Takibi</h2>
+            <p class="text-xs text-[#6B4226]/70">Ekip kodları, Firebase hesapları ve komisyonlar</p>
+          </div>
+          <button type="button" onclick="openMarketerFormModal()" class="px-4 py-2.5 rounded-xl bg-[#6B4226] text-[#F9F6EE] text-xs font-extrabold hover:bg-[#56341D] shadow-xs transition">
+            + Yeni Pazarlama Ekibi Ekle
+          </button>
+        </div>
+
+        <div id="marketersCardsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        <div id="emptyMarketersState" class="hidden py-10 text-center text-xs text-[#6B4226]/65">
+          Henüz tanımlanmış bir pazarlama ekibi bulunmuyor. Sağ üstteki "+ Yeni Pazarlama Ekibi Ekle" butonundan İstanbul veya diğer şehir ekiplerinizi ekleyebilirsiniz.
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SEKME: ARŞİV (ÖDENDİ) (Sadece Yönetici Görür) -->
+    <section id="view-archive" class="hidden">
+      <div class="bg-white rounded-2xl p-5">
+        <h2 class="text-lg font-bold">Okul Sipariş Arşivi</h2>
+        <p class="text-sm mt-1">Tahsilatı tamamlanan siparişleri sınıf bazında görmek için okulu açın.</p>
+        <div class="archiveFilters">
+          <label>İl<select id="arcProvince"></select></label>
+          <label>İlçe<select id="arcDistrict"></select></label>
+          <label>Okul adı<input id="arcName" type="search" placeholder="Okul ara" oninput="renderArchive()"></label>
+          <button type="button" onclick="resetArchive()">Filtreleri temizle</button>
+        </div>
+        <div id="archiveStats" aria-live="polite"></div>
+        <div id="archiveCards"></div>
+      </div>
+    </section>
+    <dialog id="assignLocation">
+      <form id="assignForm">
+        <h2 class="font-bold text-lg" id="locationTitle"></h2>
+        <p class="text-sm">Yalnızca aynı okula ait sınıf siparişlerini seçin.</p>
+        <div class="placeFields"><label>İl<select id="assignProvince" required></select></label><label>İlçe<select id="assignDistrict" required></select></label></div>
+        <label><input type="checkbox" id="allLocations"> Tümünü seç</label>
+        <div id="assignRows"></div>
+        <div id="assignError" role="alert" style="color:#ac3030"></div>
+        <div class="flex justify-end gap-4 mt-4">
+         <button type="button" onclick="this.closest('dialog').close()">Vazgeç</button>
+         <button type="submit" class="bg-teal-700 text-white rounded-xl py-2 px-4">Konumu kaydet</button>
+        </div>
+      </form>
+    </dialog>
+    <!-- MOLDE HATIRA GALERİSİ (Sipariş Formu ile Misyon & Vizyon Tam Arasında) -->
+    <section id="moldeMemoryGallerySection" class="bg-white rounded-2xl p-6 border border-[#6B4226]/15 shadow-sm space-y-5 no-print">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#6B4226]/10 pb-4">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-xl bg-[#EBF8FE] text-[#6B4226] flex items-center justify-center text-lg font-extrabold shrink-0">📸</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-[#6B4226] uppercase tracking-wide">Molde Hatıra Galerisi</h2>
+            <p class="text-xs text-[#6B4226]/70">Okullarımızda gerçekleştirdiğimiz renkli taş biblo boyama ve döküm etkinliklerinden kareler</p>
+          </div>
+        </div>
+
+        <!-- Sadece Yönetim Paneli Girişinde Görünen Fotoğraf Ekleme Butonu -->
+        <button
+          id="btnOpenAddGalleryModal"
+          type="button"
+          onclick="openAddGalleryModal()"
+          class="hidden items-center gap-1.5 px-4 py-2 rounded-xl bg-[#6B4226] text-[#F9F6EE] text-xs font-bold hover:bg-[#56341D] shadow-xs transition"
+        >
+          <span>+ Hatıra Fotoğrafı Ekle</span>
+        </button>
+      </div>
+
+      <!-- Okul İsimlerine Göre Dinamik Sekme Çubuğu -->
+      <div id="gallerySchoolTabs" class="flex flex-wrap items-center gap-2"></div>
+
+      <!-- Seçili Okulun Hatıra Fotoğrafları Grid Alanı -->
+      <div id="galleryPhotosGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5"></div>
+    </section>
+
+  </main>
+
+  <!-- Kurumsal Alt Bilgi: Misyonumuz & Vizyonumuz -->
+  <footer class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-10 space-y-5 no-print">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <!-- Misyonumuz Kartı -->
+      <div class="bg-white rounded-2xl p-6 border border-[#6B4226]/15 shadow-sm relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-1.5 h-full bg-[#8FD9FB]"></div>
+        <div class="flex items-center gap-2.5 mb-2.5">
+          <span class="w-8 h-8 rounded-xl bg-[#EBF8FE] text-[#6B4226] flex items-center justify-center text-sm font-extrabold">✦</span>
+          <h3 class="text-base font-extrabold text-[#6B4226] tracking-wide uppercase">Misyonumuz</h3>
+        </div>
+        <p class="text-xs sm:text-sm text-[#3E2716]/85 leading-relaxed">
+          Çocukların ve gençlerin hayal dünyalarını sanat ve üretimle buluşturarak; okullarda güvenli, eğitici ve ilham verici taş biblo boyama ve döküm atölyeleri düzenlemek. Her öğrencinin kendi emeğiyle ortaya çıkardığı özgün eserlerle el becerilerini, özgüvenini ve estetik bakış açısını geliştirmesine katkı sunmaktır.
+        </p>
+      </div>
+
+      <!-- Vizyonumuz Kartı -->
+      <div class="bg-white rounded-2xl p-6 border border-[#6B4226]/15 shadow-sm relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-1.5 h-full bg-[#6B4226]"></div>
+        <div class="flex items-center gap-2.5 mb-2.5">
+          <span class="w-8 h-8 rounded-xl bg-[#FAF8F5] border border-[#6B4226]/15 text-[#6B4226] flex items-center justify-center text-sm font-extrabold">❖</span>
+          <h3 class="text-base font-extrabold text-[#6B4226] tracking-wide uppercase">Vizyonumuz</h3>
+        </div>
+        <p class="text-xs sm:text-sm text-[#3E2716]/85 leading-relaxed">
+          Özgün kalıp tasarımlarımız, yüksek kaliteli doğal taş tozu üretimimiz ve kusursuz okul etkinlik organizasyonumuzla Türkiye'nin dört bir yanındaki eğitim kurumlarının ilk tercihi olan öncü sanat atölyesi markası olmak; "Hayatını Boya" mottosuyla her sınıfa sanatın neşesini taşımaktır.
+        </p>
+      </div>
+    </div>
+
+    <div class="text-center text-xs text-[#6B4226]/65 pt-2 border-t border-[#6B4226]/10">
+      © 2026 <strong>Molde Atölye</strong> — Hayatını Boya • Okul Etkinlik &amp; Sipariş Sistemi
+    </div>
+  </footer>
+
+  <!-- Hatıra Galerisine Fotoğraf Ekleme Modalı (Sadece Yönetici İçin) -->
+  <div id="addGalleryModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 border border-[#6B4226]/20 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-[#6B4226]">📸 Hatıra Galerisine Fotoğraf Ekle</h3>
+        <button type="button" onclick="closeAddGalleryModal()" class="text-[#6B4226]/60 hover:text-[#6B4226] font-bold">✕</button>
+      </div>
+      <form onsubmit="handleAddGalleryPhoto(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-[#6B4226] mb-1">Okul Adı (Sekme Başlığı) *</label>
+          <input type="text" id="gallerySchoolInput" list="gallerySchoolDatalist" placeholder="Örn: Hoca Ahmet Yesevi İlkokulu" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#6B4226]/25 bg-[#FAF8F5] text-sm" />
+          <datalist id="gallerySchoolDatalist"></datalist>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-[#6B4226] mb-1">Kısa Açıklama / Sınıf Notu</label>
+          <input type="text" id="galleryCaptionInput" placeholder="Örn: 3/C Sınıfı Taş Biblo Boyama Etkinliği" class="w-full px-3.5 py-2.5 rounded-xl border border-[#6B4226]/25 bg-[#FAF8F5] text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-[#6B4226] mb-1">Fotoğraf Dosyası Seç veya URL Gir *</label>
+          <input type="file" id="galleryFileInput" accept="image/*" onchange="handleGalleryFileSelect(event)" class="w-full text-xs text-[#6B4226] file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#EBF8FE] file:text-[#6B4226] hover:file:bg-[#d8f1fd]" />
+          <input type="text" id="galleryUrlInput" placeholder="veya img/hatira1.jpeg / https://... yapıştırın" class="mt-2 w-full px-3.5 py-2 rounded-xl border border-[#6B4226]/25 bg-[#FAF8F5] text-xs" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeAddGalleryModal()" class="px-4 py-2 rounded-xl border border-[#6B4226]/20 text-xs font-bold">Vazgeç</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-[#6B4226] text-[#F9F6EE] text-xs font-bold hover:bg-[#56341D]">Galeriye Kaydet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Yönetici Giriş Modalı -->
+  <div id="adminLoginModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 border border-[#6B4226]/20 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-[#6B4226]">🔒 Yönetim / Pazarlama Ekibi Girişi</h3>
+        <button type="button" onclick="location.href='/'" class="text-[#6B4226]/60 hover:text-[#6B4226] font-bold">✕</button>
+      </div>
+      <p class="text-xs text-[#6B4226]/75">Yönetim paneli veya pazarlama ekibi sayfasını açmak için kayıtlı e-posta adresinizi ve şifrenizi girin.</p>
+      <form onsubmit="handleAdminLogin(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-[#6B4226] mb-1">E-posta adresi</label>
+          <input type="email" autocomplete="username" id="adminUsernameInput" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#6B4226]/25 bg-[#FAF8F5] text-sm focus:outline-none focus:border-[#8FD9FB]" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-[#6B4226] mb-1">Şifre</label>
+          <input type="password" autocomplete="current-password" id="adminPasswordInput" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#6B4226]/25 bg-[#FAF8F5] text-sm focus:outline-none focus:border-[#8FD9FB]" />
+        </div>
+        <div id="adminLoginError" class="hidden text-xs font-bold text-red-600 bg-red-50 p-2.5 rounded-xl border border-red-200">
+          E-posta veya şifre hatalı!
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-[#6B4226] text-[#F9F6EE] font-extrabold text-sm hover:bg-[#56341D] transition">
+          Giriş Yap
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Yeni Pazarlama Ekibi Ekleme / Düzenleme Modalı -->
+  <div id="marketerFormModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 border border-[#6B4226]/20 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="marketerModalTitle" class="text-base font-extrabold text-[#6B4226]">🤝 Yeni Pazarlama Ekibi Tanımla</h3>
+        <button type="button" onclick="closeMarketerFormModal()" class="text-[#6B4226]/60 hover:text-[#6B4226] font-bold">✕</button>
+      </div>
+      <form onsubmit="handleSaveMarketer(event)" class="space-y-3">
+        <input type="hidden" id="mktEditIdInput" />
+        <div>
+          <label class="block text-xs font-bold text-[#6B4226] mb-1">Ekip / Şehir Adı *</label>
+          <input type="text" id="mktNameInput" placeholder="Örn: İstanbul Pazarlama Ekibi" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#6B4226]/25 bg-[#FAF8F5] text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-[#6B4226] mb-1">Referans Kodu *</label>
+            <input type="text" id="mktCodeInput" placeholder="Örn: IST34" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#6B4226]/25 bg-[#FAF8F5] text-sm font-bold uppercase" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#6B4226] mb-1">Ürün Başı Komisyon (₺) *</label>
+            <input type="number" id="mktRateInput" min="0" value="20" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#6B4226]/25 bg-[#FAF8F5] text-sm font-bold" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <label class="col-span-2 text-sm">Firebase kullanıcı UID’si (isteğe bağlı)
+            <input id="teamUid" type="text" class="w-full p-3 rounded-xl border" placeholder="Ekip girişi için kullanıcı UID’si"/>
+          </label>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeMarketerFormModal()" class="px-4 py-2 rounded-xl border border-[#6B4226]/20 text-xs font-bold">Vazgeç</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-[#6B4226] text-[#F9F6EE] text-xs font-bold hover:bg-[#56341D]">Ekibi Kaydet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Ürün Fotoğrafı Büyütme (Lightbox) Modalı -->
+  <div id="imageLightboxModal" onclick="closeImageLightbox()" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-[#6B4226]/20">
+      <div class="aspect-[4/3] w-full bg-[#FAF8F5]">
+        <img id="lightboxImg" src="" alt="Ürün Görseli" class="w-full h-full object-cover" />
+      </div>
+      <div class="p-4 flex items-center justify-between">
+        <span id="lightboxCaption" class="text-sm font-extrabold text-[#6B4226]"></span>
+        <button type="button" onclick="closeImageLightbox()" class="px-3.5 py-1.5 rounded-xl bg-[#6B4226] text-[#F9F6EE] text-xs font-bold">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- E-Tablo Bağlantı Modalı -->
+  <div id="sheetsModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 border border-[#6B4226]/20 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-[#6B4226]">🔗 Google E-Tablo Yedek Bağlantısı</h3>
+        <button type="button" onclick="closeSheetsModal()" class="text-[#6B4226]/60 hover:text-[#6B4226] font-bold">✕</button>
+      </div>
+      <p class="text-xs text-[#6B4226]/75">Sistem şu an Firebase Bulut Veritabanı ile canlı çalışmaktadır. İsteğe bağlı olarak Google Apps Script URL'nizi de ekleyebilirsiniz.</p>
+      <input type="url" id="webhookUrlInput" placeholder="https://script.google.com/macros/s/..." class="w-full px-3.5 py-2.5 rounded-xl border border-[#6B4226]/25 bg-[#FAF8F5] text-xs" />
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeSheetsModal()" class="px-4 py-2 rounded-xl border border-[#6B4226]/20 text-xs font-bold">İptal</button>
+        <button type="button" onclick="saveWebhookUrl()" class="px-4 py-2 rounded-xl bg-[#6B4226] text-[#F9F6EE] text-xs font-bold">Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tümünü Temizle Onay Modalı -->
+  <div id="clearAllModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 border border-red-200 shadow-2xl space-y-4">
+      <h3 class="text-base font-extrabold text-red-700">⚠️ Tüm Kayıtları Sil</h3>
+      <p class="text-xs text-gray-700">Bulut veritabanındaki ve bu cihazdaki tüm aktif ve arşiv sipariş kayıtları kalıcı olarak silinecektir. Emin misiniz?</p>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeClearAllModal()" class="px-4 py-2 rounded-xl border border-gray-300 text-xs font-bold">Vazgeç</button>
+        <button type="button" onclick="confirmClearAllOrders()" class="px-4 py-2 rounded-xl bg-red-600 text-white text-xs font-bold hover:bg-red-700">Evet, Tümünü Sil</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sınıf Siparişi Düzenleme Modalı -->
+  <div id="editOrderModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col border border-[#6B4226]/20 shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-[#6B4226]/15 flex items-center justify-between bg-[#FAF8F5]">
+        <div>
+          <h3 class="text-base font-extrabold text-[#6B4226]">✏️ Sınıf Siparişini Düzenle</h3>
+          <p class="text-xs text-[#6B4226]/70">Ürün adetlerini veya sınıf bilgilerini güncelleyin; toplam tutar ve atölye dökümü otomatik yenilenir</p>
+        </div>
+        <button type="button" onclick="closeEditOrderModal()" class="w-8 h-8 rounded-lg bg-white border border-[#6B4226]/20 text-[#6B4226] font-bold hover:bg-[#F3ECE7]">✕</button>
+      </div>
+
+      <form onsubmit="handleSaveEditedOrder(event)" class="flex-1 overflow-y-auto p-6 space-y-5">
+        <input type="hidden" id="editOrderIdInput" />
+
+        <!-- Temel Bilgiler -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <div class="placeFields col-span-full"><label>İl *<select id="editProvince" required></select></label><label>İlçe *<select id="editDistrict" required></select></label></div>
+          <div>
+            <label class="block text-xs font-bold text-[#6B4226] mb-1">Etkinlik Türü *</label>
+            <select id="editActivitySelect" onchange="handleEditActivityChange()" class="w-full px-3 py-2 rounded-xl border border-[#6B4226]/25 bg-[#FAF8F5] text-xs font-bold text-[#6B4226]">
+              <option value="Taş Biblo Boyama">Taş Biblo Boyama</option>
+              <option value="Taş Biblo Döküm">Taş Biblo Döküm</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-[#6B4226] mb-1">Okul Adı *</label>
+            <input type="text" id="editSchoolInput" required class="w-full px-3 py-2 rounded-xl border border-[#6B4226]/25 bg-[#FAF8F5] text-xs font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#6B4226] mb-1">Sınıf / Şube *</label>
+            <input type="text" id="editClassInput" required class="w-full px-3 py-2 rounded-xl border border-[#6B4226]/25 bg-[#FAF8F5] text-xs font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#6B4226] mb-1">Etkinlik Tarihi *</label>
+            <input type="date" id="editDateInput" required class="w-full px-3 py-2 rounded-xl border border-[#6B4226]/25 bg-[#FAF8F5] text-xs font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-[#6B4226] mb-1">Ekip Kodu</label>
+            <input type="text" id="editReferralCodeInput" placeholder="Örn: IST34" class="w-full px-3 py-2 rounded-xl border border-[#6B4226]/25 bg-[#FAF8F5] text-xs font-bold uppercase" />
+          </div>
+        </div>
+
+        <!-- Tekli Objeler Adet Düzenleme -->
+        <div class="bg-[#FAF8F5] rounded-xl p-4 border border-[#6B4226]/15 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-extrabold uppercase text-[#6B4226]">Tekli Objeler (12 Model)</h4>
+            <span id="editSingleUnitBadge" class="text-[11px] font-bold text-[#6B4226]/75">Birim: 80 ₺</span>
+          </div>
+          <div id="editSingleProductsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5"></div>
+        </div>
+
+        <!-- Dekoratif Setler Adet Düzenleme -->
+        <div id="editSetSectionBox" class="bg-[#FAF8F5] rounded-xl p-4 border border-[#6B4226]/15 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-extrabold uppercase text-[#6B4226]">Dekoratif Set Ürünleri (6 Model)</h4>
+            <span id="editSetUnitBadge" class="text-[11px] font-bold text-[#6B4226]/75">Birim: 100 ₺</span>
+          </div>
+          <div id="editSetProductsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+        </div>
+
+        <!-- Alt Özet ve Kaydet Çubuğu -->
+        <div class="pt-3 border-t border-[#6B4226]/15 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-4">
+            <div>
+              <div class="text-[11px] font-bold text-[#6B4226]/70">Yeni Toplam Adet</div>
+              <div id="editSummaryTotalQty" class="text-sm font-extrabold text-[#6B4226]">0 adet</div>
+            </div>
+            <div class="border-l border-[#6B4226]/20 pl-4">
+              <div class="text-[11px] font-bold text-[#6B4226]/70">Yeni Sınıf Tutarı</div>
+              <div id="editSummaryTotalAmount" class="text-lg font-extrabold text-[#6B4226]">0 ₺</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="closeEditOrderModal()" class="px-4 py-2.5 rounded-xl border border-[#6B4226]/20 text-xs font-bold text-[#6B4226] hover:bg-[#FAF8F5]">Vazgeç</button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-[#6B4226] text-[#F9F6EE] text-xs font-extrabold hover:bg-[#56341D] shadow-sm transition">✓ Değişiklikleri Kaydet</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Bildirim Toast Mesajı -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 pointer-events-none"></div>
+
+  <!-- Firebase App & Cloud Firestore SDK (Compat Sürümü - Tek Dosya HTML Uyumlu) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+  <script>
+    let isAdminAuthenticated = false;
+    let activeMarketerUser = null;
+
+    // Firebase Bulut Veritabanı Yapılandırması (molde-atolye)
+    const firebaseConfig = {
+      apiKey: "AIzaSyBCyZpSsTM0pj8xTQD7yw8q-4kDoYZtQUU",
+      authDomain: "molde-atolye.firebaseapp.com",
+      projectId: "molde-atolye",
+      storageBucket: "molde-atolye.firebasestorage.app",
+      messagingSenderId: "582618038302",
+      appId: "1:582618038302:web:9b4f7a0343437d7c422e0f"
+    };
+
+    let db = null;
+    let isCloudConnected = false;
+    const FIRESTORE_COLLECTION = 'molde_orders';
+    const GALLERY_COLLECTION = 'molde_gallery';
+    const MARKETERS_COLLECTION = 'molde_marketers';
+    const GALLERY_STORAGE_KEY = 'molde_atolye_gallery_v1';
+    const MARKETERS_STORAGE_KEY = 'molde_atolye_marketers_v1';
+
+    let marketers = [];
+
+    const DEFAULT_GALLERY_ITEMS = [
+      {
+        id: 'GAL-1',
+        schoolName: 'Hoca Ahmet Yesevi İlkokulu',
+        caption: 'Taş Biblo Boyama & Döküm Atölyesi Hatırası',
+        img: 'img/takilik.jpeg',
+        fallback: 'https://placehold.co/600x450/EBF8FE/6B4226?text=Hoca+Ahmet+Yesevi+%C4%B0lkokulu'
+      },
+      {
+        id: 'GAL-2',
+        schoolName: 'Aşık Veysel İlkokulu',
+        caption: 'Minik Eller Renkli Dünyalar Boyama Etkinliği',
+        img: 'img/vos_vos.jpeg',
+        fallback: 'https://placehold.co/600x450/F3ECE7/6B4226?text=A%C5%9F%C4%B1k+Veysel+%C4%B0lkokulu'
+      },
+      {
+        id: 'GAL-3',
+        schoolName: 'Cumhuriyet İlkokulu',
+        caption: 'Dekoratif Set & Hayal Dünyası Atölyesi',
+        img: 'img/unicorn_set.jpeg',
+        fallback: 'https://placehold.co/600x450/EBF8FE/6B4226?text=Cumhuriyet+%C4%B0lkokulu'
+      }
+    ];
+
+    let galleryItems = [];
+    let selectedGallerySchool = 'ALL';
+
+    try {
+      if (typeof firebase !== 'undefined') {
+        if (!firebase.apps.length) {
+          firebase.initializeApp(firebaseConfig);
+        }
+        db = firebase.firestore();
+      }
+    } catch (err) {
+      console.error('Firebase başlatma hatası:', err);
+    }
+
+    // Fiziksel Katalog Sırasına Göre Ürün Tanımları (img/ klasöründeki .jpeg fotoğrafları öncelikli yükler)
+    const SINGLE_ITEMS = [
+      { key: 'takilik', label: 'Takılık', img: 'img/takilik.jpeg', fallback: 'https://placehold.co/400x300/EBF8FE/6B4226?text=1.+Tak%C4%B1l%C4%B1k' },
+      { key: 'sandik', label: 'Sandık', img: 'img/sandik.jpeg', fallback: 'https://placehold.co/400x300/EBF8FE/6B4226?text=2.+Sand%C4%B1k' },
+      { key: 'bal_kabagi', label: 'Bal Kabağı', img: 'img/bal_kabagi.jpeg', fallback: 'https://placehold.co/400x300/EBF8FE/6B4226?text=3.+Bal+Kaba%C4%9F%C4%B1' },
+      { key: 'vos_vos', label: 'Vos Vos', img: 'img/vos_vos.jpeg', fallback: 'https://placehold.co/400x300/EBF8FE/6B4226?text=4.+Vos+Vos' },
+      { key: 'kalemlik', label: 'Kalemlik', img: 'img/kalemlik.jpeg', fallback: 'https://placehold.co/400x300/EBF8FE/6B4226?text=5.+Kalemlik' },
+      { key: 'kaplumbaga', label: 'Kaplumbağa', img: 'img/kaplumbaga.jpeg', fallback: 'https://placehold.co/400x300/EBF8FE/6B4226?text=6.+Kaplumba%C4%9Fa' },
+      { key: 'atlikarinca', label: 'Atlıkarınca', img: 'img/atlikarinca.jpeg', fallback: 'https://placehold.co/400x300/EBF8FE/6B4226?text=7.+Atl%C4%B1kar%C4%B1nca' },
+      { key: 'mantar_ev', label: 'Mantar Ev', img: 'img/mantar_ev.jpeg', fallback: 'https://placehold.co/400x300/EBF8FE/6B4226?text=8.+Mantar+Ev' },
+      { key: 'hayalet', label: 'Hayalet', img: 'img/hayalet.jpeg', fallback: 'https://placehold.co/400x300/EBF8FE/6B4226?text=9.+Hayalet' },
+      { key: 'kopek', label: 'Köpek', img: 'img/kopek.jpeg', fallback: 'https://placehold.co/400x300/EBF8FE/6B4226?text=10.+K%C3%B6pek' },
+      { key: 'astronot', label: 'Astronot', img: 'img/astronot.jpeg', fallback: 'https://placehold.co/400x300/EBF8FE/6B4226?text=11.+Astronot' },
+      { key: 'kedi', label: 'Kedi', img: 'img/kedi.jpeg', fallback: 'https://placehold.co/400x300/EBF8FE/6B4226?text=12.+Kedi' }
+    ];
+
+    const SET_ITEMS = [
+      { key: 'unicorn_set', label: 'Unicorn Seti', img: 'img/unicorn_set.jpeg', fallback: 'https://placehold.co/400x300/F3ECE7/6B4226?text=1.+Unicorn+Seti' },
+      { key: 'vazo_set', label: 'Vazo Seti', img: 'img/vazo_set.jpeg', fallback: 'https://placehold.co/400x300/F3ECE7/6B4226?text=2.+Vazo+Seti' },
+      { key: 'sevgi_set', label: 'Sevgi Seti', img: 'img/sevgi_set.jpeg', fallback: 'https://placehold.co/400x300/F3ECE7/6B4226?text=3.+Sevgi+Seti' },
+      { key: 'penguenler_set', label: 'Penguenler Seti', img: 'img/penguenler_set.jpeg', fallback: 'https://placehold.co/400x300/F3ECE7/6B4226?text=4.+Penguenler+Seti' },
+      { key: 'kis_evi_set', label: 'Kış Evi Seti', img: 'img/kis_evi_set.jpeg', fallback: 'https://placehold.co/400x300/F3ECE7/6B4226?text=5.+K%C4%B1%C5%9F+Evi+Seti' },
+      { key: 'lotus_set', label: 'Lotus Seti', img: 'img/lotus_set.jpeg', fallback: 'https://placehold.co/400x300/F3ECE7/6B4226?text=6.+Lotus+Seti' }
+    ];
+
+    const PRICES = {
+      'Taş Biblo Boyama': { single: 80, set: 100 },
+      'Taş Biblo Döküm': { single: 150, set: 0 }
+    };
+
+    const STORAGE_KEY = 'molde_atolye_orders_v1';
+    const WEBHOOK_KEY = 'molde_atolye_webhook_v1';
+
+    let currentActivity = 'Taş Biblo Boyama';
+    let orders = [];
+
+    function getTodayIsoDate() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatDisplayDate(isoDate) {
+      if (!isoDate) return '-';
+      const parts = isoDate.split('-');
+      if (parts.length !== 3) return isoDate;
+      return `${parts[2]}.${parts[1]}.${parts[0]}`;
+    }
+
+    function normalizeSchoolName(raw) {
+      if (!raw) return '';
+      let cleaned = raw
+        .trim()
+        .replace(/\s+/g, ' ')
+        .replace(/\bi\b/g, 'İ')
+        .replace(/i̇/g, 'İ');
+      return cleaned
+        .split(' ')
+        .map(word => {
+          if (!word) return '';
+          const first = word.charAt(0).toLocaleUpperCase('tr-TR');
+          const rest = word.slice(1).toLocaleLowerCase('tr-TR');
+          return first + rest;
+        })
+        .join(' ');
+    }
+
+    function normalizeClassName(raw) {
+      if (!raw) return '';
+      return raw.trim().replace(/\s+/g, ' ').toLocaleUpperCase('tr-TR');
+    }
+
+    function formatCurrency(val) {
+      return `${Number(val || 0).toLocaleString('tr-TR')} ₺`;
+    }
+
+    function buildProductInputs() {
+      const singleGrid = document.getElementById('singleProductsGrid');
+      const setGrid = document.getElementById('setProductsGrid');
+      if (!singleGrid || !setGrid) return;
+
+      const renderRows = (items, type) => items.map((item, idx) => `
+        <div class="quick-row">
+          <label for="qty_${item.key}"><span>${idx+1}</span>${item.label}</label>
+          <div>
+            <button type="button" aria-label="${item.label} azalt" onclick="stepInput('qty_${item.key}', -1)">−</button>
+            <input type="number" inputmode="numeric" id="qty_${item.key}" data-type="${type}" data-key="${item.key}"
+              min="0" value="0" onfocus="this.select()" oninput="recalculateFormSummary()"/>
+            <button type="button" aria-label="${item.label} artır" onclick="stepInput('qty_${item.key}', 1)">+</button>
+          </div>
+        </div>
+      `).join('');
+      singleGrid.innerHTML = renderRows(SINGLE_ITEMS,'single');
+      setGrid.innerHTML = renderRows(SET_ITEMS,'set');
+    }
+
+    function openImageLightbox(src, title, fallback) {
+      const modal = document.getElementById('imageLightboxModal');
+      const img = document.getElementById('lightboxImg');
+      const caption = document.getElementById('lightboxCaption');
+      if (!modal || !img || !caption) return;
+      img.onerror = function() {
+        this.onerror = null;
+        this.src = fallback;
+      };
+      img.src = src;
+      caption.textContent = title;
+      modal.classList.remove('hidden');
+    }
+
+    function closeImageLightbox() {
+      const modal = document.getElementById('imageLightboxModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function stepInput(inputId, delta) {
+      const el = document.getElementById(inputId);
+      if (!el || el.disabled) return;
+      const current = parseInt(el.value, 10) || 0;
+      const next = Math.max(0, current + delta);
+      el.value = next;
+      recalculateFormSummary();
+    }
+
+    function selectActivity(activityName) {
+      currentActivity = activityName;
+      const btnBoyama = document.getElementById('btnActivityBoyama');
+      const btnDokum = document.getElementById('btnActivityDokum');
+      const checkBoyama = document.getElementById('checkBoyama');
+      const checkDokum = document.getElementById('checkDokum');
+
+      if (!btnBoyama || !btnDokum || !checkBoyama || !checkDokum) return;
+
+      const isBoyama = activityName === 'Taş Biblo Boyama';
+
+      if (isBoyama) {
+        btnBoyama.className = 'text-left p-4 rounded-xl border-2 border-[#6B4226] bg-[#FAF8F5] transition relative';
+        btnDokum.className = 'text-left p-4 rounded-xl border-2 border-[#6B4226]/20 bg-white hover:border-[#6B4226]/40 transition relative';
+        checkBoyama.className = 'w-5 h-5 rounded-full bg-[#6B4226] text-white flex items-center justify-center text-xs font-bold';
+        checkDokum.className = 'w-5 h-5 rounded-full border border-[#6B4226]/30 flex items-center justify-center text-xs';
+        checkBoyama.innerHTML = '✓';
+        checkDokum.innerHTML = '';
+      } else {
+        btnDokum.className = 'text-left p-4 rounded-xl border-2 border-[#6B4226] bg-[#FAF8F5] transition relative';
+        btnBoyama.className = 'text-left p-4 rounded-xl border-2 border-[#6B4226]/20 bg-white hover:border-[#6B4226]/40 transition relative';
+        checkDokum.className = 'w-5 h-5 rounded-full bg-[#6B4226] text-white flex items-center justify-center text-xs font-bold';
+        checkBoyama.className = 'w-5 h-5 rounded-full border border-[#6B4226]/30 flex items-center justify-center text-xs';
+        checkDokum.innerHTML = '✓';
+        checkBoyama.innerHTML = '';
+      }
+
+      const singleBadge = document.getElementById('singleUnitPriceBadge');
+      const summaryBadge = document.getElementById('summaryActivityBadge');
+      if (singleBadge) singleBadge.textContent = `Birim: ${PRICES[activityName].single} ₺`;
+      if (summaryBadge) summaryBadge.textContent = activityName;
+
+      const setCard = document.getElementById('setSectionCard');
+      const setInputs = document.querySelectorAll('#setProductsGrid input');
+      document.querySelectorAll('#setProductsGrid button').forEach(btn=>btn.disabled=!isBoyama);
+      const dokumNote = document.getElementById('dokumSetNote');
+      const setBadge = document.getElementById('setUnitPriceBadge');
+
+      if (setCard && dokumNote && setBadge) {
+        if (isBoyama) {
+          setCard.classList.remove('opacity-60');
+          dokumNote.classList.add('hidden');
+          setBadge.textContent = 'Birim: 100 ₺';
+          setBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-[#EBF8FE] text-[#6B4226]';
+          setInputs.forEach(inp => { inp.disabled = false; });
+        } else {
+          setCard.classList.add('opacity-60');
+          dokumNote.classList.remove('hidden');
+          setBadge.textContent = 'Bu etkinlikte pasif';
+          setBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-gray-200 text-gray-600';
+          setInputs.forEach(inp => {
+            inp.value = 0;
+            inp.disabled = true;
+          });
+        }
+      }
+
+      recalculateFormSummary();
+    }
+
+    function recalculateFormSummary() {
+      const tariff = PRICES[currentActivity];
+      let singleQty = 0;
+      let setQty = 0;
+
+      SINGLE_ITEMS.forEach(item => {
+        const val = parseInt(document.getElementById(`qty_${item.key}`)?.value, 10) || 0;
+        singleQty += Math.max(0, val);
+      });
+
+      if (currentActivity === 'Taş Biblo Boyama') {
+        SET_ITEMS.forEach(item => {
+          const val = parseInt(document.getElementById(`qty_${item.key}`)?.value, 10) || 0;
+          setQty += Math.max(0, val);
+        });
+      }
+
+      const singleAmount = singleQty * tariff.single;
+      const setAmount = setQty * tariff.set;
+      const totalQty = singleQty + setQty;
+      const totalAmount = singleAmount + setAmount;
+
+      const elSingleQty = document.getElementById('summarySingleQty');
+      const elSingleAmt = document.getElementById('summarySingleAmount');
+      const elSetQty = document.getElementById('summarySetQty');
+      const elSetAmt = document.getElementById('summarySetAmount');
+      const elTotalQty = document.getElementById('summaryTotalQty');
+      const elTotalAmt = document.getElementById('summaryTotalAmount');
+
+      if (elSingleQty) elSingleQty.textContent = `${singleQty} adet`;
+      if (elSingleAmt) elSingleAmt.textContent = formatCurrency(singleAmount);
+      if (elSetQty) elSetQty.textContent = `${setQty} adet`;
+      if (elSetAmt) elSetAmt.textContent = formatCurrency(setAmount);
+      if (elTotalQty) elTotalQty.textContent = `${totalQty} adet`;
+      if (elTotalAmt) elTotalAmt.textContent = formatCurrency(totalAmount);
+    }
+
+    function resetProductQuantitiesOnly() {
+      document.querySelectorAll('#orderForm input[type="number"]').forEach(inp => {
+        inp.value = 0;
+      });
+      const classInput = document.getElementById('classNameInput');
+      if (classInput) classInput.value = '';
+      recalculateFormSummary();
+    }
+
+    function resetFullForm() {
+      setLocation('quick')
+      const schoolInput = document.getElementById('schoolNameInput');
+      const classInput = document.getElementById('classNameInput');
+      const dateInput = document.getElementById('eventDateInput');
+      if (schoolInput) schoolInput.value = '';
+      if (classInput) classInput.value = '';
+      if (dateInput) dateInput.value = getTodayIsoDate();
+      document.querySelectorAll('#orderForm input[type="number"]').forEach(inp => {
+        inp.value = 0;
+      });
+      recalculateFormSummary();
+      showToast('Form tamamen sıfırlandı.');
+    }
+
+    let savingOrder=false
+    async function handleOrderSubmit(e) {
+      e.preventDefault();
+      if(!isAdminAuthenticated||savingOrder)return
+      const rawSchool = document.getElementById('schoolNameInput')?.value || '';
+      const rawClass = document.getElementById('classNameInput')?.value || '';
+      const eventDate = document.getElementById('eventDateInput')?.value || '';
+      const rawRefCode = (document.getElementById('referralCodeInput')?.value || '').trim().toLocaleUpperCase('tr-TR');
+
+      const normSchool = normalizeSchoolName(rawSchool);
+      const className = normalizeClassName(rawClass);
+
+      if (/[<>"]/.test(normSchool+className+rawRefCode)||!normSchool || !className || !eventDate) {
+        showToast('Lütfen Okul Adı, Sınıf/Şube ve Etkinlik Tarihi alanlarını doldurun.', 'error');
+        return;
+      }
+
+      document.getElementById('schoolNameInput').value = normSchool;
+      document.getElementById('classNameInput').value = className;
+
+      const matchedMarketer = rawRefCode
+        ? marketers.find(m => (m.code || '').toLocaleUpperCase('tr-TR') === rawRefCode)
+        : null;
+
+      const singleCounts = {};
+      let singleQty = 0;
+      SINGLE_ITEMS.forEach(item => {
+        const val = Math.max(0, parseInt(document.getElementById(`qty_${item.key}`)?.value, 10) || 0);
+        singleCounts[item.key] = val;
+        singleQty += val;
+      });
+
+      const setCounts = {};
+      let setQty = 0;
+      if (currentActivity === 'Taş Biblo Boyama') {
+        SET_ITEMS.forEach(item => {
+          const val = Math.max(0, parseInt(document.getElementById(`qty_${item.key}`)?.value, 10) || 0);
+          setCounts[item.key] = val;
+          setQty += val;
+        });
+      } else {
+        SET_ITEMS.forEach(item => { setCounts[item.key] = 0; });
+      }
+
+      const totalQty = singleQty + setQty;
+      if (totalQty === 0) {
+        showToast('En az 1 adet ürün veya set seçmelisiniz.', 'error');
+        return;
+      }
+
+      const tariff = PRICES[currentActivity];
+      const singleAmount = singleQty * tariff.single;
+      const setAmount = setQty * tariff.set;
+      const totalAmount = singleAmount + setAmount;
+
+      const commissionRate = matchedMarketer ? Number(matchedMarketer.commissionPerItem ?? 20) : 0;
+      const commissionAmount = matchedMarketer ? totalQty * commissionRate : 0;
+
+      const newOrder = {
+        id: 'ORD-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
+        timestamp: Date.now(),
+        activityType: currentActivity,
+        schoolName: normSchool,
+        ...readLocation('quick'),
+        className: className,
+        eventDate: eventDate,
+        referralCode: rawRefCode || '',
+        marketerId: matchedMarketer ? matchedMarketer.id : '',
+        marketerName: matchedMarketer ? matchedMarketer.name : '',
+        commissionRate,
+        commissionAmount,
+        commissionPaid: false,
+        singleCounts,
+        setCounts,
+        singleQty,
+        setQty,
+        totalQty,
+        singleAmount,
+        setAmount,
+        totalAmount,
+        status: 'Bekliyor'
+      };
+
+      savingOrder=true;try{await db.collection(FIRESTORE_COLLECTION).doc(newOrder.id).set(newOrder)}
+      catch{showToast('Sipariş kaydedilemedi. Yetkinizi ve internet bağlantınızı kontrol edin.','error');return}finally{savingOrder=false}
+      if(!orders.some(o=>o.id===newOrder.id))orders.unshift(newOrder)
+      saveOrdersAndSync();
+      renderAll();
+      resetProductQuantitiesOnly();
+
+      if (!isAdminAuthenticated) {
+        const banner = document.getElementById('teacherSubmitBanner');
+        const detail = document.getElementById('teacherSubmitDetail');
+        if (banner && detail) {
+          const teamNote = matchedMarketer ? ` (${matchedMarketer.name} referansıyla)` : '';
+          detail.textContent = `${normSchool} (${className}) için ${newOrder.totalQty} adet ürün (${formatCurrency(totalAmount)}) siparişi kaydedildi${teamNote}. Aynı okulun başka şubesi varsa aşağıdan devam edebilirsiniz.`;
+          banner.classList.remove('hidden');
+        }
+      }
+      showToast(`${normSchool} — ${className} siparişi kaydedildi!`);
+    }
+
+    function markOrderPaid(id) {
+      const idx = orders.findIndex(o => o.id === id);
+      if (idx === -1) return;
+      orders[idx].status = 'Ödendi';
+      orders[idx].paidAt = Date.now();
+      saveOrdersAndSync(orders[idx]);
+      renderAll();
+      showToast('Sipariş "Ödendi" olarak işaretlendi ve Arşive taşındı.');
+    }
+
+    function markSchoolPaid(encodedSchoolName) {
+      const key = decodeURIComponent(encodedSchoolName);
+      const schoolName = orders.find(o=>schoolKey(o)===key)?.schoolName;
+      let count = 0;
+      orders.forEach(o => {
+        if (schoolKey(o) === key && o.status !== 'Ödendi') {
+          o.status = 'Ödendi';
+          o.paidAt = Date.now();
+          saveOrdersAndSync(o);
+          count++;
+        }
+      });
+      if (count > 0) {
+        renderAll();
+        showToast(`${schoolName} (${count} şube) "Ödendi" olarak arşive taşındı.`);
+      }
+    }
+
+    function restoreOrderPending(id) {
+      const idx = orders.findIndex(o => o.id === id);
+      if (idx === -1) return;
+      orders[idx].status = 'Bekliyor';
+      saveOrdersAndSync(orders[idx]);
+      renderAll();
+      showToast('Sipariş tekrar aktif sınıflar listesine alındı.');
+    }
+
+    function deleteOrder(id) {
+      orders = orders.filter(o => o.id !== id);
+      if (db) {
+        db.collection(FIRESTORE_COLLECTION).doc(id).delete().catch(() => {});
+      }
+      saveOrdersAndSync();
+      renderAll();
+      showToast('Kayıt silindi.');
+    }
+
+    // --- SINIF SİPARİŞİ DÜZENLEME FONKSİYONLARI ---
+    function openEditOrderModal(id) {
+      const order = orders.find(o => o.id === id);
+      if (!order) return;
+
+      document.getElementById('editOrderIdInput').value = order.id;
+      document.getElementById('editActivitySelect').value = order.activityType || 'Taş Biblo Boyama';
+      setLocation('edit',placeOf(order))
+      document.getElementById('editSchoolInput').value = order.schoolName || '';
+      document.getElementById('editClassInput').value = order.className || '';
+      document.getElementById('editDateInput').value = order.eventDate || getTodayIsoDate();
+      document.getElementById('editReferralCodeInput').value = order.referralCode || '';
+
+      const singleGrid = document.getElementById('editSingleProductsGrid');
+      const setGrid = document.getElementById('editSetProductsGrid');
+
+      singleGrid.innerHTML = SINGLE_ITEMS.map((item, idx) => {
+        const val = order.singleCounts?.[item.key] || 0;
+        return `
+          <div class="bg-white border border-[#6B4226]/15 rounded-xl p-2.5 flex flex-col justify-between">
+            <div class="text-[11px] font-bold text-[#6B4226] mb-1.5 truncate" title="${idx + 1}. ${item.label}">${idx + 1}. ${item.label}</div>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="stepEditInput('edit_qty_${item.key}', -1)" class="w-7 h-7 rounded-lg bg-[#FAF8F5] border border-[#6B4226]/20 text-[#6B4226] font-bold hover:bg-[#EBF8FE] flex items-center justify-center">-</button>
+              <input
+                type="number"
+                id="edit_qty_${item.key}"
+                min="0"
+                value="${val}"
+                oninput="recalculateEditModalSummary()"
+                class="w-full h-7 text-center font-bold text-xs rounded-lg border border-[#6B4226]/20 bg-white focus:outline-none focus:border-[#8FD9FB]"
+              />
+              <button type="button" onclick="stepEditInput('edit_qty_${item.key}', 1)" class="w-7 h-7 rounded-lg bg-[#FAF8F5] border border-[#6B4226]/20 text-[#6B4226] font-bold hover:bg-[#EBF8FE] flex items-center justify-center">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      setGrid.innerHTML = SET_ITEMS.map((item, idx) => {
+        const val = order.setCounts?.[item.key] || 0;
+        return `
+          <div class="bg-white border border-[#6B4226]/15 rounded-xl p-2.5 flex flex-col justify-between">
+            <div class="text-[11px] font-bold text-[#6B4226] mb-1.5 truncate" title="${idx + 1}. ${item.label}">${idx + 1}. ${item.label}</div>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="stepEditInput('edit_qty_${item.key}', -1)" class="w-7 h-7 rounded-lg bg-[#FAF8F5] border border-[#6B4226]/20 text-[#6B4226] font-bold hover:bg-[#EBF8FE] flex items-center justify-center">-</button>
+              <input
+                type="number"
+                id="edit_qty_${item.key}"
+                min="0"
+                value="${val}"
+                oninput="recalculateEditModalSummary()"
+                class="w-full h-7 text-center font-bold text-xs rounded-lg border border-[#6B4226]/20 bg-white focus:outline-none focus:border-[#8FD9FB]"
+              />
+              <button type="button" onclick="stepEditInput('edit_qty_${item.key}', 1)" class="w-7 h-7 rounded-lg bg-[#FAF8F5] border border-[#6B4226]/20 text-[#6B4226] font-bold hover:bg-[#EBF8FE] flex items-center justify-center">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      handleEditActivityChange();
+      document.getElementById('editOrderModal').classList.remove('hidden');
+    }
+
+    function closeEditOrderModal() {
+      const modal = document.getElementById('editOrderModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function stepEditInput(inputId, delta) {
+      const el = document.getElementById(inputId);
+      if (!el || el.disabled) return;
+      const current = parseInt(el.value, 10) || 0;
+      el.value = Math.max(0, current + delta);
+      recalculateEditModalSummary();
+    }
+
+    function handleEditActivityChange() {
+      const activity = document.getElementById('editActivitySelect').value;
+      const isBoyama = activity === 'Taş Biblo Boyama';
+      const singleBadge = document.getElementById('editSingleUnitBadge');
+      const setBadge = document.getElementById('editSetUnitBadge');
+      const setBox = document.getElementById('editSetSectionBox');
+      const setInputs = document.querySelectorAll('#editSetProductsGrid input');
+
+      if (singleBadge) singleBadge.textContent = `Birim: ${PRICES[activity].single} ₺`;
+      if (isBoyama) {
+        if (setBox) setBox.classList.remove('opacity-60');
+        if (setBadge) setBadge.textContent = 'Birim: 100 ₺';
+        setInputs.forEach(inp => { inp.disabled = false; });
+      } else {
+        if (setBox) setBox.classList.add('opacity-60');
+        if (setBadge) setBadge.textContent = 'Bu etkinlikte pasif';
+        setInputs.forEach(inp => {
+          inp.value = 0;
+          inp.disabled = true;
+        });
+      }
+      recalculateEditModalSummary();
+    }
+
+    function recalculateEditModalSummary() {
+      const activity = document.getElementById('editActivitySelect').value;
+      const tariff = PRICES[activity];
+      let singleQty = 0;
+      let setQty = 0;
+
+      SINGLE_ITEMS.forEach(item => {
+        const val = parseInt(document.getElementById(`edit_qty_${item.key}`)?.value, 10) || 0;
+        singleQty += Math.max(0, val);
+      });
+
+      if (activity === 'Taş Biblo Boyama') {
+        SET_ITEMS.forEach(item => {
+          const val = parseInt(document.getElementById(`edit_qty_${item.key}`)?.value, 10) || 0;
+          setQty += Math.max(0, val);
+        });
+      }
+
+      const totalQty = singleQty + setQty;
+      const totalAmount = (singleQty * tariff.single) + (setQty * tariff.set);
+
+      document.getElementById('editSummaryTotalQty').textContent = `${totalQty} adet (${singleQty} tekli, ${setQty} set)`;
+      document.getElementById('editSummaryTotalAmount').textContent = formatCurrency(totalAmount);
+    }
+
+    function handleSaveEditedOrder(e) {
+      e.preventDefault();
+      const id = document.getElementById('editOrderIdInput').value;
+      const idx = orders.findIndex(o => o.id === id);
+      if (idx === -1) return;
+
+      const activityType = document.getElementById('editActivitySelect').value;
+      const schoolName = normalizeSchoolName(document.getElementById('editSchoolInput').value);
+      const className = normalizeClassName(document.getElementById('editClassInput').value);
+      const eventDate = document.getElementById('editDateInput').value;
+      const rawRefCode = (document.getElementById('editReferralCodeInput').value || '').trim().toLocaleUpperCase('tr-TR');
+
+      if (/[<>"]/.test(schoolName+className+rawRefCode)||!schoolName || !className || !eventDate) {
+        showToast('Okul Adı, Sınıf/Şube ve Tarih alanları boş bırakılamaz.', 'error');
+        return;
+      }
+
+      const matchedMarketer = rawRefCode
+        ? marketers.find(m => (m.code || '').toLocaleUpperCase('tr-TR') === rawRefCode)
+        : null;
+
+      const singleCounts = {};
+      let singleQty = 0;
+      SINGLE_ITEMS.forEach(item => {
+        const val = Math.max(0, parseInt(document.getElementById(`edit_qty_${item.key}`)?.value, 10) || 0);
+        singleCounts[item.key] = val;
+        singleQty += val;
+      });
+
+      const setCounts = {};
+      let setQty = 0;
+      if (activityType === 'Taş Biblo Boyama') {
+        SET_ITEMS.forEach(item => {
+          const val = Math.max(0, parseInt(document.getElementById(`edit_qty_${item.key}`)?.value, 10) || 0);
+          setCounts[item.key] = val;
+          setQty += val;
+        });
+      } else {
+        SET_ITEMS.forEach(item => { setCounts[item.key] = 0; });
+      }
+
+      const totalQty = singleQty + setQty;
+      if (totalQty === 0) {
+        showToast('Siparişte en az 1 adet ürün bulunmalıdır.', 'error');
+        return;
+      }
+
+      const tariff = PRICES[activityType];
+      const singleAmount = singleQty * tariff.single;
+      const setAmount = setQty * tariff.set;
+      const totalAmount = singleAmount + setAmount;
+
+      const commissionRate = matchedMarketer ? Number(matchedMarketer.commissionPerItem ?? 20) : 0;
+      const commissionAmount = matchedMarketer ? totalQty * commissionRate : 0;
+
+      orders[idx] = {
+        ...orders[idx],
+        ...readLocation('edit'),
+        activityType,
+        schoolName,
+        className,
+        eventDate,
+        referralCode: rawRefCode || '',
+        marketerId: matchedMarketer ? matchedMarketer.id : '',
+        marketerName: matchedMarketer ? matchedMarketer.name : '',
+        commissionRate,
+        commissionAmount,
+        singleCounts,
+        setCounts,
+        singleQty,
+        setQty,
+        totalQty,
+        singleAmount,
+        setAmount,
+        totalAmount,
+        updatedAt: Date.now()
+      };
+
+      saveOrdersAndSync(orders[idx]);
+      renderAll();
+      closeEditOrderModal();
+      showToast(`${schoolName} (${className}) siparişi güncellendi!`);
+    }
+
+    // Yerel Depolama, Firebase Firestore Bulut & Google E-Tablo Senkronizasyonu
+    function initCloudRealtimeListener() {
+      if (!db) {
+        isCloudConnected = false;
+        updateSyncBadge();
+        return;
+      }
+
+      (isAdminAuthenticated ? db.collection(FIRESTORE_COLLECTION).orderBy('timestamp','desc') : db.collection(FIRESTORE_COLLECTION).where('marketerId','==',activeMarketerUser.id))
+        .onSnapshot(
+          snapshot => {
+            isCloudConnected = true;
+            const cloudOrders = [];
+            snapshot.forEach(doc => {
+              const data = doc.data();
+              if (data && data.id) {
+                cloudOrders.push(data);
+              }
+            });
+
+            orders = cloudOrders.sort((a,b)=>b.timestamp-a.timestamp);
+            
+
+            updateSyncBadge();
+            renderAll();
+          },
+          error => {
+            console.warn('Firestore dinleme hatası:', error);
+            isCloudConnected = false;
+            updateSyncBadge();
+          }
+        );
+    }
+
+    function saveOrdersAndSync(targetOrder = null) {
+      
+
+      if (isAdminAuthenticated && db && targetOrder && targetOrder.id) {
+        db.collection(FIRESTORE_COLLECTION)
+          .doc(targetOrder.id)
+          .set(targetOrder)
+          .catch(()=>showToast('Değişiklik kaydedilemedi. Bağlantınızı kontrol edip sayfayı yenileyin.','error'));
+      }
+
+      const webhookUrl = (isAdminAuthenticated?localStorage.getItem(WEBHOOK_KEY):null);
+      if (webhookUrl) {
+        pushToGoogleSheets(webhookUrl);
+      }
+    }
+
+    function updateSyncBadge() {
+      const badge = document.getElementById('syncStatusBadge');
+      const webhookUrl = (isAdminAuthenticated?localStorage.getItem(WEBHOOK_KEY):null);
+      if (!badge) return;
+      if (isCloudConnected) {
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>Bulut Veritabanı Canlı</span>`;
+      } else if (webhookUrl) {
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>E-Tablo Bağlı</span>`;
+      } else {
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-[#8FD9FB]"></span><span>Yerel Kayıt Aktif</span>`;
+      }
+    }
+
+    async function confirmClearAllOrders() {
+      const idsToDelete = orders.map(o => o.id);
+      orders = [];
+      if (db && idsToDelete.length > 0) {
+        try {
+          const batch = db.batch();
+          idsToDelete.forEach(id => {
+            batch.delete(db.collection(FIRESTORE_COLLECTION).doc(id));
+          });
+          await batch.commit();
+        } catch (err) {
+          console.error('Toplu silme hatası:', err);
+        }
+      }
+      saveOrdersAndSync();
+      renderAll();
+      closeClearAllModal();
+      showToast('Tüm sipariş kayıtları temizlendi.');
+    }
+
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const el = document.createElement('div');
+      const bg = type === 'error' ? 'bg-red-600 text-white' : 'bg-[#6B4226] text-[#F9F6EE]';
+      el.className = `${bg} px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-bold mb-2 transition opacity-100`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 2800);
+    }
+
+    function applyRoleState() {
+      const loginBtn = document.getElementById('btnOpenAdminLogin');
+      const adminHeader = document.getElementById('adminHeaderControls');
+      const marketerHeader = document.getElementById('marketerHeaderControls');
+      const marketerBadge = document.getElementById('marketerBadgeName');
+      const marketerDash = document.getElementById('marketerDashboardSection');
+      const kpiSection = document.getElementById('adminKpiSection');
+      const navTabs = document.getElementById('adminNavTabs');
+      const tabEntryBtn = document.getElementById('tabBtn-entry');
+      const schoolHint = document.getElementById('schoolMemoryHint');
+      const addGalleryBtn = document.getElementById('btnOpenAddGalleryModal');
+      const refInput = document.getElementById('referralCodeInput');
+
+      if (isAdminAuthenticated) {
+        if (loginBtn) loginBtn.classList.add('hidden');
+        if (marketerHeader) marketerHeader.classList.add('hidden');
+        if (marketerDash) marketerDash.classList.add('hidden');
+        if (adminHeader) {
+          adminHeader.classList.remove('hidden');
+          adminHeader.classList.add('flex');
+        }
+        if (kpiSection) kpiSection.classList.remove('hidden');
+        if (navTabs) {
+          navTabs.classList.remove('hidden');
+          navTabs.classList.add('flex');
+        }
+        if (tabEntryBtn) tabEntryBtn.textContent = '+ Hızlı Sipariş Girişi';
+        if (schoolHint) schoolHint.classList.remove('hidden');
+        if (addGalleryBtn) {
+          addGalleryBtn.classList.remove('hidden');
+          addGalleryBtn.classList.add('inline-flex');
+        }
+      } else if (activeMarketerUser) {
+        if (loginBtn) loginBtn.classList.add('hidden');
+        if (adminHeader) adminHeader.classList.add('hidden');
+        if (kpiSection) kpiSection.classList.add('hidden');
+        if (navTabs) navTabs.classList.add('hidden');
+        if (addGalleryBtn) addGalleryBtn.classList.add('hidden');
+
+        if (marketerHeader) {
+          marketerHeader.classList.remove('hidden');
+          marketerHeader.classList.add('flex');
+        }
+        if (marketerBadge) marketerBadge.textContent = `🤝 ${activeMarketerUser.name} (${activeMarketerUser.code})`;
+        if (marketerDash) marketerDash.classList.remove('hidden');
+        if (refInput) {
+          refInput.value = activeMarketerUser.code;
+          handleReferralCodeInput();
+        }
+        switchTab('entry');
+        renderMarketerDashboard();
+      } else {
+        if (loginBtn) loginBtn.classList.remove('hidden');
+        if (adminHeader) {
+          adminHeader.classList.add('hidden');
+          adminHeader.classList.remove('flex');
+        }
+        if (marketerHeader) {
+          marketerHeader.classList.add('hidden');
+          marketerHeader.classList.remove('flex');
+        }
+        if (marketerDash) marketerDash.classList.add('hidden');
+        if (kpiSection) kpiSection.classList.add('hidden');
+        if (navTabs) {
+          navTabs.classList.add('hidden');
+          navTabs.classList.remove('flex');
+        }
+        if (tabEntryBtn) tabEntryBtn.textContent = 'Sipariş Formu';
+        if (schoolHint) schoolHint.classList.add('hidden');
+        if (addGalleryBtn) {
+          addGalleryBtn.classList.add('hidden');
+          addGalleryBtn.classList.remove('inline-flex');
+        }
+        switchTab('entry');
+      }
+      renderGallery();
+    }
+
+    // --- MOLDE HATIRA GALERİSİ FONKSİYONLARI ---
+    function loadGalleryFromStorage() {
+      try {
+        const raw = localStorage.getItem(GALLERY_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          galleryItems = Array.isArray(parsed) && parsed.length > 0 ? parsed : [...DEFAULT_GALLERY_ITEMS];
+        } else {
+          galleryItems = [...DEFAULT_GALLERY_ITEMS];
+        }
+      } catch (e) {
+        galleryItems = [...DEFAULT_GALLERY_ITEMS];
+      }
+    }
+
+    function initGalleryRealtimeListener() {
+      if (!db) return;
+      db.collection(GALLERY_COLLECTION)
+        .orderBy('timestamp', 'desc')
+        .onSnapshot(
+          snapshot => {
+            if (!snapshot.empty) {
+              const items = [];
+              snapshot.forEach(doc => {
+                const d = doc.data();
+                if (d && d.id) items.push(d);
+              });
+              galleryItems = items;
+              try { localStorage.setItem(GALLERY_STORAGE_KEY, JSON.stringify(galleryItems)); } catch (e) {}
+              renderGallery();
+            }
+          },
+          () => {}
+        );
+    }
+
+    function selectGallerySchool(encodedSchool) {
+      selectedGallerySchool = decodeURIComponent(encodedSchool);
+      renderGallery();
+    }
+
+    function renderGallery() {
+      const tabsEl = document.getElementById('gallerySchoolTabs');
+      const gridEl = document.getElementById('galleryPhotosGrid');
+      if (!tabsEl || !gridEl) return;
+
+      const schools = Array.from(new Set(galleryItems.map(item => item.schoolName).filter(Boolean)));
+      if (selectedGallerySchool !== 'ALL' && !schools.includes(selectedGallerySchool)) {
+        selectedGallerySchool = 'ALL';
+      }
+
+      const allCount = galleryItems.length;
+      const allBtnClass = selectedGallerySchool === 'ALL'
+        ? 'bg-[#6B4226] text-[#F9F6EE] border-[#6B4226] shadow-xs'
+        : 'bg-[#FAF8F5] text-[#6B4226] border-[#6B4226]/20 hover:bg-[#EBF8FE]';
+
+      let tabsHtml = `
+        <button
+          type="button"
+          onclick="selectGallerySchool('ALL')"
+          class="px-3.5 py-2 rounded-xl border text-xs font-extrabold transition ${allBtnClass}"
+        >
+          Tüm Okullar (${allCount})
+        </button>
+      `;
+
+      tabsHtml += schools.map(school => {
+        const count = galleryItems.filter(x => x.schoolName === school).length;
+        const isSelected = selectedGallerySchool === school;
+        const btnClass = isSelected
+          ? 'bg-[#6B4226] text-[#F9F6EE] border-[#6B4226] shadow-xs'
+          : 'bg-white text-[#6B4226] border-[#6B4226]/20 hover:bg-[#EBF8FE]';
+        return `
+          <button
+            type="button"
+            onclick="selectGallerySchool('${encodeURIComponent(school)}')"
+            class="px-3.5 py-2 rounded-xl border text-xs font-bold transition ${btnClass}"
+          >
+            🏫 ${school} (${count})
+          </button>
+        `;
+      }).join('');
+
+      tabsEl.innerHTML = tabsHtml;
+
+      const visiblePhotos = selectedGallerySchool === 'ALL'
+        ? galleryItems
+        : galleryItems.filter(x => x.schoolName === selectedGallerySchool);
+
+      if (visiblePhotos.length === 0) {
+        gridEl.innerHTML = `<div class="col-span-full py-8 text-center text-xs text-[#6B4226]/65">Bu okul için henüz hatıra fotoğrafı eklenmemiş.</div>`;
+        return;
+      }
+
+      gridEl.innerHTML = visiblePhotos.map(item => {
+        const safeFallback = item.fallback || 'https://placehold.co/600x450/EBF8FE/6B4226?text=Molde+At%C3%B6lye+Hat%C4%B1ras%C4%B1';
+        const safeCaption = (item.caption || 'Molde Atölye Etkinlik Hatırası').replace(/'/g, "\\'");
+        const safeSchool = (item.schoolName || '').replace(/'/g, "\\'");
+        return `
+          <div class="group relative bg-[#FAF8F5] rounded-2xl overflow-hidden border border-[#6B4226]/15 shadow-xs hover:border-[#8FD9FB] hover:shadow-md transition flex flex-col">
+            <div
+              onclick="openImageLightbox('${item.img}', '${safeSchool} — ${safeCaption}', '${safeFallback}')"
+              class="relative aspect-[4/3] w-full overflow-hidden cursor-pointer bg-[#EBF8FE]/40"
+            >
+              <img
+                src="${item.img}"
+                alt="${item.schoolName}"
+                onerror="this.onerror=null; this.src='${safeFallback}';"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
+              />
+              <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-[#6B4226]/85 text-[#F9F6EE] text-[10px] font-bold shadow">
+                🏫 ${item.schoolName}
+              </span>
+              <span class="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-white/90 text-[#6B4226] text-[10px] font-bold opacity-0 group-hover:opacity-100 transition shadow">
+                Büyüt
+              </span>
+            </div>
+            <div class="p-3 flex items-center justify-between gap-2">
+              <p class="text-xs font-semibold text-[#6B4226] line-clamp-1" title="${item.caption || ''}">${item.caption || 'Etkinlik Hatırası'}</p>
+              ${isAdminAuthenticated ? `
+                <button
+                  type="button"
+                  onclick="deleteGalleryPhoto('${item.id}')"
+                  title="Fotoğrafı Sil"
+                  class="px-2 py-1 rounded-lg bg-red-50 text-red-600 border border-red-200 text-[10px] font-bold hover:bg-red-100 shrink-0"
+                >Sil</button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openAddGalleryModal() {
+      const modal = document.getElementById('addGalleryModal');
+      const datalist = document.getElementById('gallerySchoolDatalist');
+      if (datalist) {
+        const combinedSchools = Array.from(new Set([
+          ...orders.map(o => o.schoolName),
+          ...galleryItems.map(g => g.schoolName)
+        ].filter(Boolean)));
+        datalist.innerHTML = combinedSchools.map(s => `<option value="${s}">`).join('');
+      }
+      const fileInp = document.getElementById('galleryFileInput');
+      const urlInp = document.getElementById('galleryUrlInput');
+      const capInp = document.getElementById('galleryCaptionInput');
+      if (fileInp) fileInp.value = '';
+      if (urlInp) urlInp.value = '';
+      if (capInp) capInp.value = '';
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeAddGalleryModal() {
+      const modal = document.getElementById('addGalleryModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function handleGalleryFileSelect(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxW = 900;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.8);
+          const urlInp = document.getElementById('galleryUrlInput');
+          if (urlInp) urlInp.value = compressedDataUrl;
+        };
+        img.src = evt.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleAddGalleryPhoto(e) {
+      e.preventDefault();
+      const rawSchool = document.getElementById('gallerySchoolInput')?.value || '';
+      const normSchool = normalizeSchoolName(rawSchool);
+      const caption = (document.getElementById('galleryCaptionInput')?.value || '').trim();
+      const imgUrl = (document.getElementById('galleryUrlInput')?.value || '').trim();
+
+      if (!normSchool || !imgUrl) {
+        showToast('Lütfen Okul Adı ve Fotoğraf alanlarını doldurun.', 'error');
+        return;
+      }
+
+      const newPhoto = {
+        id: 'GAL-' + Date.now(),
+        timestamp: Date.now(),
+        schoolName: normSchool,
+        caption: caption || `${normSchool} Etkinlik Hatırası`,
+        img: imgUrl
+      };
+
+      galleryItems.unshift(newPhoto);
+      selectedGallerySchool = normSchool;
+      try { localStorage.setItem(GALLERY_STORAGE_KEY, JSON.stringify(galleryItems)); } catch (err) {}
+
+      if (db) {
+        db.collection(GALLERY_COLLECTION).doc(newPhoto.id).set(newPhoto).catch(() => {});
+      }
+
+      renderGallery();
+      closeAddGalleryModal();
+      showToast(`${normSchool} galerisine fotoğraf eklendi!`);
+    }
+
+    function deleteGalleryPhoto(id) {
+      galleryItems = galleryItems.filter(item => item.id !== id);
+      try { localStorage.setItem(GALLERY_STORAGE_KEY, JSON.stringify(galleryItems)); } catch (err) {}
+      if (db) {
+        db.collection(GALLERY_COLLECTION).doc(id).delete().catch(() => {});
+      }
+      renderGallery();
+      showToast('Hatıra fotoğrafı silindi.');
+    }
+
+    function openAdminLoginModal() {
+      const modal = document.getElementById('adminLoginModal');
+      const userInp = document.getElementById('adminUsernameInput');
+      const passInp = document.getElementById('adminPasswordInput');
+      const errBox = document.getElementById('adminLoginError');
+      if (errBox) errBox.classList.add('hidden');
+      if (userInp) userInp.value = '';
+      if (passInp) passInp.value = '';
+      if (modal) modal.classList.remove('hidden');
+      setTimeout(() => { if (userInp) userInp.focus(); }, 50);
+    }
+
+    function closeAdminLoginModal() {
+      const modal = document.getElementById('adminLoginModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    const byId=id=>document.getElementById(id)
+    function loginNotice(message){
+      byId('adminLoginError').textContent=message
+      byId('adminLoginError').classList.remove('hidden')
+    }
+    async function handleAdminLogin(e){
+      e.preventDefault()
+      const submit=e.target.querySelector('button[type=submit]')
+      submit.disabled=true
+      try {
+        await firebase.auth().setPersistence(firebase.auth.Auth.Persistence.SESSION)
+        await firebase.auth().signInWithEmailAndPassword(byId('adminUsernameInput').value.trim(),byId('adminPasswordInput').value)
+        byId('adminPasswordInput').value=''
+      }catch{loginNotice('Giriş yapılamadı. E-posta, şifre ve bağlantınızı kontrol edin.')}
+      finally{submit.disabled=false}
+    }
+    async function logoutAdmin(){
+      document.body.classList.add('locked')
+      try{await firebase.auth().signOut()}finally{location.replace('/')}
+    }
+    async function startPanel(user){
+      if(!user){
+        if(isAdminAuthenticated||activeMarketerUser){location.reload();return}
+        openAdminLoginModal()
+        return
+      }
+      try{
+        const snap=await db.collection('molde_roles').doc(user.uid).get({source:'server'})
+        const role=snap.data()
+        if(!role||!(role.role==='admin'||(role.role==='team'&&role.marketerId))){
+          await firebase.auth().signOut()
+          loginNotice('Bu hesabın yönetim veya ekip yetkisi bulunmuyor.')
+          return
+        }
+        if(firebase.auth().currentUser?.uid!==user.uid)return
+        isAdminAuthenticated=role.role==='admin'
+        if(!isAdminAuthenticated){
+          activeMarketerUser={...role,id:role.marketerId}
+          marketers=[activeMarketerUser]
+          document.body.classList.add('teamOnly')
+          byId('teamRequest').href='/?ekip='+encodeURIComponent(role.code)
+        }
+        byId('adminLoginModal').classList.add('hidden')
+        document.body.classList.remove('locked')
+        setLocation('quick');setLocation('arc')
+        buildProductInputs()
+        byId('eventDateInput').value=getTodayIsoDate()
+        selectActivity('Taş Biblo Boyama')
+        applyRoleState()
+        renderAll()
+        initCloudRealtimeListener()
+        if(isAdminAuthenticated){
+          initGalleryRealtimeListener()
+          initMarketersRealtimeListener()
+          db.collection('molde_requests').where('status','==','approved').onSnapshot(s=>{
+            s.forEach(doc=>{const d=doc.data();oldRequestLocations.set('ORD-REQ-'+doc.id,{district:d.district,province:d.province})})
+            renderAll()
+          })
+          db.collection('molde_requests').where('status','==','pending').onSnapshot(s=>{
+            byId('tabBtn-requests').textContent='Öğretmen Talepleri ('+s.size+')'
+            if(!byId('view-requests').classList.contains('hidden'))loadRequests()
+          })
+        }
+        db.collection('molde_roles').doc(user.uid).onSnapshot(next=>{
+          if(!next.metadata.fromCache&&(!next.exists||next.data().role!==role.role||next.data().marketerId!==role.marketerId))logoutAdmin()
+        },()=>logoutAdmin())
+      }catch{await firebase.auth().signOut();loginNotice('Yetki doğrulanamadı. Firebase ayarlarını ve internet bağlantısını kontrol edin.')}
+    }
+    function initMarketersRealtimeListener() {
+      if (!db) return;
+      db.collection(MARKETERS_COLLECTION).onSnapshot(
+        snapshot => {
+          const list = [];
+          snapshot.forEach(doc => {
+            const d = doc.data();
+            if(d&&d.id){delete d.password;list.push(d)}
+          });
+          marketers = list;
+          
+
+          if (activeMarketerUser) {
+            const refreshed = marketers.find(m => m.id === activeMarketerUser.id);
+            if (refreshed) activeMarketerUser = refreshed;
+          }
+          handleReferralCodeInput();
+          renderAll();
+        },
+        () => {}
+      );
+    }
+
+    function handleReferralCodeInput() {
+      const inp = document.getElementById('referralCodeInput');
+      const feedback = document.getElementById('referralCodeFeedback');
+      if (!inp || !feedback) return;
+      const code = (inp.value || '').trim().toLocaleUpperCase('tr-TR');
+      if (!code) {
+        feedback.className = 'mt-1.5 text-[11px] text-[#6B4226]/70';
+        feedback.textContent = 'Pazarlama ekibi verdiyse giriniz';
+        return;
+      }
+      const match = marketers.find(m => (m.code || '').toLocaleUpperCase('tr-TR') === code);
+      if (match) {
+        feedback.className = 'mt-1.5 text-[11px] font-bold text-emerald-700';
+        feedback.textContent = `✓ ${match.name} tanımlandı`;
+      } else {
+        feedback.className = 'mt-1.5 text-[11px] font-semibold text-amber-700';
+        feedback.textContent = 'Kod kontrol ediliyor (kayıtlı değilse bireysel yazılır)';
+      }
+    }
+
+    function openMarketerFormModal(editId = '') {
+      const modal = document.getElementById('marketerFormModal');
+      const title = document.getElementById('marketerModalTitle');
+      document.getElementById('mktEditIdInput').value = '';
+      document.getElementById('mktNameInput').value = '';
+      document.getElementById('mktCodeInput').value = '';
+      document.getElementById('mktRateInput').value = 20;
+      byId('teamUid').value='';
+
+
+      if (editId) {
+        const m = marketers.find(x => x.id === editId);
+        if (m) {
+          title.textContent = '✏️ Pazarlama Ekibini Düzenle';
+          document.getElementById('mktEditIdInput').value = m.id;
+          document.getElementById('mktNameInput').value = m.name || '';
+          document.getElementById('mktCodeInput').value = m.code || '';
+          document.getElementById('mktRateInput').value = m.commissionPerItem ?? 20;
+          byId('teamUid').value=m.authUid||'';
+
+        }
+      } else {
+        title.textContent = '🤝 Yeni Pazarlama Ekibi Tanımla';
+      }
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeMarketerFormModal() {
+      const modal = document.getElementById('marketerFormModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    async function handleSaveMarketer(e) {
+      e.preventDefault();
+      const editId = document.getElementById('mktEditIdInput').value;
+      const name = document.getElementById('mktNameInput').value.trim();
+      const code = document.getElementById('mktCodeInput').value.trim().toLocaleUpperCase('tr-TR');
+      const rate = Math.max(0, Number(document.getElementById('mktRateInput').value) || 0);
+      const authUid=byId('teamUid').value.trim()
+      if(!name||!code||/[<>"']/.test(name+code)||authUid.includes('/')||authUid.length>128){
+        showToast('Ekip adı, kodu ve UID bilgisini kontrol edin.','error');return
+      }
+      const duplicateCode = marketers.find(m => m.code === code && m.id !== editId);
+      if (duplicateCode) {
+        showToast(`"${code}" referans kodu zaten başka bir ekipte kullanılıyor!`, 'error');
+        return;
+      }
+
+      const record = {
+        id: editId || ('MKT-' + Date.now()),
+        name,
+        code,
+        commissionPerItem: rate,
+        authUid,
+        updatedAt: Date.now()
+      };
+
+      const old=marketers.find(m=>m.id===editId)
+      try{
+        await db.runTransaction(async tx=>{
+          const roles=db.collection('molde_roles')
+          const next=authUid?(await tx.get(roles.doc(authUid))).data():null
+          if(next&&(next.role!=='team'||next.marketerId!==record.id))throw Error()
+          if(old?.authUid&&old.authUid!==authUid){
+            const previous=await tx.get(roles.doc(old.authUid))
+            if(previous.data()?.marketerId===record.id)tx.delete(previous.ref)
+          }
+          if(authUid)tx.set(roles.doc(authUid),{role:'team',marketerId:record.id,name,code,commissionPerItem:rate})
+          tx.set(db.collection(MARKETERS_COLLECTION).doc(record.id),record)
+        })
+      }catch{showToast('Kayıt yapılamadı. Ekip UID’sini ve yetkileri kontrol edin.','error');return}
+      // Bu ekibin koduyla girilmiş mevcut siparişlerin isim/komisyon bilgilerini de senkronize et
+      orders.forEach(o => {
+        if ((o.referralCode || '').toLocaleUpperCase('tr-TR') === code) {
+          o.marketerId = record.id;
+          o.marketerName = record.name;
+          o.commissionRate = rate;
+          o.commissionAmount = Number(o.totalQty || 0) * rate;
+          saveOrdersAndSync(o);
+        }
+      });
+
+      
+
+
+      closeMarketerFormModal();
+      renderAll();
+      showToast(`${name} (${code}) kaydedildi!`);
+    }
+
+    function markMarketerCommissionsPaid(marketerId) {
+      let count = 0;
+      orders.forEach(o => {
+        const belongs = o.marketerId === marketerId || (o.referralCode && marketers.find(m => m.id === marketerId)?.code === o.referralCode);
+        if (belongs && !o.commissionPaid && Number(o.commissionAmount || 0) > 0) {
+          o.commissionPaid = true;
+          o.commissionPaidAt = Date.now();
+          saveOrdersAndSync(o);
+          count++;
+        }
+      });
+      if (count > 0) {
+        renderAll();
+        showToast(`${count} siparişin komisyon ödemesi tamamlandı olarak işaretlendi.`);
+      } else {
+        showToast('Ödeme bekleyen komisyon bulunmuyor.');
+      }
+    }
+
+    async function deleteMarketer(id){
+      const m=marketers.find(m=>m.id===id)
+      if(!m||!confirm('Ekip kaydı ve ekip erişimi kaldırılsın mı?'))return
+      try{
+        await db.runTransaction(async tx=>{
+          if(m.authUid){
+            const r=await tx.get(db.collection('molde_roles').doc(m.authUid))
+            if(r.data()?.marketerId===id)tx.delete(r.ref)
+          }
+          tx.delete(db.collection(MARKETERS_COLLECTION).doc(id))
+        })
+        showToast('Ekip kaldırıldı.')
+      }catch{showToast('Ekip kaldırılamadı.','error')}
+    }
+    function copyMarketerCode() {
+      if (!activeMarketerUser?.code) return;
+      const temp = document.createElement('textarea');
+      temp.value = activeMarketerUser.code;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast(`Referans kodunuz (${activeMarketerUser.code}) kopyalandı!`);
+    }
+
+    function renderMarketerDashboard() {
+      if (!activeMarketerUser) return;
+      const code = (activeMarketerUser.code || '').toLocaleUpperCase('tr-TR');
+      const rate = Number(activeMarketerUser.commissionPerItem ?? 20);
+
+      document.getElementById('mktDashTitle').textContent = `${activeMarketerUser.name} — Sipariş ve Komisyon Özeti`;
+      document.getElementById('mktDashCodeText').textContent = code;
+      document.getElementById('mktKpiRateNote').textContent = `Ürün başı: ${formatCurrency(rate)}`;
+
+      const myOrders = orders.filter(o => o.marketerId === activeMarketerUser.id || (o.referralCode || '').toLocaleUpperCase('tr-TR') === code);
+      const uniqueSchools = new Set(myOrders.map(o => o.schoolName));
+      let totalItems = 0;
+      let pendingComm = 0;
+      let paidComm = 0;
+
+      myOrders.forEach(o => {
+        const qty = Number(o.totalQty || 0);
+        const comm = Number(o.commissionAmount ?? (qty * rate));
+        totalItems += qty;
+        if (o.commissionPaid) paidComm += comm;
+        else pendingComm += comm;
+      });
+
+      document.getElementById('mktKpiSchools').textContent = `${uniqueSchools.size} Okul / ${myOrders.length} Sınıf`;
+      document.getElementById('mktKpiItems').textContent = `${totalItems} adet`;
+      document.getElementById('mktKpiPendingComm').textContent = formatCurrency(pendingComm);
+      document.getElementById('mktKpiPaidComm').textContent = formatCurrency(paidComm);
+
+      const tbody = document.getElementById('marketerOrdersTableBody');
+      const emptyEl = document.getElementById('emptyMarketerOrders');
+
+      if (myOrders.length === 0) {
+        tbody.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+      } else {
+        emptyEl.classList.add('hidden');
+        tbody.innerHTML = myOrders.map(o => {
+          const qty = Number(o.totalQty || 0);
+          const comm = Number(o.commissionAmount ?? (qty * rate));
+          const statusBadge = o.commissionPaid
+            ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">✓ Komisyon Ödendi</span>'
+            : '<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">⏳ Ödeme Bekliyor</span>';
+          return `
+            <tr class="hover:bg-[#FAF8F5]">
+              <td class="px-3 py-2.5 text-xs">${formatDisplayDate(o.eventDate)}</td>
+              <td class="px-3 py-2.5 font-bold text-[#6B4226]">${o.schoolName}</td>
+              <td class="px-3 py-2.5 font-semibold">${o.className}</td>
+              <td class="px-3 py-2.5 text-xs">${o.activityType}</td>
+              <td class="px-3 py-2.5 text-right font-bold">${qty} adet</td>
+              <td class="px-3 py-2.5 text-right font-extrabold text-emerald-700">${formatCurrency(comm)}</td>
+              <td class="px-3 py-2.5 text-center">${statusBadge}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+    }
+
+    function switchTab(tabName) {
+      const views = ['entry', 'classes', 'schools', 'marketers', 'archive', 'requests'];
+      views.forEach(v => {
+        const viewEl = document.getElementById(`view-${v}`);
+        const btnEl = document.getElementById(`tabBtn-${v}`);
+        if (viewEl) {
+          if (v === tabName) viewEl.classList.remove('hidden');
+          else viewEl.classList.add('hidden');
+        }
+        if (btnEl) {
+          if (v === tabName) {
+            btnEl.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#6B4226] text-[#F9F6EE] shadow-sm transition';
+          } else {
+            btnEl.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-[#6B4226] border border-[#6B4226]/20 hover:bg-[#FAF8F5] transition';
+          }
+        }
+      });
+    }
+
+    function openSheetsModal() {
+      const modal = document.getElementById('sheetsModal');
+      const inp = document.getElementById('webhookUrlInput');
+      if (inp) inp.value = (isAdminAuthenticated?localStorage.getItem(WEBHOOK_KEY):null) || '';
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeSheetsModal() {
+      const modal = document.getElementById('sheetsModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function saveWebhookUrl() {
+      const inp = document.getElementById('webhookUrlInput');
+      const url = (inp?.value || '').trim();
+      if (url) {
+        localStorage.setItem(WEBHOOK_KEY, url);
+        showToast('E-Tablo bağlantısı kaydedildi.');
+      } else {
+        localStorage.removeItem(WEBHOOK_KEY);
+        showToast('E-Tablo bağlantısı kaldırıldı.');
+      }
+      updateSyncBadge();
+      closeSheetsModal();
+    }
+
+    function pushToGoogleSheets(webhookUrl) {
+      if (!webhookUrl) return;
+      fetch(webhookUrl, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ orders })
+      }).catch(() => {});
+    }
+
+    function openClearAllModal() {
+      const modal = document.getElementById('clearAllModal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeClearAllModal() {
+      const modal = document.getElementById('clearAllModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function handleSchoolNameInput() {
+      const inp = document.getElementById('schoolNameInput');
+      const badge = document.getElementById('schoolQuickStatus');
+      if (!inp || !badge) return;
+      const val = normalizeSchoolName(inp.value);
+      if (!val) {
+        badge.textContent = 'Yeni Okul';
+        return;
+      }
+      const wanted=schoolKey({schoolName:val,...readLocation('quick')})
+      const existingCount = orders.filter(o => schoolKey(o) === wanted && o.status !== 'Ödendi').length;
+      badge.textContent = existingCount > 0 ? `${existingCount} aktif şube mevcut` : 'Yeni Okul';
+    }
+
+    function renderAll() {
+      const activeOrders = orders.filter(o => o.status !== 'Ödendi');
+      const archivedOrders = orders.filter(o => o.status === 'Ödendi');
+
+      const activeBadge = document.getElementById('badgeActiveClasses');
+      const archiveBadge = document.getElementById('badgeArchiveClasses');
+      const marketersBadge = document.getElementById('badgeMarketersCount');
+      if (activeBadge) activeBadge.textContent = activeOrders.length;
+      if (archiveBadge) archiveBadge.textContent = groupSchools(archivedOrders).size;
+      if (marketersBadge) marketersBadge.textContent = marketers.length;
+
+      if (activeMarketerUser) {
+        renderMarketerDashboard();
+      }
+
+      const uniqueSchools = groupSchools(activeOrders);
+      let totalSingle = 0;
+      let totalSet = 0;
+      let totalRevenue = 0;
+
+      activeOrders.forEach(o => {
+        totalSingle += Number(o.singleQty || 0);
+        totalSet += Number(o.setQty || 0);
+        totalRevenue += Number(o.totalAmount || 0);
+      });
+
+      const kpiSchools = document.getElementById('kpiActiveSchools');
+      const kpiClasses = document.getElementById('kpiActiveClasses');
+      const kpiItems = document.getElementById('kpiTotalItems');
+      const kpiSub = document.getElementById('kpiItemBreakdown');
+      const kpiRev = document.getElementById('kpiTotalRevenue');
+
+      if (kpiSchools) kpiSchools.textContent = uniqueSchools.size;
+      if (kpiClasses) kpiClasses.textContent = activeOrders.length;
+      if (kpiItems) kpiItems.textContent = totalSingle + totalSet;
+      if (kpiSub) kpiSub.textContent = `${totalSingle} tekli • ${totalSet} set`;
+      if (kpiRev) kpiRev.textContent = formatCurrency(totalRevenue);
+
+      if (!isAdminAuthenticated) return;
+
+      const datalist = document.getElementById('schoolDatalist');
+      if (datalist) {
+        const allSchools = Array.from(new Set(orders.map(o => o.schoolName)));
+        datalist.innerHTML = allSchools.map(s => `<option value="${s}">`).join('');
+      }
+
+      const schoolFilter = document.getElementById('schoolFilterSelect');
+      const currentFilter = schoolFilter ? schoolFilter.value : 'ALL';
+      if (schoolFilter) {
+        schoolFilter.replaceChildren(new Option('Tüm Aktif Okullar ('+uniqueSchools.size+')','ALL'))
+        for(const [key,list] of uniqueSchools){
+          schoolFilter.add(new Option(list[0].schoolName+' · '+placeLabel(list[0]),key))
+        }
+        if(uniqueSchools.has(currentFilter))schoolFilter.value=currentFilter
+      }
+
+      const activeBody = document.getElementById('activeClassesTableBody');
+      const activeEmpty = document.getElementById('emptyActiveClasses');
+      if (activeBody) {
+        const filtered = uniqueSchools.has(currentFilter)
+          ? activeOrders.filter(o => schoolKey(o) === currentFilter)
+          : activeOrders;
+
+        if (filtered.length === 0) {
+          activeBody.innerHTML = '';
+          if (activeEmpty) activeEmpty.classList.remove('hidden');
+        } else {
+          if (activeEmpty) activeEmpty.classList.add('hidden');
+          activeBody.innerHTML = filtered.map(o => {
+            const parts = [];
+            SINGLE_ITEMS.forEach(it => {
+              const q = o.singleCounts?.[it.key] || 0;
+              if (q > 0) parts.push(`${it.label}: <b>${q}</b>`);
+            });
+            SET_ITEMS.forEach(it => {
+              const q = o.setCounts?.[it.key] || 0;
+              if (q > 0) parts.push(`${it.label}: <b>${q}</b>`);
+            });
+            const teamBadge = /^ORD-REQ-[a-f0-9-]{36}$/.test(o.id)
+              ? `<button type="button" style="color:#096b62;font-size:12px;font-weight:700;text-decoration:underline" onclick="showRequestContact(this,'${o.id.slice(8)}')">Öğretmen iletişimi</button>${o.marketerId?`<div class="text-xs">${o.marketerName} (${o.referralCode}) · ${formatCurrency(o.commissionAmount)}</div>`:''}`
+              : o.marketerName
+              ? `<span class="inline-block px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold">🤝 ${o.marketerName} (${o.referralCode})</span><div class="text-[10px] font-bold text-emerald-700 mt-0.5">Komisyon: ${formatCurrency(o.commissionAmount)}</div>`
+              : (o.referralCode
+                ? `<span class="inline-block px-2 py-0.5 rounded-md bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-bold">Kod: ${o.referralCode}</span>`
+                : `<span class="text-xs text-gray-400">Doğrudan / Bireysel</span>`);
+
+            return `
+              <tr class="hover:bg-[#FAF8F5] transition">
+                <td class="px-4 py-3 font-medium text-xs">${formatDisplayDate(o.eventDate)}</td>
+                <td class="px-4 py-3 font-bold">${o.schoolName}<small class="block font-normal">${placeLabel(o)}</small></td>
+                <td class="px-4 py-3 font-bold text-[#6B4226]">${o.className}</td>
+                <td class="px-4 py-3">${teamBadge}</td>
+                <td class="px-4 py-3 text-xs">${o.activityType}</td>
+                <td class="px-4 py-3 text-xs text-gray-600 max-w-xs">${parts.join(', ') || '-'}</td>
+                <td class="px-4 py-3 text-right font-bold">${o.totalQty} adet</td>
+                <td class="px-4 py-3 text-right font-extrabold text-[#6B4226]">${formatCurrency(o.totalAmount)}</td>
+                <td class="px-4 py-3 text-center no-print">
+                  <div class="inline-flex items-center gap-1.5">
+                    <button type="button" onclick="openEditOrderModal('${o.id}')" class="px-2.5 py-1 rounded-lg bg-[#EBF8FE] text-[#6B4226] border border-[#8FD9FB] text-xs font-bold hover:bg-[#d8f1fd] transition">✏️ Düzenle</button>
+                    <button type="button" onclick="markOrderPaid('${o.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition">Ödendi</button>
+                    <button type="button" onclick="deleteOrder('${o.id}')" class="px-2 py-1 rounded-lg bg-red-50 text-red-600 border border-red-200 text-xs font-bold hover:bg-red-100 transition">Sil</button>
+                  </div>
+                </td>
+              </tr>
+            `;
+          }).join('');
+        }
+      }
+
+      const schoolContainer = document.getElementById('schoolSummaryContainer');
+      const schoolEmpty = document.getElementById('emptySchoolSummary');
+      const workshopCard = document.getElementById('workshopMasterCard');
+      const workshopBody = document.getElementById('workshopMasterBody');
+      const workshopTotalBadge = document.getElementById('workshopMasterTotalBadge');
+
+      if (schoolContainer) {
+        if (activeOrders.length === 0) {
+          schoolContainer.innerHTML = '';
+          if (workshopCard) workshopCard.classList.add('hidden');
+          if (schoolEmpty) schoolEmpty.classList.remove('hidden');
+        } else {
+          if (schoolEmpty) schoolEmpty.classList.add('hidden');
+
+          // Genel Atölye Kalıp Döküm Özeti (Tüm Aktif Okullar Birleşik)
+          if (workshopCard && workshopBody && workshopTotalBadge) {
+            workshopCard.classList.remove('hidden');
+            const globalSingle = {};
+            const globalSet = {};
+            let dokumStarCount = 0;
+
+            activeOrders.forEach(o => {
+              if (o.activityType === 'Taş Biblo Döküm') {
+                dokumStarCount += Number(o.singleQty || 0);
+              }
+              SINGLE_ITEMS.forEach(it => {
+                const q = o.singleCounts?.[it.key] || 0;
+                if (q > 0) globalSingle[it.label] = (globalSingle[it.label] || 0) + q;
+              });
+              SET_ITEMS.forEach(it => {
+                const q = o.setCounts?.[it.key] || 0;
+                if (q > 0) globalSet[it.label] = (globalSet[it.label] || 0) + q;
+              });
+            });
+
+            workshopTotalBadge.textContent = `${totalSingle + totalSet} Ürün (${totalSingle} Tekli, ${totalSet} Set)`;
+
+            const globalSingleHtml = Object.entries(globalSingle)
+              .map(([lbl, cnt]) => `<span class="px-3 py-1.5 rounded-xl bg-[#EBF8FE] border border-[#8FD9FB]/60 text-[#6B4226] text-xs font-extrabold">${lbl}: ${cnt} adet</span>`)
+              .join('');
+
+            const globalSetHtml = Object.entries(globalSet)
+              .map(([lbl, cnt]) => `<span class="px-3 py-1.5 rounded-xl bg-[#F3ECE7] border border-[#6B4226]/20 text-[#6B4226] text-xs font-extrabold">${lbl}: ${cnt} adet</span>`)
+              .join('');
+
+            workshopBody.innerHTML = `
+              ${dokumStarCount > 0 ? `
+                <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-950 flex items-center justify-between">
+                  <span>⭐ Taş Biblo Döküm Etkinliği Sabit Ürünü (Yıldız Mumluk):</span>
+                  <span class="text-sm font-extrabold">${dokumStarCount} adet</span>
+                </div>
+              ` : ''}
+              ${globalSingleHtml ? `
+                <div>
+                  <div class="text-[11px] font-bold uppercase text-[#6B4226]/70 mb-2">Tekli Modeller Toplam Döküm Adetleri (${totalSingle} adet)</div>
+                  <div class="flex flex-wrap gap-2">${globalSingleHtml}</div>
+                </div>
+              ` : ''}
+              ${globalSetHtml ? `
+                <div>
+                  <div class="text-[11px] font-bold uppercase text-[#6B4226]/70 mb-2">Dekoratif Setler Toplam Döküm Adetleri (${totalSet} adet)</div>
+                  <div class="flex flex-wrap gap-2">${globalSetHtml}</div>
+                </div>
+              ` : ''}
+            `;
+          }
+
+          schoolContainer.innerHTML = Array.from(uniqueSchools,([key, list]) => {
+            const school = list[0].schoolName+' · '+placeLabel(list[0])
+            const sumSingle = list.reduce((acc, x) => acc + Number(x.singleQty || 0), 0);
+            const sumSet = list.reduce((acc, x) => acc + Number(x.setQty || 0), 0);
+            const sumQty = sumSingle + sumSet;
+            const sumAmt = list.reduce((acc, x) => acc + Number(x.totalAmount || 0), 0);
+
+            const dates = Array.from(new Set(list.map(x => formatDisplayDate(x.eventDate)))).join(', ');
+            const activities = Array.from(new Set(list.map(x => x.activityType))).join(' / ');
+            const classesList = list.map(x => `${x.className} (${x.totalQty} ad. - ${formatCurrency(x.totalAmount)})`).join(' • ');
+            const schoolMarketers = Array.from(new Set(list.map(x => x.marketerName).filter(Boolean))).join(', ');
+            const schoolCommTotal = list.reduce((acc, x) => acc + Number(x.commissionAmount || 0), 0);
+
+            const singleTotals = {};
+            const setTotals = {};
+            list.forEach(o => {
+              SINGLE_ITEMS.forEach(it => {
+                const q = o.singleCounts?.[it.key] || 0;
+                if (q > 0) singleTotals[it.label] = (singleTotals[it.label] || 0) + q;
+              });
+              SET_ITEMS.forEach(it => {
+                const q = o.setCounts?.[it.key] || 0;
+                if (q > 0) setTotals[it.label] = (setTotals[it.label] || 0) + q;
+              });
+            });
+
+            const singleBadges = Object.entries(singleTotals)
+              .map(([lbl, cnt]) => `<span class="px-2.5 py-1 rounded-lg bg-[#EBF8FE] text-[#6B4226] text-xs font-bold">${lbl}: ${cnt}</span>`)
+              .join('');
+
+            const setBadges = Object.entries(setTotals)
+              .map(([lbl, cnt]) => `<span class="px-2.5 py-1 rounded-lg bg-[#F3ECE7] text-[#6B4226] text-xs font-bold">${lbl}: ${cnt}</span>`)
+              .join('');
+
+            const encodedSchool = encodeURIComponent(key).replaceAll("'","%27");
+
+            return `
+              <div class="bg-white rounded-2xl border border-[#6B4226]/15 p-5 shadow-sm flex flex-col justify-between space-y-4">
+                <div>
+                  <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-[#6B4226]/10">
+                    <div>
+                      <div class="flex flex-wrap items-center gap-2">
+                        <h3 class="text-base font-extrabold text-[#6B4226]">${school}</h3>
+                        <span class="px-2 py-0.5 rounded-md bg-[#FAF8F5] border border-[#6B4226]/15 text-[11px] font-bold text-[#6B4226]">📅 ${dates}</span>
+                        ${schoolMarketers ? `<span class="px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-[11px] font-bold text-emerald-800">🤝 ${schoolMarketers} (${formatCurrency(schoolCommTotal)})</span>` : ''}
+                      </div>
+                      <p class="text-xs text-[#6B4226]/70 mt-1">${activities} • <strong>${list.length} Şube</strong> (${sumSingle} tekli, ${sumSet} set • Toplam ${sumQty} ürün)</p>
+                    </div>
+                    <div class="text-right">
+                      <div class="text-[11px] font-bold uppercase text-[#6B4226]/65">Okul Toplam Tahsilat</div>
+                      <div class="text-xl font-extrabold text-[#6B4226]">${formatCurrency(sumAmt)}</div>
+                    </div>
+                  </div>
+
+                  <div class="mt-3 p-2.5 rounded-xl bg-[#FAF8F5] border border-[#6B4226]/10 text-xs text-[#6B4226]/85">
+                    <span class="font-bold text-[#6B4226]">Şubeler:</span> ${classesList}
+                  </div>
+
+                  ${singleBadges ? `
+                    <div class="mt-3">
+                      <div class="text-[11px] font-bold uppercase text-[#6B4226]/65 mb-1.5">Tekli Obje Dökümü (${sumSingle} adet)</div>
+                      <div class="flex flex-wrap gap-1.5">${singleBadges}</div>
+                    </div>
+                  ` : ''}
+
+                  ${setBadges ? `
+                    <div class="mt-3">
+                      <div class="text-[11px] font-bold uppercase text-[#6B4226]/65 mb-1.5">Dekoratif Set Dökümü (${sumSet} adet)</div>
+                      <div class="flex flex-wrap gap-1.5">${setBadges}</div>
+                    </div>
+                  ` : ''}
+                </div>
+
+                <div class="pt-3 border-t border-[#6B4226]/10 flex items-center justify-between gap-2 no-print">
+                  <button type="button" onclick="window.print()" class="px-3 py-2 rounded-xl bg-[#FAF8F5] text-[#6B4226] border border-[#6B4226]/20 text-xs font-bold hover:bg-[#F3ECE7] transition">
+                    🖨 Okul Fişini Yazdır
+                  </button>
+                  <button type="button" onclick="markSchoolPaid('${encodedSchool}')" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 shadow-xs transition">
+                    ✓ Tüm Okulu Ödendi Yap
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      // Pazarlama Ekipleri Yönetim Kartlarını Render Et
+      const mktContainer = document.getElementById('marketersCardsContainer');
+      const mktEmpty = document.getElementById('emptyMarketersState');
+      if (mktContainer && mktEmpty) {
+        if (marketers.length === 0) {
+          mktContainer.innerHTML = '';
+          mktEmpty.classList.remove('hidden');
+        } else {
+          mktEmpty.classList.add('hidden');
+          mktContainer.innerHTML = marketers.map(m => {
+            const code = (m.code || '').toLocaleUpperCase('tr-TR');
+            const rate = Number(m.commissionPerItem ?? 20);
+            const teamOrders = orders.filter(o => o.marketerId === m.id || (o.referralCode || '').toLocaleUpperCase('tr-TR') === code);
+            const uniqueSchools = Array.from(new Set(teamOrders.map(o => o.schoolName)));
+            let totalQty = 0;
+            let pendingComm = 0;
+            let paidComm = 0;
+
+            teamOrders.forEach(o => {
+              const q = Number(o.totalQty || 0);
+              const c = Number(o.commissionAmount ?? (q * rate));
+              totalQty += q;
+              if (o.commissionPaid) paidComm += c;
+              else pendingComm += c;
+            });
+
+            return `
+              <div class="bg-[#FAF8F5] rounded-2xl border border-[#6B4226]/20 p-5 flex flex-col justify-between space-y-4">
+                <div>
+                  <div class="flex items-start justify-between gap-2 pb-3 border-b border-[#6B4226]/10">
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <h3 class="text-base font-extrabold text-[#6B4226]">${m.name}</h3>
+                        <span class="px-2.5 py-0.5 rounded-md bg-[#EBF8FE] border border-[#8FD9FB] text-xs font-extrabold text-[#6B4226]">Kod: ${code}</span>
+                      </div>
+                      <p class="text-xs text-[#6B4226]/70 mt-1">Firebase girişi: <strong>${m.authUid?'Bağlı':'Tanımlanmadı'}</strong> • Oran: <strong>${formatCurrency(rate)} / ürün</strong></p>
+                    </div>
+                    <div class="text-right">
+                      <div class="text-[10px] font-bold uppercase text-emerald-700">Ödenecek Komisyon</div>
+                      <div class="text-xl font-extrabold text-emerald-700">${formatCurrency(pendingComm)}</div>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-3 gap-2 mt-3 text-center">
+                    <div class="bg-white rounded-xl p-2.5 border border-[#6B4226]/10">
+                      <div class="text-[10px] font-bold text-[#6B4226]/65">Okul / Sınıf</div>
+                      <div class="text-sm font-extrabold text-[#6B4226]">${uniqueSchools.length} / ${teamOrders.length}</div>
+                    </div>
+                    <div class="bg-white rounded-xl p-2.5 border border-[#6B4226]/10">
+                      <div class="text-[10px] font-bold text-[#6B4226]/65">Toplam Ürün</div>
+                      <div class="text-sm font-extrabold text-[#6B4226]">${totalQty} ad.</div>
+                    </div>
+                    <div class="bg-white rounded-xl p-2.5 border border-[#6B4226]/10">
+                      <div class="text-[10px] font-bold text-[#6B4226]/65">Ödenen Komisyon</div>
+                      <div class="text-sm font-extrabold text-[#6B4226]">${formatCurrency(paidComm)}</div>
+                    </div>
+                  </div>
+
+                  ${uniqueSchools.length > 0 ? `
+                    <div class="mt-3 text-xs text-[#6B4226]/80 bg-white p-2.5 rounded-xl border border-[#6B4226]/10">
+                      <strong>Getirdiği Okullar:</strong> ${uniqueSchools.join(', ')}
+                    </div>
+                  ` : ''}
+                </div>
+
+                <div class="pt-3 border-t border-[#6B4226]/10 flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="openMarketerFormModal('${m.id}')" class="px-3 py-1.5 rounded-xl bg-white border border-[#6B4226]/20 text-xs font-bold text-[#6B4226] hover:bg-[#EBF8FE]">✏️ Düzenle</button>
+                    <button type="button" onclick="deleteMarketer('${m.id}')" class="px-2.5 py-1.5 rounded-xl bg-red-50 border border-red-200 text-xs font-bold text-red-600 hover:bg-red-100">Sil</button>
+                  </div>
+                  <button type="button" onclick="markMarketerCommissionsPaid('${m.id}')" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 shadow-xs transition">
+                    ✓ Komisyonu Ödendi Yap
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      renderArchive()
+    }
+
+    const locationsByCity={"Adana":["Aladağ","Ceyhan","Çukurova","Feke","İmamoğlu","Karaisalı","Karataş","Kozan","Pozantı","Saimbeyli","Sarıçam","Seyhan","Tufanbeyli","Yumurtalık","Yüreğir"],"Adıyaman":["Merkez","Besni","Çelikhan","Gerger","Gölbaşı","Kahta","Samsat","Sincik","Tut"],"Afyonkarahisar":["Merkez","Başmakçı","Bayat","Bolvadin","Çay","Çobanlar","Dazkırı","Dinar","Emirdağ","Evciler","Hocalar","İhsaniye","İscehisar","Kızılören","Sandıklı","Sinanpaşa","Sultandağı","Şuhut"],"Ağrı":["Merkez","Diyadin","Doğubayazıt","Eleşkirt","Hamur","Patnos","Taşlıçay","Tutak"],"Aksaray":["Ağaçören","Merkez","Eskil","Gülağaç","Güzelyurt","Ortaköy","Sarıyahşi","Sultanhanı"],"Amasya":["Merkez","Göynücek","Gümüşhacıköy","Hamamözü","Merzifon","Suluova","Taşova"],"Ankara":["Akyurt","Altındağ","Ayaş","Bala","Beypazarı","Çamlıdere","Çankaya","Çubuk","Elmadağ","Etimesgut","Evren","Gölbaşı","Güdül","Haymana","Kalecik","Kahramankazan","Keçiören","Kızılcahamam","Mamak","Nallıhan","Polatlı","Pursaklar","Sincan","Şereflikoçhisar","Yenimahalle"],"Antalya":["Akseki","Aksu","Alanya","Demre","Döşemealtı","Elmalı","Finike","Gazipaşa","Gündoğmuş","İbradı","Kaş","Kemer","Kepez","Konyaaltı","Korkuteli","Kumluca","Manavgat","Muratpaşa","Serik"],"Ardahan":["Merkez","Çıldır","Damal","Göle","Hanak","Posof"],"Artvin":["Ardanuç","Arhavi","Merkez","Borçka","Hopa","Kemalpaşa","Murgul","Şavşat","Yusufeli"],"Aydın":["Bozdoğan","Buharkent","Çine","Didim","Efeler","Germencik","İncirliova","Karacasu","Karpuzlu","Koçarlı","Köşk","Kuşadası","Kuyucak","Nazilli","Söke","Sultanhisar","Yenipazar"],"Balıkesir":["Altıeylül","Ayvalık","Balya","Bandırma","Bigadiç","Burhaniye","Dursunbey","Edremit","Erdek","Gömeç","Gönen","Havran","İvrindi","Karesi","Kepsut","Manyas","Marmara","Savaştepe","Sındırgı","Susurluk"],"Bartın":["Amasra","Merkez","Kurucaşile","Ulus"],"Batman":["Merkez","Beşiri","Gercüş","Hasankeyf","Kozluk","Sason"],"Bayburt":["Aydıntepe","Merkez","Demirözü"],"Bilecik":["Merkez","Bozüyük","Gölpazarı","İnhisar","Osmaneli","Pazaryeri","Söğüt","Yenipazar"],"Bingöl":["Adaklı","Merkez","Genç","Karlıova","Kiğı","Solhan","Yayladere","Yedisu"],"Bitlis":["Adilcevaz","Ahlat","Merkez","Güroymak","Hizan","Mutki","Tatvan"],"Bolu":["Merkez","Dörtdivan","Gerede","Göynük","Kıbrıscık","Mengen","Mudurnu","Seben","Yeniçağa"],"Burdur":["Ağlasun","Altınyayla","Bucak","Merkez","Çavdır","Çeltikçi","Gölhisar","Karamanlı","Kemer","Tefenni","Yeşilova"],"Bursa":["Büyükorhan","Gemlik","Gürsu","Harmancık","İnegöl","İznik","Karacabey","Keles","Kestel","Mudanya","Mustafakemalpaşa","Nilüfer","Orhaneli","Orhangazi","Osmangazi","Yenişehir","Yıldırım"],"Çanakkale":["Ayvacık","Bayramiç","Biga","Bozcaada","Çan","Merkez","Eceabat","Ezine","Gelibolu","Gökçeada","Lapseki","Yenice"],"Çankırı":["Atkaracalar","Bayramören","Merkez","Çerkeş","Eldivan","Ilgaz","Kızılırmak","Korgun","Kurşunlu","Orta","Şabanözü","Yapraklı"],"Çorum":["Alaca","Bayat","Boğazkale","Merkez","Dodurga","İskilip","Kargı","Laçin","Mecitözü","Oğuzlar","Ortaköy","Osmancık","Sungurlu","Uğurludağ"],"Denizli":["Acıpayam","Babadağ","Baklan","Bekilli","Beyağaç","Bozkurt","Buldan","Çal","Çameli","Çardak","Çivril","Güney","Honaz","Kale","Merkezefendi","Pamukkale","Sarayköy","Serinhisar","Tavas"],"Diyarbakır":["Bağlar","Bismil","Çermik","Çınar","Çüngüş","Dicle","Eğil","Ergani","Hani","Hazro","Kayapınar","Kocaköy","Kulp","Lice","Silvan","Sur","Yenişehir"],"Düzce":["Akçakoca","Cumayeri","Çilimli","Merkez","Gölyaka","Gümüşova","Kaynaşlı","Yığılca"],"Edirne":["Merkez","Enez","Havsa","İpsala","Keşan","Lalapaşa","Meriç","Süloğlu","Uzunköprü"],"Elazığ":["Ağın","Alacakaya","Arıcak","Baskil","Merkez","Karakoçan","Keban","Kovancılar","Maden","Palu","Sivrice"],"Erzincan":["Çayırlı","Merkez","İliç","Kemah","Kemaliye","Otlukbeli","Refahiye","Tercan","Üzümlü"],"Erzurum":["Aşkale","Aziziye","Çat","Hınıs","Horasan","İspir","Karaçoban","Karayazı","Köprüköy","Narman","Oltu","Olur","Palandöken","Pasinler","Pazaryolu","Şenkaya","Tekman","Tortum","Uzundere","Yakutiye"],"Eskişehir":["Alpu","Beylikova","Çifteler","Günyüzü","Han","İnönü","Mahmudiye","Mihalgazi","Mihalıççık","Odunpazarı","Sarıcakaya","Seyitgazi","Sivrihisar","Tepebaşı"],"Gaziantep":["Araban","İslahiye","Karkamış","Nizip","Nurdağı","Oğuzeli","Şahinbey","Şehitkamil","Yavuzeli"],"Giresun":["Alucra","Bulancak","Çamoluk","Çanakçı","Dereli","Doğankent","Espiye","Eynesil","Merkez","Görele","Güce","Keşap","Piraziz","Şebinkarahisar","Tirebolu","Yağlıdere"],"Gümüşhane":["Merkez","Kelkit","Köse","Kürtün","Şiran","Torul"],"Hakkari":["Çukurca","Derecik","Merkez","Şemdinli","Yüksekova"],"Hatay":["Altınözü","Antakya","Arsuz","Belen","Defne","Dörtyol","Erzin","Hassa","İskenderun","Kırıkhan","Kumlu","Payas","Reyhanlı","Samandağ","Yayladağı"],"Iğdır":["Aralık","Merkez","Karakoyunlu","Tuzluca"],"Isparta":["Aksu","Atabey","Eğirdir","Gelendost","Gönen","Merkez","Keçiborlu","Senirkent","Sütçüler","Şarkikaraağaç","Uluborlu","Yalvaç","Yenişarbademli"],"İstanbul":["Adalar","Arnavutköy","Ataşehir","Avcılar","Bağcılar","Bahçelievler","Bakırköy","Başakşehir","Bayrampaşa","Beşiktaş","Beykoz","Beylikdüzü","Beyoğlu","Büyükçekmece","Çatalca","Çekmeköy","Esenler","Esenyurt","Eyüpsultan","Fatih","Gaziosmanpaşa","Güngören","Kadıköy","Kağıthane","Kartal","Küçükçekmece","Maltepe","Pendik","Sancaktepe","Sarıyer","Silivri","Sultanbeyli","Sultangazi","Şile","Şişli","Tuzla","Ümraniye","Üsküdar","Zeytinburnu"],"İzmir":["Aliağa","Balçova","Bayındır","Bayraklı","Bergama","Beydağ","Bornova","Buca","Çeşme","Çiğli","Dikili","Foça","Gaziemir","Güzelbahçe","Karabağlar","Karaburun","Karşıyaka","Kemalpaşa","Kınık","Kiraz","Konak","Menderes","Menemen","Narlıdere","Ödemiş","Seferihisar","Selçuk","Tire","Torbalı","Urla"],"Kahramanmaraş":["Afşin","Andırın","Çağlayancerit","Dulkadiroğlu","Ekinözü","Elbistan","Göksun","Nurhak","Onikişubat","Pazarcık","Türkoğlu"],"Karabük":["Eflani","Eskipazar","Merkez","Ovacık","Safranbolu","Yenice"],"Karaman":["Ayrancı","Başyayla","Ermenek","Merkez","Kazımkarabekir","Sarıveliler"],"Kars":["Akyaka","Arpaçay","Digor","Kağızman","Merkez","Sarıkamış","Selim","Susuz"],"Kastamonu":["Abana","Ağlı","Araç","Azdavay","Bozkurt","Cide","Çatalzeytin","Daday","Devrekani","Doğanyurt","Hanönü","İhsangazi","İnebolu","Merkez","Küre","Pınarbaşı","Seydiler","Şenpazar","Taşköprü","Tosya"],"Kayseri":["Akkışla","Bünyan","Develi","Felahiye","Hacılar","İncesu","Kocasinan","Melikgazi","Özvatan","Pınarbaşı","Sarıoğlan","Sarız","Talas","Tomarza","Yahyalı","Yeşilhisar"],"Kırıkkale":["Bahşılı","Balışeyh","Çelebi","Delice","Karakeçili","Keskin","Merkez","Sulakyurt","Yahşihan"],"Kırklareli":["Babaeski","Demirköy","Merkez","Kofçaz","Lüleburgaz","Pehlivanköy","Pınarhisar","Vize"],"Kırşehir":["Akçakent","Akpınar","Boztepe","Çiçekdağı","Kaman","Merkez","Mucur"],"Kilis":["Elbeyli","Merkez","Musabeyli","Polateli"],"Kocaeli":["Başiskele","Çayırova","Darıca","Derince","Dilovası","Gebze","Gölcük","İzmit","Kandıra","Karamürsel","Kartepe","Körfez"],"Konya":["Ahırlı","Akören","Akşehir","Altınekin","Beyşehir","Bozkır","Cihanbeyli","Çeltik","Çumra","Derbent","Derebucak","Doğanhisar","Emirgazi","Ereğli","Güneysınır","Hadim","Halkapınar","Hüyük","Ilgın","Kadınhanı","Karapınar","Karatay","Kulu","Meram","Sarayönü","Selçuklu","Seydişehir","Taşkent","Tuzlukçu","Yalıhüyük","Yunak"],"Kütahya":["Altıntaş","Aslanapa","Çavdarhisar","Domaniç","Dumlupınar","Emet","Gediz","Hisarcık","Merkez","Pazarlar","Simav","Şaphane","Tavşanlı"],"Malatya":["Akçadağ","Arapgir","Arguvan","Battalgazi","Darende","Doğanşehir","Doğanyol","Hekimhan","Kale","Kuluncak","Pütürge","Yazıhan","Yeşilyurt"],"Manisa":["Ahmetli","Akhisar","Alaşehir","Demirci","Gölmarmara","Gördes","Kırkağaç","Köprübaşı","Kula","Salihli","Sarıgöl","Saruhanlı","Selendi","Soma","Şehzadeler","Turgutlu","Yunusemre"],"Mardin":["Artuklu","Dargeçit","Derik","Kızıltepe","Mazıdağı","Midyat","Nusaybin","Ömerli","Savur","Yeşilli"],"Mersin":["Akdeniz","Anamur","Aydıncık","Bozyazı","Çamlıyayla","Erdemli","Gülnar","Mezitli","Mut","Silifke","Tarsus","Toroslar","Yenişehir"],"Muğla":["Bodrum","Dalaman","Datça","Fethiye","Kavaklıdere","Köyceğiz","Marmaris","Menteşe","Milas","Ortaca","Seydikemer","Ula","Yatağan"],"Muş":["Bulanık","Hasköy","Korkut","Malazgirt","Merkez","Varto"],"Nevşehir":["Acıgöl","Avanos","Derinkuyu","Gülşehir","Hacıbektaş","Kozaklı","Merkez","Ürgüp"],"Niğde":["Altunhisar","Bor","Çamardı","Çiftlik","Merkez","Ulukışla"],"Ordu":["Akkuş","Altınordu","Aybastı","Çamaş","Çatalpınar","Çaybaşı","Fatsa","Gölköy","Gülyalı","Gürgentepe","İkizce","Kabadüz","Kabataş","Korgan","Kumru","Mesudiye","Perşembe","Ulubey","Ünye"],"Osmaniye":["Bahçe","Düziçi","Hasanbeyli","Kadirli","Merkez","Sumbas","Toprakkale"],"Rize":["Ardeşen","Çamlıhemşin","Çayeli","Derepazarı","Fındıklı","Güneysu","Hemşin","İkizdere","İyidere","Kalkandere","Pazar","Merkez"],"Sakarya":["Adapazarı","Akyazı","Arifiye","Erenler","Ferizli","Geyve","Hendek","Karapürçek","Karasu","Kaynarca","Kocaali","Pamukova","Sapanca","Serdivan","Söğütlü","Taraklı"],"Samsun":["19 Mayıs","Alaçam","Asarcık","Atakum","Ayvacık","Bafra","Canik","Çarşamba","Havza","İlkadım","Kavak","Ladik","Salıpazarı","Tekkeköy","Terme","Vezirköprü","Yakakent"],"Siirt":["Baykan","Eruh","Kurtalan","Pervari","Merkez","Şirvan","Tillo"],"Sinop":["Ayancık","Boyabat","Dikmen","Durağan","Erfelek","Gerze","Saraydüzü","Merkez","Türkeli"],"Sivas":["Akıncılar","Altınyayla","Divriği","Doğanşar","Gemerek","Gölova","Gürün","Hafik","İmranlı","Kangal","Koyulhisar","Merkez","Suşehri","Şarkışla","Ulaş","Yıldızeli","Zara"],"Şanlıurfa":["Akçakale","Birecik","Bozova","Ceylanpınar","Eyyübiye","Halfeti","Haliliye","Harran","Hilvan","Karaköprü","Siverek","Suruç","Viranşehir"],"Şırnak":["Beytüşşebap","Cizre","Güçlükonak","İdil","Silopi","Merkez","Uludere"],"Tekirdağ":["Çerkezköy","Çorlu","Ergene","Hayrabolu","Kapaklı","Malkara","Marmaraereğlisi","Muratlı","Saray","Süleymanpaşa","Şarköy"],"Tokat":["Almus","Artova","Başçiftlik","Erbaa","Niksar","Pazar","Reşadiye","Sulusaray","Merkez","Turhal","Yeşilyurt","Zile"],"Trabzon":["Akçaabat","Araklı","Arsin","Beşikdüzü","Çarşıbaşı","Çaykara","Dernekpazarı","Düzköy","Hayrat","Köprübaşı","Maçka","Of","Ortahisar","Sürmene","Şalpazarı","Tonya","Vakfıkebir","Yomra"],"Tunceli":["Çemişgezek","Hozat","Mazgirt","Nazımiye","Ovacık","Pertek","Pülümür","Merkez"],"Uşak":["Banaz","Eşme","Karahallı","Sivaslı","Ulubey","Merkez"],"Van":["Bahçesaray","Başkale","Çaldıran","Çatak","Edremit","Erciş","Gevaş","Gürpınar","İpekyolu","Muradiye","Özalp","Saray","Tuşba"],"Yalova":["Altınova","Armutlu","Çınarcık","Çiftlikköy","Termal","Merkez"],"Yozgat":["Akdağmadeni","Aydıncık","Boğazlıyan","Çandır","Çayıralan","Çekerek","Kadışehri","Saraykent","Sarıkaya","Sorgun","Şefaatli","Yenifakılı","Yerköy","Merkez"],"Zonguldak":["Alaplı","Çaycuma","Devrek","Ereğli","Gökçebey","Kilimli","Kozlu","Merkez"]}
+
+    const oldRequestLocations=new Map()
+    const elById=id=>document.getElementById(id)
+    const fold=s=>String(s||'').normalize('NFC').trim().replace(/\s+/g,' ').toLocaleLowerCase('tr-TR')
+    function placeOf(o){
+      return o.province&&o.district?o:oldRequestLocations.get(o.id)||{province:'',district:''}
+    }
+    function schoolKey(o){
+      const {province,district}=placeOf(o)
+      return JSON.stringify([province,district,o.schoolName].map(fold))
+    }
+    function placeLabel(o){
+      const {province,district}=placeOf(o)
+      return province?province+' / '+district:'Konum belirtilmemiş'
+    }
+    function readLocation(prefix){
+      return {province:elById(prefix+'Province').value,district:elById(prefix+'District').value}
+    }
+    function setLocation(prefix,place={}){
+      const city=elById(prefix+'Province'),district=elById(prefix+'District'),filter=prefix==='arc'
+      city.replaceChildren(new Option(filter?'Tüm iller':'İl seçin',''))
+      for(const p of Object.keys(locationsByCity).sort((a,b)=>a.localeCompare(b,'tr')))city.add(new Option(p,p))
+      if(filter)city.add(new Option('Konum belirtilmemiş','?'))
+      city.value=place.province||''
+      function fill(){
+        const list=locationsByCity[city.value]||[]
+        district.replaceChildren(new Option(filter?'Tüm ilçeler':'İlçe seçin',''))
+        for(const d of list)district.add(new Option(d,d))
+        district.disabled=!list.length
+      }
+      fill()
+      district.value=place.district||''
+      const changed=()=>{if(filter)renderArchive();if(prefix==='quick')handleSchoolNameInput()}
+      city.onchange=()=>{fill();changed()}
+      district.onchange=changed
+    }
+    function resetArchive(){setLocation('arc');elById('arcName').value='';renderArchive()}
+    function groupSchools(records){
+      const groups=new Map()
+      for(const o of records){
+        const key=schoolKey(o)
+        if(!groups.has(key))groups.set(key,[])
+        groups.get(key).push(o)
+      }
+      return groups
+    }
+    const sumOrders=(list,field)=>list.reduce((n,o)=>n+Number(o[field]||0),0)
+    function archiveMatches(o,province,district,search){
+      const p=placeOf(o)
+      return (province==='?'?!p.province:!province||province===p.province)&&(!district||district===p.district)&&fold(o.schoolName).includes(fold(search))
+    }
+    function appendNode(parent,tag,text){
+      const node=document.createElement(tag)
+      if(text!=null)node.textContent=text
+      parent.append(node)
+      return node
+    }
+    function renderArchive(){
+      if(!isAdminAuthenticated)return
+      const {province,district}=readLocation('arc'),search=elById('arcName').value
+      const paid=orders.filter(o=>o.status==='Ödendi'&&archiveMatches(o,province,district,search))
+      paid.sort((a,b)=>(b.paidAt||b.timestamp||0)-(a.paidAt||a.timestamp||0))
+      const groups=groupSchools(paid)
+      const container=elById('archiveCards')
+      const opened=new Set(Array.from(container.querySelectorAll('details[open]'),d=>d.dataset.key))
+      container.replaceChildren()
+      elById('archiveStats').textContent=paid.length?[groups.size+' okul',paid.length+' sınıf siparişi',sumOrders(paid,'totalQty')+' adet',formatCurrency(sumOrders(paid,'totalAmount'))+' tahsilat'].join('  ·  '):'Bu seçimde arşiv kaydı yok.'
+      for(const [key,list] of groups){
+        const first=list[0],block=appendNode(container,'details')
+        block.dataset.key=key
+        block.open=opened.has(key)
+        const row=appendNode(block,'summary')
+        const name=appendNode(row,'strong',first.schoolName)
+        appendNode(name,'small',placeLabel(first))
+        appendNode(row,'span',list.length+' sınıf siparişi')
+        appendNode(row,'span',sumOrders(list,'totalQty')+' adet')
+        appendNode(row,'b',formatCurrency(sumOrders(list,'totalAmount')))
+        function expand(){
+          if(!block.open||block.children.length>1)return
+          const tool=appendNode(block,'button',placeOf(first).province?'Konumu düzenle':'İl ve ilçe ata')
+          tool.className='arcTool'
+          tool.onclick=()=>assignLocation(list)
+          const scroll=appendNode(block,'div')
+          scroll.style.overflowX='auto'
+          const table=appendNode(scroll,'table'),head=appendNode(appendNode(table,'thead'),'tr')
+          for(const title of ['Etkinlik tarihi','Sınıf','Etkinlik','Adet','Tahsil edilen','İşlem'])appendNode(head,'th',title)
+          const body=appendNode(table,'tbody')
+          for(const o of list){
+            const line=appendNode(body,'tr')
+            for(const value of [formatDisplayDate(o.eventDate),o.className,o.activityType,o.totalQty,formatCurrency(o.totalAmount)])appendNode(line,'td',value)
+            const actions=appendNode(line,'td')
+            appendNode(actions,'button','Geri al').onclick=()=>restoreOrderPending(o.id)
+            appendNode(actions,'button','Sil').onclick=()=>{if(confirm(o.schoolName+' · '+o.className+' siparişi silinsin mi?'))deleteOrder(o.id)}
+          }
+        }
+        block.ontoggle=expand
+        expand()
+      }
+    }
+    function assignLocation(list){
+      const modal=elById('assignLocation'),form=elById('assignForm'),rows=elById('assignRows'),all=elById('allLocations'),error=elById('assignError')
+      setLocation('assign',placeOf(list[0]))
+      elById('locationTitle').textContent=list[0].schoolName
+      error.textContent=''
+      rows.replaceChildren()
+      const checks=list.map(o=>{
+        const label=appendNode(rows,'label'),check=appendNode(label,'input')
+        check.type='checkbox'
+        check.checked=list.length===1
+        check.onchange=()=>{all.checked=checks.every(c=>c.checked);all.indeterminate=!all.checked&&checks.some(c=>c.checked)}
+        appendNode(label,'span',[o.className,formatDisplayDate(o.eventDate),o.totalQty+' adet',formatCurrency(o.totalAmount)].join(' · '))
+        return check
+      })
+      all.indeterminate=false
+      all.checked=list.length===1
+      all.onchange=()=>checks.forEach(c=>c.checked=all.checked)
+      form.onsubmit=async e=>{
+        e.preventDefault()
+        const place=readLocation('assign'),selected=list.filter((o,i)=>checks[i].checked)
+        if(!selected.length){error.textContent='En az bir sınıf siparişi seçin.';return}
+        if(!isAdminAuthenticated||!place.district)return
+        const btn=form.querySelector('[type=submit]')
+        if(btn.disabled)return
+        btn.disabled=true
+        modal.oncancel=e=>e.preventDefault()
+        form.querySelector('button').disabled=true
+        try{
+          if(db){
+            const batch=db.batch()
+            for(const o of selected)batch.update(db.collection(FIRESTORE_COLLECTION).doc(o.id),place)
+            await batch.commit()
+          }
+          for(const o of selected){
+            const current=orders.find(x=>x.id===o.id)
+            if(current)Object.assign(current,place)
+          }
+          saveOrdersAndSync()
+          modal.close()
+          resetArchive()
+          renderAll()
+          showToast(selected.length+' siparişin konumu kaydedildi.')
+        }catch{error.textContent='Konum kaydedilemedi. Bağlantınızı kontrol edin.'}
+        finally{btn.disabled=false;form.querySelector('button').disabled=false;modal.oncancel=null}
+      }
+      modal.showModal()
+    }
+
+    // Başlangıç Kurulumu
+    window.addEventListener('DOMContentLoaded', () => {
+      window.addEventListener('pageshow', e=>{if(e.persisted)location.reload()})
+      openAdminLoginModal()
+      if(!db||!window.firebase?.auth){loginNotice('Firebase bağlantısı kurulamadı. İnternet bağlantınızı kontrol edin.');return}
+      firebase.auth().onAuthStateChanged(startPanel)
+    });
+  </script>
+<script>
+let requestGeneration=0
+const processingRequests=new Set()
+async function restoreContacts(input){
+ const file=input.files[0]
+ if(!file||!isAdminAuthenticated)return
+ const result=byId('importResult')
+ try{
+  const rows=JSON.parse(await file.text())
+  if(!Array.isArray(rows)||!rows.length||rows.length>100||rows.some(r=>!['approved','Kapandı'].includes(r.status)||!/^[0-9a-f-]{36}$/.test(r.id)||!/^0[2345][0-9]{9}$/.test(r.phone)))throw Error()
+  if(!confirm(rows.length+' eski talep kaydı Firebase’e aktarılsın mı?'))return
+  const count=await db.runTransaction(async tx=>{
+   const refs=rows.map(r=>db.collection('molde_requests').doc(r.id))
+   const existing=await Promise.all(refs.map(ref=>tx.get(ref)))
+   let n=0
+   rows.forEach((r,i)=>{
+    if(existing[i].exists)return
+    const {id,school,branch,grade,phone,province,district,activity,referralCode}=r
+    tx.set(refs[i],{id,school,branch,grade,phone,province,district,activity,referralCode:referralCode||'',items:JSON.parse(r.items||'{}'),created:firebase.firestore.Timestamp.fromMillis(r.created),status:r.status==='approved'?'approved':'closed'})
+    n++
+   })
+   return n
+  })
+  result.textContent=count+' kayıt aktarıldı. '+(rows.length-count)+' kayıt zaten mevcuttu.'
+ }catch{result.textContent='Kayıtlar aktarılamadı. Dosyayı ve bağlantıyı kontrol edin.'}
+ finally{input.value=''}
+}
+async function cancelRequest(id){
+ const ref=db.collection('molde_requests').doc(id)
+ await db.runTransaction(async tx=>{
+  const req=await tx.get(ref)
+  if(req.data()?.status!=='pending')throw Error('conflict')
+  tx.delete(ref)
+ })
+}
+async function showRequestContact(btn,id){
+ try{
+ const r=(await db.collection('molde_requests').doc(id).get()).data()
+ if(!r?.phone)throw Error()
+ const a=document.createElement('a')
+ a.textContent=r.district+' / '+r.province+' · '+r.phone
+ a.href='tel:'+r.phone
+ a.style='display:block;color:#00716a'
+ btn.replaceWith(a)
+ }catch{showToast('İletişim bilgisi alınamadı.','error')}
+}
+function requestTeam(code){
+ if(!code)return null
+ const upper=s=>String(s||'').trim().normalize('NFC').toLocaleUpperCase('tr-TR')
+ const exact=marketers.find(m=>upper(m.code)===upper(code))
+ if(exact)return exact
+ const fold=s=>upper(s).replaceAll('İ','I')
+ const matches=marketers.filter(m=>fold(m.code)===fold(code))
+ return matches.length===1?matches[0]:null
+}
+function orderForRequest(r,items,team=requestTeam(r.referralCode)){
+ const commissionRate=team?Number(team.commissionPerItem??20):0
+ const activityType=r.activity==='cast'?'Taş Biblo Döküm':'Taş Biblo Boyama'
+ const counts=list=>Object.fromEntries(list.map(m=>[m.key,items[m.key]||0]))
+ const sum=values=>Object.values(values).reduce((a,b)=>a+b,0)
+ const singleCounts=counts(SINGLE_ITEMS),setCounts=counts(SET_ITEMS)
+ const singleQty=sum(singleCounts),setQty=sum(setCounts)
+ const singleAmount=singleQty*PRICES[activityType].single,setAmount=setQty*PRICES[activityType].set
+ const clean=value=>value.replace(/[<>]/g,'').replaceAll("'","’").replaceAll('"','”')
+ return {
+  id:'ORD-REQ-'+r.id,province:r.province,district:r.district,timestamp:Date.now(),activityType,
+  schoolName:normalizeSchoolName(clean(r.school)),
+  className:normalizeClassName(clean(r.grade.replace('. sınıf','')+' '+(r.branch==='Şubesiz'?'':r.branch))),
+  eventDate:'',referralCode:team?.code||'',marketerId:team?.id||'',marketerName:team?.name||'',
+  commissionRate,commissionAmount:(singleQty+setQty)*commissionRate,commissionPaid:false,
+  singleCounts,setCounts,singleQty,setQty,totalQty:singleQty+setQty,singleAmount,setAmount,totalAmount:singleAmount+setAmount,status:'Bekliyor'
+ }
+}
+async function approveRequest(r,order){
+ if(!db)throw Error('offline')
+ const ref=db.collection(FIRESTORE_COLLECTION).doc(order.id)
+ const request=db.collection('molde_requests').doc(r.id)
+ const saved=await db.runTransaction(async tx=>{
+   const pending=await tx.get(request)
+   const prior=await tx.get(ref)
+   if(pending.data()?.status!=='pending')throw Error('conflict')
+   if(!prior.exists)tx.set(ref,order)
+   tx.update(request,{status:'approved',approvedAt:firebase.firestore.FieldValue.serverTimestamp()})
+   return prior.exists?prior.data():order
+ })
+ if(!orders.some(o=>o.id===saved.id))orders.unshift(saved)
+ saveOrdersAndSync()
+ const filter=document.getElementById('schoolFilterSelect')
+ if(filter)filter.value='ALL'
+ renderAll()
+}
+async function loadRequests(){
+ const generation=++requestGeneration
+ const box=document.getElementById('requestsList')
+ box.replaceChildren()
+ if(!isAdminAuthenticated)return
+ box.textContent='Yükleniyor…'
+ try{
+ const snapshot=await db.collection('molde_requests').where('status','==','pending').get()
+ const rows=snapshot.docs.map(doc=>({...doc.data(),id:doc.id,created:doc.data().created?.toMillis?.()||0})).sort((a,b)=>b.created-a.created)
+ if(!isAdminAuthenticated||generation!==requestGeneration)return
+ box.textContent=rows.length?'':'Bekleyen talep yok.'
+ for(const r of rows){
+ const card=document.createElement('article')
+ card.style='background:white;border:1px solid #d6e2ec;border-radius:18px;padding:20px;margin:12px 0;overflow-wrap:anywhere'
+ const add=(tag,t)=>{const el=document.createElement(tag);el.textContent=t;card.append(el);return el}
+ add('small','#'+r.id.slice(0,8).toUpperCase()+' · '+new Date(r.created).toLocaleString('tr-TR',{timeZone:'Europe/Istanbul'}))
+ add('h3',r.school).style='font-weight:bold;font-size:18px'
+ add('p',[r.province,r.district,r.grade,r.branch].join(' · '))
+ const items=r.items||{}
+ const models=[...SINGLE_ITEMS,...SET_ITEMS].filter(m=>items[m.key])
+ const count=models.reduce((n,m)=>n+items[m.key],0)
+ if(count){
+ add('strong',r.activity==='cast'?'Yıldız mumluk dökümü · '+count+' katılımcı · Hediye biblolar':'Boyama · '+count+' adet')
+ for(const m of models)add('p',m.label+' × '+items[m.key])
+ }else add('p','Önceki formdan gelen talep · Ürün tercihi alınmadı.')
+ const tel=add('a',r.phone);tel.href='tel:'+r.phone;tel.style='display:block;text-decoration:underline;color:#00716a;padding:10px 0'
+ const order=count?orderForRequest(r,items):null
+ if(r.referralCode){
+  const teamInfo=add('p','Ekip kodu · '+r.referralCode+(order?.marketerId?' — '+order.marketerName+' · Komisyon '+formatCurrency(order.commissionAmount):' — Eşleşen ekip bulunamadı'))
+  teamInfo.style='font-weight:600;margin:4px 0 10px;color:'+(order?.marketerId?'#076963':'#995114')
+ }
+ if(order)add('strong',formatCurrency(order.totalAmount)).style='display:block;margin-bottom:12px'
+ const ok=order?add('button','Siparişi onayla'):null
+ const cancel=add('button','Talebi iptal et')
+ if(ok)ok.style='border-radius:10px;padding:11px 16px;background:#096b62;color:white;font-weight:700;margin:4px 10px 4px 0'
+ cancel.style='border:1px solid #f2cccc;border-radius:10px;padding:10px 16px;color:#ab3232;font-weight:600'
+ const interrupted=false
+ const hint=add('p','')
+ hint.style='font-size:13px;margin-top:8px;color:#854d0e'
+ function syncButtons(){
+  const busy=processingRequests.has(r.id)
+  if(ok)ok.disabled=busy
+  cancel.disabled=busy||interrupted
+  cancel.hidden=interrupted
+  if(interrupted&&!busy)hint.textContent='Onay işlemi sürüyor. Bağlantı kesildiyse iki dakika sonra tekrar onaylayın. Aynı sipariş ikinci kez eklenmez.'
+ }
+ syncButtons()
+ async function resolveRequest(approve){
+  if(!isAdminAuthenticated||processingRequests.has(r.id))return
+  let finalOrder=order
+  if(approve&&r.referralCode){
+   const team=requestTeam(r.referralCode)
+   if(!team&&!confirm('“'+r.referralCode+'” koduyla eşleşen ekip bulunamadı. Siparişi ekip ve komisyon olmadan onaylamak istiyor musunuz?'))return
+   finalOrder=orderForRequest(r,items,team)
+  }
+  processingRequests.add(r.id)
+  syncButtons()
+  const btn=approve?ok:cancel
+  btn.textContent=approve?'Kaydediliyor…':'İptal ediliyor…'
+  try{
+   if(approve)await approveRequest(r,finalOrder)
+   else await cancelRequest(r.id)
+   card.remove()
+   if(!box.children.length)box.textContent='Bekleyen talep yok.'
+   showToast(approve?'Sipariş Sınıf Sipariş Fişi listesine eklendi.':'Talep iptal edildi.')
+  }catch(e){
+   showToast(e.message==='conflict'?'Talep işleniyor veya listeden kaldırıldı.':'İşlem doğrulanamadı. Bağlantınızı kontrol edip tekrar deneyin.','error')
+  }finally{
+   processingRequests.delete(r.id)
+   await loadRequests()
+  }
+ }
+ if(ok)ok.onclick=()=>resolveRequest(true)
+ cancel.onclick=()=>resolveRequest(false)
+ box.append(card)
+ }
+ }catch{if(generation===requestGeneration)box.textContent='Talepler yüklenemedi. Site sahibi hesabıyla tekrar deneyin.'}
+}
+</script>
+</body>
+</html>
